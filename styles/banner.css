@@ -1,21 +1,18 @@
-/* Cartel de inicio de nivel sobre el tablero. */
+/* Cartel de inicio de nivel: cinta roja con el nombre y el objetivo debajo. */
 .level-banner {
   position: absolute;
-  top: 38%;
+  top: 36%;
   left: 50%;
   translate: -50% -50%;
-  border-radius: var(--radius-md);
-  padding: 12px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  text-align: center;
+  gap: 10px;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  scale: 0.9;
-  transition: opacity 0.35s ease, scale 0.35s ease;
+  scale: 0.6;
+  transition: opacity 0.3s ease, scale 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 
 .level-banner.is-visible {
@@ -24,11 +21,11 @@
 }
 
 .level-banner strong {
-  font-family: var(--font-round);
-  font-size: 1.15rem;
+  --stroke: 5px;
+  font-size: 1.35rem;
 }
 
-.level-banner span {
-  font-size: 0.85rem;
-  color: var(--ink-soft);
+.level-banner .chip {
+  font-size: 0.9rem;
+  color: var(--ink);
 }

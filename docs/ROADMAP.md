@@ -17,6 +17,13 @@
 - Lanzador con oro rosa y luces, Suki sombreada, partículas, puntos y combos.
 - Portada con pedestal, mapa con cinta y niveles-joya, resultado con Suki y rayos.
 
+## Estilo AAA ✅
+- Referencia: Snoopy POP! y Royal Match.
+- Escenario de picnic en un prado: cielo, sol con rayos, nubes, colinas, árboles.
+- Bolas de caramelo saturadas, viga de madera, mantel de cuadros, lanzador de lunares.
+- Suki redibujada: mofletes mullidos, ojos grandes con brillo, contorno cálido.
+- Botones con bisel, paneles con marco dorado, barra azul con oro, cinta roja.
+
 ## Fase 3 — Barriga y sonido
 - Barriga de Suki que se llena al comer (objetivo de estrellas).
 - Comensales hambrientos (gatitos) como objetivo de nivel.

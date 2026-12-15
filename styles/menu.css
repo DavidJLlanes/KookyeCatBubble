@@ -1,91 +1,94 @@
-/* Portada: título con volumen, Suki en su pedestal y panel de cristal. */
+/* Portada: logo de juego, Suki y botón grande de jugar. */
 #screen-menu {
   align-items: center;
-  justify-content: center;
+  justify-content: space-evenly;
 }
 
-.menu-hero {
-  width: min(100%, 400px);
+.logo {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.title {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 0.86;
+  line-height: 0.82;
   font-weight: 1000;
-  letter-spacing: -0.03em;
-  filter: drop-shadow(0 10px 18px rgba(170, 60, 60, 0.28));
+  letter-spacing: -0.02em;
+  filter: drop-shadow(0 10px 0 rgba(90, 20, 40, 0.25));
+  animation: logo-in 0.8s cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
 
-.title-top {
-  font-size: clamp(2.4rem, 11vw, 3.4rem);
-  color: var(--ink);
-  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
+.logo-word {
+  position: relative;
+  display: block;
+  z-index: 0;
 }
 
-.title-bottom {
-  font-size: clamp(3.4rem, 17vw, 5rem);
-  background: linear-gradient(180deg, #ffb0be 0%, #ff6b81 45%, #ff9a5a 100%);
+.logo-word::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-text-stroke: var(--outer, 14px) var(--outer-color, #7a1030);
+  color: var(--outer-color, #7a1030);
+}
+
+.logo-suki {
+  font-size: clamp(2.8rem, 13vw, 3.8rem);
+  color: #fff;
+  -webkit-text-stroke: 6px #ff8a1f;
+  paint-order: stroke fill;
+  --outer: 14px;
+  --outer-color: #8a3a00;
+}
+
+.logo-bubbles {
+  font-size: clamp(3.8rem, 19vw, 5.6rem);
+  --outer: 16px;
+  --outer-color: #7a1030;
+}
+
+.logo-bubbles span {
+  background: linear-gradient(180deg, #ffd1e0 0%, #ff5c8a 45%, #e8195c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
+  -webkit-text-stroke: 4px #fff;
+  paint-order: stroke fill;
 }
 
 .menu-cat {
-  width: min(78vw, 320px);
-  height: min(70vw, 288px);
-  margin: -6px 0 -34px;
-  position: relative;
-  z-index: 1;
+  width: min(82vw, 330px);
+  height: min(70vw, 280px);
 }
 
-.menu-panel {
-  width: 100%;
-  padding: 44px 26px 24px;
+.menu-bottom {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+  gap: 18px;
 }
 
-.tagline {
-  margin: 0 0 12px;
-  color: var(--ink-soft);
-  font-weight: 700;
+.menu-bottom .btn-big {
+  min-width: min(78vw, 300px);
+  animation: breathe 2.2s ease-in-out infinite;
 }
 
-.star-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 18px;
-  padding: 5px 14px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.55);
-  box-shadow: inset 0 1px 0 #fff, 0 4px 12px -6px rgba(200, 120, 20, 0.5);
-  font-family: var(--font-display);
-  font-weight: 900;
-  color: #b9700e;
+.star-chip .star-icon {
+  color: #ffc21a;
+  -webkit-text-stroke: 2px #8a4a00;
+  paint-order: stroke fill;
+  font-size: 1.25rem;
 }
 
-.star-icon {
-  color: var(--gold);
-  text-shadow: 0 1px 4px rgba(230, 150, 0, 0.6);
+@keyframes logo-in {
+  from { transform: scale(0.4) translateY(-40px); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }
 
-.glass-btn.big {
-  width: 100%;
-  font-size: 1.3rem;
-  padding: 0.85em 1em;
+@keyframes breathe {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.05; }
 }
 
-.hint {
-  margin: 14px 0 0;
-  font-size: 0.85rem;
-  color: var(--ink-soft);
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .menu-bottom .btn-big { animation: none; }
 }

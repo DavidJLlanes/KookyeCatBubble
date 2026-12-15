@@ -5,19 +5,20 @@ index.html                 Entrada única (rutas relativas)
 assets/fonts/              Nunito variable (OFL) — única excepción a «todo por código»
 styles/                    Un CSS por área de interfaz
   fonts.css                @font-face de Nunito
-  tokens.css               Variables: colores, radios, sombras de cristal
-  base.css                 Reset y tipografía
-  background.css           Fondo animado por mundo
-  glass.css                Componentes de cristal (paneles y botones)
-  layout.css               Pantallas y escenario
-  menu.css · hud.css · modal.css · journey.css · banner.css
+  tokens.css               Colores de botones, paneles y barra
+  base.css · layout.css    Reset, pantallas y lienzo del escenario
+  text.css                 Texto con borde grueso (.outlined)
+  buttons.css              Botones con bisel y canto (.btn verde/naranja/rojo/azul)
+  panels.css               Panel crema con marco dorado, barra azul, cinta, chip
+  hud.css · menu.css · journey.css · banner.css · modal.css
 src/
   main.js                  Arranque: crea vista, sesión, entrada y UI
   config/                  Datos puros
     game.js                Medidas del tablero, velocidades, tiempos
     foods.js               Comidas (código, nombre, tinte, icono)
     cats.js                Paletas de gatos (Suki y variantes)
-    worlds.js              Los 10 mundos y su tema visual
+    worlds.js              Los 10 mundos
+    themes.js              Paleta del escenario de cada mundo
   core/                    Lógica pura del tablero (sin DOM)
     hexGrid.js             Celdas, centros y vecinos de la rejilla
     board.js               Crear y recorrer el tablero
@@ -53,13 +54,14 @@ src/
     bubble.js              Una bola de comida
     foods/                 Un icono de comida por archivo
     cat/                   Gato por partes, sombreado, pedestal y patrones de pelaje
-    counter.js             Encimera de mármol (generada y cacheada)
+    scenery/               Escenario ilustrado: cielo, sol, nubes, colinas
+    table.js               Mesa de picnic con mantel de cuadros (cacheada)
     playfield.js · board.js · launcher.js · aimGuide.js · effects.js · next.js · suki.js
   input/                   Teclado y puntero → acciones
   ui/                      Pantallas DOM de cristal
     journey/               Mapa: nodos, camino SVG, decoración, cartel del siguiente mundo
     menu.js · hud.js · result.js · resultCat.js · levelBanner.js
-    backdrop.js · gameLayout.js · screens.js · dom.js
+    backdrop.js (escenario animado a 30 fps) · gameLayout.js · screens.js · dom.js
   app/                     Une las piezas
     session.js · loop.js · flow.js (navegación) · progressService.js
   audio/ unlocks/ achievements/   Reservadas para fases siguientes

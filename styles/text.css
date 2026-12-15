@@ -1,0 +1,37 @@
+/* Texto de juego: relleno con borde grueso y sombra dura debajo. */
+.outlined {
+  --stroke: 5px;
+  --stroke-color: var(--gold-edge);
+  --drop: rgba(70, 30, 0, 0.45);
+  -webkit-text-stroke: var(--stroke) var(--stroke-color);
+  paint-order: stroke fill;
+  text-shadow: 0 calc(var(--stroke) * 0.6) 0 var(--drop);
+  color: var(--white);
+  font-weight: 1000;
+}
+
+.outlined.on-blue {
+  --stroke-color: #0d3d7a;
+  --drop: rgba(5, 25, 60, 0.5);
+}
+
+.outlined.on-green {
+  --stroke-color: var(--green-edge);
+  --drop: rgba(10, 60, 0, 0.45);
+}
+
+.outlined.on-orange {
+  --stroke-color: var(--orange-edge);
+  --drop: rgba(90, 40, 0, 0.45);
+}
+
+.outlined.on-red {
+  --stroke-color: var(--red-edge);
+  --drop: rgba(80, 0, 0, 0.45);
+}
+
+.outlined.gold {
+  color: #ffd23a;
+  --stroke-color: #7a3c00;
+  --drop: rgba(60, 25, 0, 0.55);
+}

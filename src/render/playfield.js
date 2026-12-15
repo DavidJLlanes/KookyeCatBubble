@@ -1,50 +1,61 @@
-// Escenario: vitrina de cristal, techo de caramelo, línea de peligro
-// luminosa y encimera de mármol.
+// Escenario de juego: zona de bolas abierta al paisaje, viga de madera como
+// techo (con tablones al bajar), línea de peligro y mesa de picnic.
 import { BOARD_WIDTH, DANGER_Y, ROW_HEIGHT, RADIUS } from '../config/game.js';
 import { lowestRow } from '../core/board.js';
 import { boardOffsetY } from '../game/state.js';
 import { roundRectPath } from './util/shapes.js';
-import { drawCounter } from './counter.js';
+import { drawTable } from './table.js';
 
-function drawVitrine(ctx) {
-  const g = ctx.createLinearGradient(0, 0, 0, DANGER_Y);
-  g.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
-  g.addColorStop(1, 'rgba(255, 255, 255, 0.12)');
-  roundRectPath(ctx, 0, 0, BOARD_WIDTH, DANGER_Y + 10, 18);
-  ctx.fillStyle = g;
+const BEAM = 14;
+const WOOD_EDGE = '#5a3010';
+
+function drawArea(ctx) {
+  roundRectPath(ctx, 1.5, 0, BOARD_WIDTH - 3, DANGER_Y + 8, 16);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
-  ctx.lineWidth = 1.2;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+  ctx.lineWidth = 3;
   ctx.stroke();
 }
 
-function drawCeiling(ctx, oy) {
-  const bar = 10;
-  const g = ctx.createLinearGradient(0, 0, 0, oy + bar);
-  g.addColorStop(0, '#f3b27a');
-  g.addColorStop(1, '#c7743f');
-  ctx.save();
-  roundRectPath(ctx, 0, 0, BOARD_WIDTH, DANGER_Y + 10, 18);
-  ctx.clip();
+function drawPlanks(ctx, oy) {
+  const g = ctx.createLinearGradient(0, 0, 0, oy);
+  g.addColorStop(0, '#d9a066');
+  g.addColorStop(1, '#b27236');
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, BOARD_WIDTH, oy + bar - 4);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
-  for (let x = -20; x < BOARD_WIDTH; x += 28) {
+  ctx.fillRect(0, 0, BOARD_WIDTH, oy);
+  ctx.strokeStyle = 'rgba(90, 48, 16, 0.55)';
+  ctx.lineWidth = 2;
+  for (let x = 40; x < BOARD_WIDTH; x += 40) {
     ctx.beginPath();
-    ctx.moveTo(x, oy + bar - 4);
-    ctx.lineTo(x + 12, oy + bar - 4);
-    ctx.lineTo(x + 12 + oy * 0.4, 0);
-    ctx.lineTo(x + oy * 0.4, 0);
-    ctx.fill();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, oy);
+    ctx.stroke();
   }
-  ctx.restore();
-  ctx.fillStyle = 'rgba(255, 240, 220, 0.85)';
-  ctx.fillRect(4, oy + bar - 6, BOARD_WIDTH - 8, 1.5);
-  const shade = ctx.createLinearGradient(0, oy + bar - 4, 0, oy + bar + 14);
-  shade.addColorStop(0, 'rgba(120, 50, 30, 0.22)');
-  shade.addColorStop(1, 'rgba(120, 50, 30, 0)');
-  ctx.fillStyle = shade;
-  ctx.fillRect(0, oy + bar - 4, BOARD_WIDTH, 18);
+}
+
+function drawBeam(ctx, y) {
+  const g = ctx.createLinearGradient(0, y, 0, y + BEAM);
+  g.addColorStop(0, '#e0a464');
+  g.addColorStop(0.5, '#b8773a');
+  g.addColorStop(1, '#8a5326');
+  roundRectPath(ctx, -4, y, BOARD_WIDTH + 8, BEAM, 6);
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.strokeStyle = WOOD_EDGE;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(255, 230, 190, 0.6)';
+  ctx.fillRect(6, y + 2.5, BOARD_WIDTH - 12, 2);
+  for (const x of [14, BOARD_WIDTH - 14]) {
+    ctx.beginPath();
+    ctx.arc(x, y + BEAM / 2, 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffe6a0';
+    ctx.fill();
+    ctx.strokeStyle = WOOD_EDGE;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
 }
 
 function drawDangerLine(ctx, state, time) {
@@ -52,23 +63,25 @@ function drawDangerLine(ctx, state, time) {
   const near = DANGER_Y - lowestY < ROW_HEIGHT * 2.2;
   const pulse = near ? 0.5 + 0.5 * Math.sin(time * 8) : 0;
   ctx.save();
-  ctx.shadowColor = 'rgba(255, 70, 100, 0.9)';
-  ctx.shadowBlur = 6 + pulse * 10;
-  ctx.setLineDash([2, 9]);
-  ctx.lineDashOffset = -time * 14;
   ctx.lineCap = 'round';
-  ctx.strokeStyle = `rgba(255, 90, 115, ${0.45 + pulse * 0.5})`;
-  ctx.lineWidth = 3;
+  ctx.shadowColor = 'rgba(255, 40, 60, 0.9)';
+  ctx.shadowBlur = 4 + pulse * 12;
+  ctx.setLineDash([10, 8]);
+  ctx.lineDashOffset = -time * 16;
+  ctx.strokeStyle = `rgba(255, 60, 80, ${0.6 + pulse * 0.4})`;
+  ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.moveTo(10, DANGER_Y);
-  ctx.lineTo(BOARD_WIDTH - 10, DANGER_Y);
+  ctx.moveTo(12, DANGER_Y);
+  ctx.lineTo(BOARD_WIDTH - 12, DANGER_Y);
   ctx.stroke();
   ctx.restore();
 }
 
 export function drawPlayfield(ctx, state, time, pixelRatio) {
-  drawVitrine(ctx);
-  drawCeiling(ctx, boardOffsetY(state));
+  const oy = boardOffsetY(state);
+  drawArea(ctx);
+  if (oy > 0) drawPlanks(ctx, oy);
   drawDangerLine(ctx, state, time);
-  drawCounter(ctx, pixelRatio);
+  drawTable(ctx, pixelRatio);
+  drawBeam(ctx, oy - 4);
 }

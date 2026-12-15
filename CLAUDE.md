@@ -13,11 +13,15 @@ y sus variantes de color. Repo `KookyeCatBubble`, nombre del juego **Suki Bubble
 2. **Al final de cada acción**, dar el comando de despliegue (ver `docs/DEPLOY.md`).
 3. **Organización perfecta para no refactorizar**: archivos pequeños (idealmente
    menos de ~120 líneas), una responsabilidad por archivo, carpetas por dominio.
-4. **Todo por código**: sin imágenes externas. Gatos, comida, fondos y sonido se
+4. **Estilo visual: juego móvil AAA** (referencia: Snoopy POP!, Royal Match).
+   Colores intensos, botones con bisel y canto, paneles crema con marco dorado,
+   texto blanco con borde grueso, escenario ilustrado por mundo. Nada de
+   contornos negros gruesos en los personajes: contornos cálidos y sombreado.
+5. **Todo por código**: sin imágenes externas. Gatos, comida, fondos y sonido se
    generan con Canvas, CSS, SVG en línea y Web Audio. Única excepción: la fuente
    Nunito (OFL) incluida en `assets/fonts/`, sin peticiones a terceros.
-5. **Rutas relativas siempre** (`./src/...`): el juego vive en el subpath `/bubble/`.
-6. **Vanilla JS con módulos ES nativos**, sin dependencias ni paso de build.
+6. **Rutas relativas siempre** (`./src/...`): el juego vive en el subpath `/bubble/`.
+7. **Vanilla JS con módulos ES nativos**, sin dependencias ni paso de build.
 
 ## Capas (de dentro afuera)
 
@@ -29,7 +33,7 @@ y sus variantes de color. Repo `KookyeCatBubble`, nombre del juego **Suki Bubble
 - `src/storage` acceso seguro a localStorage (clave `suki-bubbles:*`).
 - `src/render` dibujo en Canvas (lee el estado, nunca lo cambia).
 - `src/input` teclado y puntero → acciones.
-- `src/ui` pantallas DOM de cristal.
+- `src/ui` pantallas DOM (botones, paneles y barra con relieve).
 - `src/app` une todo (sesión y bucle).
 
 `core`, `levels`, `game` y `journey` no pueden importar de `render`, `input`, `ui` ni `app`.

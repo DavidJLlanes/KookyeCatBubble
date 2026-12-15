@@ -42,7 +42,7 @@ export function createJourney({ getProgress, onSelect, onBack }) {
 
     setText(worldNumber, `Mundo ${worldIndex + 1}`);
     setText(worldLabel, world.name);
-    setText(starsLabel, `★ ${worldStars(progress, world.id, count)}/${count * MAX_STARS}`);
+    setText(starsLabel, `${worldStars(progress, world.id, count)}/${count * MAX_STARS}`);
     return nodes[current];
   }
 

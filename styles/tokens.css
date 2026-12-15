@@ -1,47 +1,38 @@
-/* Variables de diseño. Los mundos cambian solo las variables --world-*. */
+/* Variables de diseño: estilo de juego móvil con relieve. */
 :root {
   --font: "Nunito", ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
-  --font-display: "Nunito", ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
 
-  --ink: #3a2118;
-  --ink-soft: rgba(58, 33, 24, 0.62);
-  --ink-faint: rgba(58, 33, 24, 0.18);
-  --coral: #ff6b81;
-  --honey: #ffb347;
-  --gold: #f7b500;
-  --gold-soft: #ffd978;
-  --accent-gradient: linear-gradient(135deg, #ff6b8a 0%, #ff8f6b 50%, #ffb347 100%);
+  --ink: #4a2408;
+  --ink-soft: #8a5a2e;
+  --white: #ffffff;
 
-  --radius-lg: 30px;
-  --radius-md: 20px;
+  /* Botones: superficie (claro → oscuro) y canto inferior */
+  --green-hi: #9ef04a;
+  --green-lo: #43b515;
+  --green-edge: #23780a;
+  --orange-hi: #ffd24a;
+  --orange-lo: #ff9500;
+  --orange-edge: #b55600;
+  --red-hi: #ff8a7a;
+  --red-lo: #ee3a3a;
+  --red-edge: #9c1616;
+  --blue-hi: #6fd6ff;
+  --blue-lo: #1f8fe6;
+  --blue-edge: #0f5aa3;
+
+  /* Paneles crema con marco dorado */
+  --cream-hi: #fffdf4;
+  --cream-lo: #ffeec2;
+  --gold-hi: #ffe680;
+  --gold-mid: #ffb92e;
+  --gold-lo: #d9800a;
+  --gold-edge: #8a4a00;
+
+  /* Barra superior azul */
+  --navy-hi: #3c8fe0;
+  --navy-lo: #1a4f9e;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
   --radius-pill: 999px;
-
-  --glass-bg: linear-gradient(160deg,
-      rgba(255, 255, 255, 0.66) 0%,
-      rgba(255, 255, 255, 0.3) 48%,
-      rgba(255, 255, 255, 0.2) 100%);
-  --glass-border: rgba(255, 255, 255, 0.75);
-  --glass-blur: blur(26px) saturate(190%);
-  --glass-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -12px 24px rgba(255, 255, 255, 0.14),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
-    0 1px 2px rgba(90, 40, 20, 0.08),
-    0 20px 44px -14px rgba(120, 50, 30, 0.32);
-
-  --world-top: #ffe9d2;
-  --world-mid: #ffc8b4;
-  --world-bottom: #f4a3b6;
-  --world-glow-1: #ffd27a;
-  --world-glow-2: #c9b6f5;
-  --world-glow-3: #9fe0c0;
-}
-
-body[data-world="desayuno"] {
-  --world-top: #ffecd4;
-  --world-mid: #ffc7b0;
-  --world-bottom: #f39fb3;
-  --world-glow-1: #ffd27a;
-  --world-glow-2: #cbb7f7;
-  --world-glow-3: #a6e3bf;
 }

@@ -17,7 +17,7 @@ import { createMenu } from './ui/menu.js';
 import { createResult } from './ui/result.js';
 import { createLevelBanner } from './ui/levelBanner.js';
 import { createJourney } from './ui/journey/journeyScreen.js';
-import { fillBackdrop } from './ui/backdrop.js';
+import { startBackdrop } from './ui/backdrop.js';
 import { measureGameArea, alignHudToStage } from './ui/gameLayout.js';
 
 let flow = null;
@@ -71,6 +71,6 @@ flow = createFlow({ session, progressService, loop, refit, ui });
 onAction(qs('#screen-game'), 'map', () => flow.goJourney());
 window.addEventListener('resize', () => session.state && refit());
 document.body.dataset.world = WORLDS[0].id;
-fillBackdrop(qs('#backdrop'));
+startBackdrop(qs('#scenery'), () => document.body.dataset.world);
 flow.goHome();
 document.fonts?.load('900 20px Nunito').catch(() => {});

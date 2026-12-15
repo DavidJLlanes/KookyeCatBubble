@@ -66,12 +66,14 @@ function drawTexts(ctx, texts) {
     ctx.globalAlpha = k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3;
     ctx.font = `900 ${Math.round(18 * scale)}px Nunito, ui-rounded, system-ui, sans-serif`;
     const y = t.y - k * 34;
-    ctx.lineWidth = 5;
-    ctx.strokeStyle = 'rgba(120, 30, 40, 0.55)';
+    ctx.lineWidth = 6 * scale;
+    ctx.strokeStyle = '#7a3c00';
+    ctx.strokeText(t.text, t.x, y + 2.5 * scale);
     ctx.strokeText(t.text, t.x, y);
     const g = ctx.createLinearGradient(0, y - 10 * scale, 0, y + 10 * scale);
-    g.addColorStop(0, '#fff7c2');
-    g.addColorStop(1, '#ffb347');
+    g.addColorStop(0, '#fffbd0');
+    g.addColorStop(0.5, '#ffd23a');
+    g.addColorStop(1, '#ff9d00');
     ctx.fillStyle = g;
     ctx.fillText(t.text, t.x, y);
   }

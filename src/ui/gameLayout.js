@@ -2,8 +2,8 @@
 // superior y los márgenes del panel. El panel se ajusta luego al tablero.
 import { qs } from './dom.js';
 
-const STAGE_PADDING = 8;
-const STAGE_GAP = 10;
+const STAGE_PADDING = 0;
+const STAGE_GAP = 22;
 
 export function measureGameArea() {
   const screen = qs('#screen-game');
@@ -17,6 +17,6 @@ export function measureGameArea() {
 // La barra superior toma el mismo ancho que el panel del tablero.
 export function alignHudToStage(canvas) {
   const hud = qs('#screen-game .hud');
-  hud.style.width = `${canvas.getBoundingClientRect().width + STAGE_PADDING * 2}px`;
+  hud.style.width = `${Math.max(300, canvas.getBoundingClientRect().width)}px`;
   hud.style.alignSelf = 'center';
 }

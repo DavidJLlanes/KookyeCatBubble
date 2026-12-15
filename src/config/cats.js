@@ -3,8 +3,8 @@
 const SHARED = Object.freeze({
   nose: '#f29aa3',
   earInner: '#f6bcc2',
-  outline: '#6b4232',
-  blush: 'rgba(255, 130, 145, 0.32)',
+  outline: '#9a5f3c',
+  blush: 'rgba(255, 110, 130, 0.42)',
 });
 
 export const CATS = Object.freeze({
@@ -13,8 +13,8 @@ export const CATS = Object.freeze({
     name: 'Suki',
     pattern: 'bicolor',
     base: '#fffaf2',
-    patch: '#eb9852',
-    stripe: '#c86f2e',
+    patch: '#f39a45',
+    stripe: '#d06a22',
     belly: '#fffaf2',
     eye: '#efa22a',
   },

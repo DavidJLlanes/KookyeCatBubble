@@ -1,21 +1,37 @@
-// Burbujas decorativas que suben por el fondo (posiciones fijas por semilla).
-import { createRng } from '../core/rng.js';
+// Lienzo de fondo a pantalla completa con el escenario del mundo.
+// Se anima a 30 fps (es decorado: no necesita más) y se pausa si la pestaña
+// no se ve.
+import { createScenery } from '../render/scenery/scenery.js';
+import { themeFor } from '../config/themes.js';
 
-const COUNT = 12;
+const FRAME_MS = 1000 / 30;
+const MAX_DPR = 1.5;
 
-export function fillBackdrop(container) {
-  const rng = createRng(20261215);
-  const fragment = document.createDocumentFragment();
-  for (let i = 0; i < COUNT; i++) {
-    const bubble = document.createElement('span');
-    const size = 2 + rng() * 6;
-    bubble.className = 'float-bubble';
-    bubble.style.width = `${size}vmax`;
-    bubble.style.height = `${size}vmax`;
-    bubble.style.left = `${rng() * 100}%`;
-    bubble.style.animationDuration = `${18 + rng() * 22}s`;
-    bubble.style.animationDelay = `${-rng() * 40}s`;
-    fragment.append(bubble);
-  }
-  container.append(fragment);
+export function startBackdrop(canvas, getWorldId) {
+  const ctx = canvas.getContext('2d');
+  const scenery = createScenery();
+  let w = 0;
+  let h = 0;
+  let dpr = 1;
+  let last = 0;
+
+  const fit = () => {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+    canvas.width = Math.ceil(w * dpr);
+    canvas.height = Math.ceil(h * dpr);
+  };
+
+  const frame = (now) => {
+    requestAnimationFrame(frame);
+    if (now - last < FRAME_MS || document.hidden) return;
+    last = now;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    scenery.draw(ctx, w, h, dpr, themeFor(getWorldId()), now / 1000);
+  };
+
+  fit();
+  window.addEventListener('resize', fit);
+  requestAnimationFrame(frame);
 }

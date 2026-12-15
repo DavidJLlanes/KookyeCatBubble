@@ -8,8 +8,14 @@ function drawNose(ctx, s, palette) {
   ctx.moveTo(-0.032 * s, y - 0.016 * s);
   ctx.quadraticCurveTo(0, y - 0.03 * s, 0.032 * s, y - 0.016 * s);
   ctx.quadraticCurveTo(0, y + 0.03 * s, -0.032 * s, y - 0.016 * s);
-  ctx.fillStyle = palette.nose;
+  const g = ctx.createLinearGradient(0, y - 0.03 * s, 0, y + 0.02 * s);
+  g.addColorStop(0, '#ffc2cb');
+  g.addColorStop(1, palette.nose);
+  ctx.fillStyle = g;
   ctx.fill();
+  ctx.strokeStyle = 'rgba(160, 60, 70, 0.6)';
+  ctx.lineWidth = s * 0.006;
+  ctx.stroke();
 }
 
 function drawMouth(ctx, s, palette, mood) {

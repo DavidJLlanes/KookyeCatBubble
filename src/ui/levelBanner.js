@@ -12,7 +12,7 @@ export function createLevelBanner() {
   return {
     show(level) {
       setText(title, `${level.label} · ${level.name}`);
-      setText(goal, `★★★ con ${level.par} disparos o menos`);
+      setText(goal, `★★★ en ${level.par} disparos o menos`);
       clearTimeout(timer);
       banner.classList.add('is-visible');
       timer = setTimeout(() => banner.classList.remove('is-visible'), VISIBLE_MS);

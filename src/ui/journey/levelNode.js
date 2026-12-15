@@ -1,5 +1,5 @@
 // Un nivel del mapa: botón de cristal con su número y sus estrellas.
-const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none"/><rect x="5" y="11" width="14" height="10" rx="3"/></svg>';
 
 function starsMarkup(stars) {
   return [0, 1, 2].map((i) => `<span class="${i < stars ? 'is-on' : ''}">★</span>`).join('');
@@ -8,7 +8,7 @@ function starsMarkup(stars) {
 export function createLevelNode({ node, level, record, unlocked, current, onSelect }) {
   const button = document.createElement('button');
   const stars = record?.stars ?? 0;
-  button.className = 'level-node glass';
+  button.className = 'level-node';
   button.classList.toggle('is-locked', !unlocked);
   button.classList.toggle('is-current', current);
   button.classList.toggle('is-done', stars > 0);
