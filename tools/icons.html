@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Lienzo para exportar el icono a PNG (lo usa tools/make-icons.mjs). -->
+<html lang="es">
+<head><meta charset="utf-8"><title>Iconos</title></head>
+<body style="margin:0;background:#888">
+  <canvas id="icon"></canvas>
+  <script type="module">
+    import { drawAppIcon } from '../src/render/appIcon.js';
+    window.renderIcon = (size) => {
+      const canvas = document.getElementById('icon');
+      canvas.width = size;
+      canvas.height = size;
+      drawAppIcon(canvas.getContext('2d'), size);
+      return canvas.toDataURL('image/png');
+    };
+    window.iconReady = true;
+  </script>
+</body>
+</html>

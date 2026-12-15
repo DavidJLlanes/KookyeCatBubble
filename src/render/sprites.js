@@ -2,6 +2,7 @@
 // Dibujar una imagen es mucho más barato que repetir degradados e iconos.
 import { RADIUS } from '../config/game.js';
 import { drawBubble, drawBubbleShadow } from './bubble.js';
+import { foodWorld } from './foodSet.js';
 
 const PAD = 4;
 const SHADOW_PAD = RADIUS * 0.6;
@@ -35,7 +36,7 @@ function blit(ctx, sprite, half, x, y, scale) {
 
 export function drawBubbleSprite(ctx, code, x, y, pixelRatio, scale = 1) {
   const half = RADIUS + PAD;
-  const key = `${code}@${pixelRatio.toFixed(3)}`;
+  const key = `${foodWorld()}:${code}@${pixelRatio.toFixed(3)}`;
   blit(ctx, cached(key, (c) => drawBubble(c, RADIUS, code), half, pixelRatio), half, x, y, scale);
 }
 

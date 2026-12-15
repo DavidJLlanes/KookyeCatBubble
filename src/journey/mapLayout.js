@@ -6,12 +6,14 @@ export const MAP_TOP_SPACE = 236;
 const AMPLITUDE = 0.3;
 const FREQUENCY = 0.85;
 
-export function mapLayout(count) {
-  const height = MAP_TOP_SPACE + MAP_PADDING + Math.max(0, count - 1) * MAP_STEP_Y;
+// `bottomSpace` deja sitio bajo el nivel 1 (cartel del mundo anterior).
+export function mapLayout(count, bottomSpace = 0) {
+  const bottom = MAP_PADDING + bottomSpace;
+  const height = MAP_TOP_SPACE + bottom + Math.max(0, count - 1) * MAP_STEP_Y;
   const nodes = Array.from({ length: count }, (_, i) => ({
     index: i,
     x: 0.5 + Math.sin(i * FREQUENCY) * AMPLITUDE,
-    y: height - MAP_PADDING - i * MAP_STEP_Y,
+    y: height - bottom - i * MAP_STEP_Y,
   }));
   return { nodes, height };
 }

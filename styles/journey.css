@@ -166,9 +166,9 @@
 /* Suki, decoración y cartel del siguiente mundo */
 .suki-marker {
   position: absolute;
-  width: 70px;
-  height: 70px;
-  margin-top: 36px;
+  width: 92px;
+  height: 84px;
+  margin-top: 38px;
   transform: translate(-50%, -100%);
   z-index: 2;
   pointer-events: none;
@@ -186,9 +186,8 @@
   animation: deco-float 6s ease-in-out infinite;
 }
 
-.next-world {
+.world-sign {
   position: absolute;
-  top: 34px;
   left: 50%;
   translate: -50% 0;
   width: min(100%, 230px);
@@ -197,11 +196,47 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  font-family: var(--font);
+  color: var(--ink);
 }
 
-.next-world strong { font-size: 1.35rem; font-weight: 1000; }
-.next-world-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
-.next-world-status { margin-top: 4px; font-size: 0.85rem; color: #e8195c; }
+button.world-sign { cursor: pointer; transition: transform 0.1s ease; }
+button.world-sign:active { transform: translateY(4px); }
+button.world-sign:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+
+.next-world { top: 34px; }
+.prev-world { bottom: 18px; padding: 10px 16px 12px; width: min(100%, 200px); }
+.prev-world strong { font-size: 1.1rem; }
+
+.world-sign strong { font-size: 1.35rem; font-weight: 1000; }
+.world-sign-label { font-size: 0.7rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.world-sign-status { margin-top: 4px; font-size: 0.85rem; font-weight: 1000; color: #e8195c; }
+
+button.world-sign .world-sign-status {
+  margin-top: 8px;
+  padding: 3px 18px 4px;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  -webkit-text-stroke: 3px var(--green-edge);
+  paint-order: stroke fill;
+  background: linear-gradient(180deg, var(--green-hi), var(--green-lo));
+  border: 2px solid var(--green-edge);
+  box-shadow: 0 3px 0 var(--green-edge);
+}
+
+.prev-world .world-sign-status {
+  -webkit-text-stroke-color: var(--blue-edge) !important;
+  background: linear-gradient(180deg, var(--blue-hi), var(--blue-lo)) !important;
+  border-color: var(--blue-edge) !important;
+  box-shadow: 0 3px 0 var(--blue-edge) !important;
+}
+
+.next-world.is-open { animation: sign-bob 1.8s ease-in-out infinite; }
+
+@keyframes sign-bob {
+  0%, 100% { translate: -50% 0; }
+  50% { translate: -50% -5px; }
+}
 
 @keyframes node-bounce {
   0%, 100% { translate: 0 0; }
@@ -221,6 +256,7 @@
 @media (prefers-reduced-motion: reduce) {
   .level-node.is-current,
   .suki-marker,
-  .map-deco { animation: none; }
+  .map-deco,
+  .next-world.is-open { animation: none; }
   .journey-scroll { scroll-behavior: auto; }
 }

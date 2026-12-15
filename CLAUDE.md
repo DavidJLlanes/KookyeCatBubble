@@ -20,6 +20,9 @@ y sus variantes de color. Repo `KookyeCatBubble`, nombre del juego **Suki Bubble
 5. **Todo por código**: sin imágenes externas. Gatos, comida, fondos y sonido se
    generan con Canvas, CSS, SVG en línea y Web Audio. Única excepción: la fuente
    Nunito (OFL) incluida en `assets/fonts/`, sin peticiones a terceros.
+   Los iconos de la app (`assets/icons/`, `favicon.ico`) son PNG exportados del
+   dibujo de `src/render/appIcon.js` con `node tools/make-icons.mjs`: si cambia
+   el icono, se cambia ese archivo y se vuelven a exportar todos.
 6. **Rutas relativas siempre** (`./src/...`): el juego vive en el subpath `/bubble/`.
 7. **Vanilla JS con módulos ES nativos**, sin dependencias ni paso de build.
 

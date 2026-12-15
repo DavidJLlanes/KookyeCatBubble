@@ -1,7 +1,8 @@
 // Navegación entre pantallas: inicio → (gatos) → mapa del Viaje → partida → resultado.
-import { WORLDS, levelCount } from '../levels/index.js';
-import { worldStars, MAX_STARS } from '../journey/progress.js';
+import { currentWorld, maxJourneyStars } from '../journey/worlds.js';
+import { totalStars } from '../journey/cats.js';
 import { showScreen as show } from '../ui/screens.js';
+import { applyWorld } from '../ui/worldTheme.js';
 
 export function createFlow({ session, progressService, loop, refit, ui, sound }) {
   const { menu, journey, result, banner, cats } = ui;
@@ -20,15 +21,16 @@ export function createFlow({ session, progressService, loop, refit, ui, sound })
 
   function goHome() {
     stopGame();
-    const world = WORLDS[0];
-    const count = levelCount(0);
+    const progress = progressService.progress;
+    applyWorld(currentWorld(progress));
     showScreen('menu');
-    menu.start(worldStars(progressService.progress, world.id, count), count * MAX_STARS);
+    menu.start(totalStars(progress), maxJourneyStars());
   }
 
-  function goJourney(worldIndex = 0) {
+  function goJourney(worldIndex = currentWorld(progressService.progress)) {
     stopGame();
     menu.stop();
+    applyWorld(worldIndex);
     showScreen('journey');
     journey.show(worldIndex);
   }
@@ -45,6 +47,7 @@ export function createFlow({ session, progressService, loop, refit, ui, sound })
     menu.stop();
     showScreen('game');
     startLevel();
+    applyWorld(session.world);
     refit();
     banner.show(session.state.level, session.state.kittens.total, session.state.boss);
     loop.start();

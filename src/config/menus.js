@@ -1,0 +1,13 @@
+// Menú de cada mundo: qué comida se ve en cada color. Los códigos y los
+// colores (config/foods.js) son los mismos en todo el Viaje; cambia el dibujo.
+// Un mundo sin menú usa los dibujos del Desayuno.
+export const MENUS = Object.freeze({
+  pasteleria: {
+    r: { name: 'Cupcake', icon: 'cupcake' },
+    y: { name: 'Flan', icon: 'flan' },
+    o: { name: 'Cruasán', icon: 'croissant' },
+    b: { name: 'Macaron', icon: 'macaron' },
+    g: { name: 'Brazo de té verde', icon: 'swissroll' },
+    p: { name: 'Dónut', icon: 'donut' },
+  },
+});

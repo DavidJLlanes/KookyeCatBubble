@@ -1,6 +1,7 @@
 // Sesión de juego: qué nivel se juega, acciones del jugador y aviso de fin.
 import { END_DELAY } from '../config/game.js';
-import { getLevel, hasLevel } from '../levels/index.js';
+import { getLevel } from '../levels/index.js';
+import { nextPosition } from '../journey/worlds.js';
 import { createGameState } from '../game/state.js';
 import { updateGame } from '../game/update.js';
 import { aimAt, fire, swapLoaded } from '../game/actions.js';
@@ -30,7 +31,7 @@ export function createSession({ onEnd, getCat }) {
     worldId: state.level.worldId,
     world: position.world,
     level: position.level,
-    hasNext: hasLevel(position.world, position.level + 1),
+    hasNext: nextPosition(position.world, position.level) !== null,
   });
 
   return {
@@ -42,7 +43,13 @@ export function createSession({ onEnd, getCat }) {
     },
     start,
     retry: () => start(position.world, position.level),
-    next: () => start(position.world, position.level + 1),
+    next: () => {
+      const next = nextPosition(position.world, position.level);
+      if (next) start(next.world, next.level);
+    },
+    get world() {
+      return position.world;
+    },
     stop: () => {
       state = null;
     },

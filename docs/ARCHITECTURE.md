@@ -16,6 +16,7 @@ src/
   config/                  Datos puros
     game.js                Medidas del tablero, velocidades, tiempos
     foods.js               Comidas (código, nombre, tinte, icono)
+    menus.js               Dibujo de cada comida según el mundo (Pastelería...)
     cats.js                Paletas de gatos (Suki y variantes)
     worlds.js              Los 10 mundos
     themes.js              Paleta del escenario de cada mundo
@@ -58,6 +59,7 @@ src/
     sanitize.js            Limpia datos guardados rotos o antiguos
     mapLayout.js           Posición de cada nivel en el mapa
     cats.js                Gatos desbloqueados por estrellas totales
+    worlds.js              Mundos abiertos, mundo actual y nivel siguiente
   storage/                 localStorage seguro
     jsonStore.js · progressStore.js · settingsStore.js (música y efectos) · catStore.js (gato elegido)
   render/                  Canvas: lee el estado, nunca lo modifica
@@ -66,11 +68,13 @@ src/
     sprites.js             Caché de bolas pre-renderizadas
     bubble.js              Una bola de comida
     foods/                 Un icono de comida por archivo
+    foodSet.js             Qué menú se dibuja ahora (mundo actual)
+    appIcon.js             Icono de la app (favicon, iPhone, Android, PWA)
     cat/                   Gato por partes, solo cabeza, sombreado, pedestal y pelajes
                            (bicolor, liso, atigrado, calicó y siamés)
     kittenBubble.js        Burbuja de gatito · diners.js gatitos que se van
     specialBubble.js       Bolas especiales · specials/ iconos (queso, guindilla, caramelo, hielo)
-    boss/                  Jefes: bounds.js (dónde está) e index.js elige el dibujo (tortiton.js)
+    boss/                  Jefes: bounds.js (dónde está) e index.js elige el dibujo (tortiton.js, reina.js)
     belly.js               Tubo de la barriga
     scenery/               Escenario ilustrado: cielo, sol, nubes, colinas
     table.js               Mesa de picnic con mantel de cuadros (cacheada)

@@ -1,5 +1,4 @@
 // Arranque: crea las piezas y las conecta. La navegación vive en app/flow.js.
-import { WORLDS } from './levels/index.js';
 import { createView } from './render/view.js';
 import { drawScene } from './render/scene.js';
 import { clearSprites } from './render/sprites.js';
@@ -73,12 +72,13 @@ const ui = {
     getProgress: () => progressService.progress,
     getPalette: () => cats.palette,
     onSelect: (world, level) => flow.playLevel(world, level),
+    onWorld: (world) => flow.goJourney(world),
     onBack: () => flow.goHome(),
   }),
   result: createResult({
     onRetry: () => flow.retry(),
     onNext: () => flow.next(),
-    onMap: () => flow.goJourney(),
+    onMap: () => flow.goJourney(session.world),
     getPalette: () => cats.palette,
   }),
   banner: createLevelBanner(),
@@ -86,9 +86,11 @@ const ui = {
 
 flow = createFlow({ session, progressService, loop, refit, ui, sound });
 
-onAction(qs('#screen-game'), 'map', () => flow.goJourney());
+onAction(qs('#screen-game'), 'map', () => flow.goJourney(session.world));
 window.addEventListener('resize', () => session.state && refit());
-document.body.dataset.world = WORLDS[0].id;
 startBackdrop(qs('#scenery'), () => document.body.dataset.world);
 flow.goHome();
 document.fonts?.load('900 20px Nunito').catch(() => {});
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+}

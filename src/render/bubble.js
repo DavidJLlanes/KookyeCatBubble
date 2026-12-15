@@ -4,7 +4,7 @@ import { FOODS } from '../config/foods.js';
 import { isKittenCode } from '../config/diners.js';
 import { drawKittenBubble } from './kittenBubble.js';
 import { drawSpecialBubble } from './specialBubble.js';
-import { FOOD_ICONS } from './foods/index.js';
+import { foodIcon } from './foodSet.js';
 import { shade } from './util/color.js';
 import { circlePath, ellipsePath } from './util/shapes.js';
 
@@ -68,7 +68,7 @@ export function drawFoodBubble(ctx, r, code) {
   const food = FOODS[code];
   if (!food) return;
   drawSphere(ctx, r, food.tint);
-  drawIconWith(ctx, r, FOOD_ICONS[food.icon]);
+  drawIconWith(ctx, r, foodIcon(code));
   drawShine(ctx, r, food.tint);
 }
 

@@ -1,4 +1,5 @@
-// Pantalla del Viaje: mapa del mundo con los niveles, estrellas y Suki.
+// Pantalla del Viaje: mapa de un mundo con sus niveles, estrellas, el gato
+// elegido y carteles para cambiar de mundo.
 import { qs, setText, onAction } from '../dom.js';
 import { WORLDS, getLevel, levelCount } from '../../levels/index.js';
 import { getRecord, isUnlocked, worldStars, currentLevel, MAX_STARS } from '../../journey/progress.js';
@@ -7,9 +8,12 @@ import { createLevelNode } from './levelNode.js';
 import { createMapPath } from './mapPath.js';
 import { createSukiMarker } from './sukiMarker.js';
 import { createDecorations } from './decorations.js';
-import { createNextWorldSign } from './nextWorldSign.js';
+import { createNextWorldSign, createPrevWorldSign } from './nextWorldSign.js';
+import { isWorldUnlocked } from '../../journey/worlds.js';
 
-export function createJourney({ getProgress, getPalette, onSelect, onBack }) {
+const PREV_SIGN_SPACE = 130;
+
+export function createJourney({ getProgress, getPalette, onSelect, onWorld, onBack }) {
   const root = qs('#screen-journey');
   const scroller = qs('#journey-scroll');
   const map = qs('#journey-map');
@@ -24,9 +28,15 @@ export function createJourney({ getProgress, getPalette, onSelect, onBack }) {
     const count = levelCount(worldIndex);
     const progress = getProgress();
     const current = currentLevel(progress, world.id, count);
-    const { nodes, height } = mapLayout(count);
+    const prevSign = createPrevWorldSign(worldIndex, () => onWorld(worldIndex - 1));
+    const { nodes, height } = mapLayout(count, prevSign ? PREV_SIGN_SPACE : 0);
+    const nextSign = createNextWorldSign(worldIndex, {
+      open: isWorldUnlocked(progress, worldIndex + 1),
+      onGo: () => onWorld(worldIndex + 1),
+    });
 
-    map.replaceChildren(...createDecorations(nodes, height), createMapPath(nodes, height, current), createNextWorldSign(worldIndex));
+    map.replaceChildren(...createDecorations(nodes, height, worldIndex + 3), createMapPath(nodes, height, current), nextSign);
+    if (prevSign) map.append(prevSign);
     map.style.height = `${height}px`;
     for (const node of nodes) {
       map.append(createLevelNode({

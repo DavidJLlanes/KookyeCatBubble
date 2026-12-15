@@ -1,10 +1,11 @@
 // Acceso a mundos y niveles. Para añadir un mundo: crear su carpeta en
 // worlds/ y sumarlo a WORLDS en el mismo orden que config/worlds.js.
 import desayuno from './worlds/desayuno/index.js';
+import pasteleria from './worlds/pasteleria/index.js';
 import { parsePattern } from './parse.js';
 import { defaultPar } from './par.js';
 
-export const WORLDS = Object.freeze([desayuno]);
+export const WORLDS = Object.freeze([desayuno, pasteleria]);
 
 export const levelCount = (worldIndex) => WORLDS[worldIndex]?.levels.length ?? 0;
 

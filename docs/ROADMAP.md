@@ -66,9 +66,30 @@
 - Para añadir un gato: paleta en `config/cats.js`, su umbral en `CAT_UNLOCKS`
   y, si hace falta, un pelaje nuevo en `render/cat/patterns/`.
 
-## Fase 7 — Mundos 2 a 10
+## Fase 7 — Mundos 2 a 10 (en curso, un mundo por entrega)
 Pastelería, Pescadería, Heladería, Pizzería, Tapas de León, Dim sum, Tacos,
 Golosinas y Banquete final.
+- Base para varios mundos ✅: cada mundo tiene su menú (mismos colores y
+  códigos, dibujos nuevos en `config/menus.js`), su escenario (`config/themes.js`)
+  y su jefe. Un mundo se abre al completar el nivel 30 del anterior; el cartel
+  de arriba del mapa lleva al siguiente y el de abajo al anterior. La portada
+  suma las estrellas de todo el Viaje.
+- Mundo 2 «Pastelería» ✅: cupcake, flan, cruasán, macaron, brazo gitano de
+  té verde y dónut; cielo de algodón de azúcar; 30 niveles con helado, queso,
+  picante y gatitos desde el principio, pares fijados con el bot; jefe
+  **La Reina Tarta** en el 2-30 (22 de vida).
+- Siguiente: Mundo 3 «Pescadería».
+
+Para añadir un mundo: carpeta en `levels/worlds/<id>/`, sumarlo a `WORLDS`,
+`available: true` en `config/worlds.js`, menú en `config/menus.js`, iconos en
+`render/foods/`, escenario en `config/themes.js` y jefe en `config/bosses.js` +
+`render/boss/`.
+
+## Iconos de la app ✅
+Un único dibujo (`render/appIcon.js`: Suki en una burbuja sobre fondo rosa)
+exportado con `node tools/make-icons.mjs` a favicon (ICO y PNG), iPhone
+(apple-touch-icon 180), Android y PWA (192, 512 y adaptativo 512).
+`manifest.webmanifest` y un service worker mínimo permiten instalar el juego.
 
 ## Fase 8 — Pulido
 - PWA offline, logros, ajustes (calidad del cristal, sonido), retos por enlace.
