@@ -12,15 +12,15 @@
   flex-direction: column;
   opacity: 0;
   visibility: hidden;
-  transform: scale(0.98);
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+  transform: translateY(10px) scale(0.985);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s linear 0.4s;
 }
 
 .screen.is-active {
   opacity: 1;
   visibility: visible;
   transform: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
 .stage {
@@ -28,7 +28,7 @@
   min-height: 0;
   margin-top: 10px;
   border-radius: var(--radius-lg);
-  padding: 10px;
+  padding: 8px;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -37,5 +37,15 @@
 #game {
   display: block;
   touch-action: none;
-  border-radius: 14px;
+  border-radius: 22px;
+}
+
+/* En partida el panel se ajusta al tablero y el conjunto queda centrado. */
+#screen-game {
+  justify-content: center;
+}
+
+#screen-game .stage {
+  flex: none;
+  align-self: center;
 }

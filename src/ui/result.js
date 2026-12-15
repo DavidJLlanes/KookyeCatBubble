@@ -1,5 +1,6 @@
 // Ventana de cristal al terminar un nivel.
 import { qs, onAction, setText } from './dom.js';
+import { drawResultCat } from './resultCat.js';
 
 const WIN_TITLES = ['¡Barriga llena!', '¡Qué rico!', '¡Ñam ñam!'];
 
@@ -12,6 +13,8 @@ function badgeText(summary, improved) {
 
 export function createResult({ onRetry, onNext, onMap }) {
   const modal = qs('#result');
+  const card = qs('.result-card', modal);
+  const cat = qs('#result-cat');
   const title = qs('#result-title');
   const subtitle = qs('#result-subtitle');
   const badge = qs('#result-badge');
@@ -26,6 +29,8 @@ export function createResult({ onRetry, onNext, onMap }) {
 
   return {
     show(summary, improved = {}) {
+      drawResultCat(cat, summary.won);
+      card.classList.toggle('is-won', summary.won);
       setText(title, summary.won ? WIN_TITLES[summary.stars - 1] : '¡Ups! No queda sitio');
       setText(subtitle, `${summary.label} · ${summary.levelName}`);
       const text = badgeText(summary, improved);

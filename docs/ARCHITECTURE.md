@@ -2,13 +2,15 @@
 
 ```
 index.html                 Entrada única (rutas relativas)
+assets/fonts/              Nunito variable (OFL) — única excepción a «todo por código»
 styles/                    Un CSS por área de interfaz
+  fonts.css                @font-face de Nunito
   tokens.css               Variables: colores, radios, sombras de cristal
   base.css                 Reset y tipografía
   background.css           Fondo animado por mundo
   glass.css                Componentes de cristal (paneles y botones)
   layout.css               Pantallas y escenario
-  menu.css · hud.css · modal.css
+  menu.css · hud.css · modal.css · journey.css · banner.css
 src/
   main.js                  Arranque: crea vista, sesión, entrada y UI
   config/                  Datos puros
@@ -35,7 +37,9 @@ src/
     actions.js             Apuntar, disparar, cambiar bola
     landing.js             Qué pasa al engancharse una bola
     update.js              Paso de simulación
-    rules.js · scoring.js · effects.js · mood.js · foodPicker.js
+    effects.js             Estallidos, caídas, partículas, textos y sacudida
+    feedback.js            Qué celebrar en cada jugada
+    rules.js · scoring.js · mood.js · foodPicker.js
   journey/                 Progreso del Viaje (sin DOM)
     progress.js            Récords, desbloqueo, estrellas, nivel actual
     sanitize.js            Limpia datos guardados rotos o antiguos
@@ -48,12 +52,14 @@ src/
     sprites.js             Caché de bolas pre-renderizadas
     bubble.js              Una bola de comida
     foods/                 Un icono de comida por archivo
-    cat/                   Gato por partes + patrones de pelaje
+    cat/                   Gato por partes, sombreado, pedestal y patrones de pelaje
+    counter.js             Encimera de mármol (generada y cacheada)
     playfield.js · board.js · launcher.js · aimGuide.js · effects.js · next.js · suki.js
   input/                   Teclado y puntero → acciones
   ui/                      Pantallas DOM de cristal
-    journey/               Mapa: nodos, camino SVG, Suki en miniatura
-    menu.js · hud.js · result.js · levelBanner.js · screens.js · dom.js
+    journey/               Mapa: nodos, camino SVG, decoración, cartel del siguiente mundo
+    menu.js · hud.js · result.js · resultCat.js · levelBanner.js
+    backdrop.js · gameLayout.js · screens.js · dom.js
   app/                     Une las piezas
     session.js · loop.js · flow.js (navegación) · progressService.js
   audio/ unlocks/ achievements/   Reservadas para fases siguientes

@@ -1,0 +1,10 @@
+/* Nunito (SIL Open Font License, ver assets/fonts/OFL-Nunito.txt).
+   Fuente variable: un solo archivo para todos los grosores. */
+@font-face {
+  font-family: "Nunito";
+  src: url("../assets/fonts/nunito-latin-wght.woff2") format("woff2-variations"),
+       url("../assets/fonts/nunito-latin-wght.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}

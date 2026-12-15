@@ -14,7 +14,8 @@ y sus variantes de color. Repo `KookyeCatBubble`, nombre del juego **Suki Bubble
 3. **Organización perfecta para no refactorizar**: archivos pequeños (idealmente
    menos de ~120 líneas), una responsabilidad por archivo, carpetas por dominio.
 4. **Todo por código**: sin imágenes externas. Gatos, comida, fondos y sonido se
-   generan con Canvas, CSS, SVG en línea y Web Audio.
+   generan con Canvas, CSS, SVG en línea y Web Audio. Única excepción: la fuente
+   Nunito (OFL) incluida en `assets/fonts/`, sin peticiones a terceros.
 5. **Rutas relativas siempre** (`./src/...`): el juego vive en el subpath `/bubble/`.
 6. **Vanilla JS con módulos ES nativos**, sin dependencias ni paso de build.
 

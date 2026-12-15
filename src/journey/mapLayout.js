@@ -2,11 +2,12 @@
 // (nivel 1) hacia arriba. x es fracción del ancho (0–1), y en píxeles.
 export const MAP_STEP_Y = 92;
 export const MAP_PADDING = 70;
+export const MAP_TOP_SPACE = 190;
 const AMPLITUDE = 0.3;
 const FREQUENCY = 0.85;
 
 export function mapLayout(count) {
-  const height = MAP_PADDING * 2 + Math.max(0, count - 1) * MAP_STEP_Y;
+  const height = MAP_TOP_SPACE + MAP_PADDING + Math.max(0, count - 1) * MAP_STEP_Y;
   const nodes = Array.from({ length: count }, (_, i) => ({
     index: i,
     x: 0.5 + Math.sin(i * FREQUENCY) * AMPLITUDE,

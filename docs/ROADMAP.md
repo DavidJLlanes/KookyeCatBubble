@@ -11,6 +11,12 @@
 - 30 niveles del Mundo 1, 1 a 3 estrellas por nivel, equilibrados con un bot.
 - Guardado local del progreso, cartel de inicio de nivel y récords.
 
+## Pasada premium ✅
+- Tipografía Nunito, fondo de amanecer con burbujas y grano, cristal refinado.
+- Bolas con volumen y sombra, vitrina, techo de caramelo, encimera de mármol.
+- Lanzador con oro rosa y luces, Suki sombreada, partículas, puntos y combos.
+- Portada con pedestal, mapa con cinta y niveles-joya, resultado con Suki y rayos.
+
 ## Fase 3 — Barriga y sonido
 - Barriga de Suki que se llena al comer (objetivo de estrellas).
 - Comensales hambrientos (gatitos) como objetivo de nivel.

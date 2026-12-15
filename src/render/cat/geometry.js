@@ -25,4 +25,4 @@ export function earPath(ctx, s, side, inset = 0) {
   ctx.closePath();
 }
 
-export const outlineWidth = (s) => s * 0.022;
+export const outlineWidth = (s) => s * 0.019;

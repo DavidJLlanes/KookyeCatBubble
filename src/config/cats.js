@@ -3,7 +3,7 @@
 const SHARED = Object.freeze({
   nose: '#f29aa3',
   earInner: '#f6bcc2',
-  outline: '#5a3b2b',
+  outline: '#6b4232',
   blush: 'rgba(255, 130, 145, 0.32)',
 });
 

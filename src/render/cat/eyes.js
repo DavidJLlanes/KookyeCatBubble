@@ -1,5 +1,6 @@
 // Ojos grandes color ámbar. Siguen la puntería, parpadean y cambian con el humor.
 import { EYE, outlineWidth } from './geometry.js';
+import { shade } from '../util/color.js';
 
 function happyEye(ctx, s, x, y, r, palette) {
   ctx.beginPath();
@@ -20,9 +21,13 @@ function closedEye(ctx, s, x, y, r, palette) {
 }
 
 function openEye(ctx, s, x, y, r, palette, look, pupilScale) {
+  const iris = ctx.createRadialGradient(x, y + r * 0.35, r * 0.1, x, y, r);
+  iris.addColorStop(0, shade(palette.eye, 0.6));
+  iris.addColorStop(0.55, palette.eye);
+  iris.addColorStop(1, shade(palette.eye, -0.5));
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
-  ctx.fillStyle = palette.eye;
+  ctx.fillStyle = iris;
   ctx.fill();
   ctx.strokeStyle = palette.outline;
   ctx.lineWidth = outlineWidth(s);

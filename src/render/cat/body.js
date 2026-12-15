@@ -1,5 +1,6 @@
 // Cuerpo, barriga, manchas del cuerpo y patitas delanteras.
-import { BODY, BELLY, PAW, ovalPath, outlineWidth } from './geometry.js';
+import { BODY, BELLY, HEAD, PAW, ovalPath, outlineWidth } from './geometry.js';
+import { applyVolume, headShadowOnBody } from './shading.js';
 
 export function drawBody(ctx, s, palette, pattern) {
   ovalPath(ctx, s, BODY);
@@ -12,6 +13,8 @@ export function drawBody(ctx, s, palette, pattern) {
   ctx.fillStyle = palette.belly;
   ctx.fill();
   pattern.body(ctx, s, palette);
+  applyVolume(ctx, s, BODY);
+  headShadowOnBody(ctx, s, HEAD);
   ctx.restore();
   ovalPath(ctx, s, BODY);
   ctx.strokeStyle = palette.outline;

@@ -1,12 +1,15 @@
-/* Mapa del Viaje: camino desplazable con niveles de cristal. */
+/* Mapa del Viaje: camino de cinta brillante con niveles-joya de cristal. */
 .stage.journey-scroll {
   display: block;
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   padding: 0;
 }
+
+.stage.journey-scroll::-webkit-scrollbar { display: none; }
 
 .journey-map {
   position: relative;
@@ -25,76 +28,96 @@
 .journey-path path {
   fill: none;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.path-all {
-  stroke: rgba(255, 255, 255, 0.75);
-  stroke-width: 10;
-  stroke-dasharray: 2 16;
-}
+.path-base { stroke: rgba(255, 255, 255, 0.45); stroke-width: 18; }
+.path-dots { stroke: rgba(255, 255, 255, 0.95); stroke-width: 5; stroke-dasharray: 0.1 14; }
+.path-glow { stroke: rgba(255, 140, 120, 0.45); stroke-width: 22; filter: blur(6px); }
+.path-done { stroke: url(#path-done-grad); stroke-width: 11; }
 
-.path-done {
-  stroke: rgba(255, 143, 166, 0.85);
-  stroke-width: 10;
-}
-
+/* Nodos */
 .level-node {
   position: absolute;
-  width: 62px;
-  height: 62px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
   padding: 0;
   cursor: pointer;
-  font-family: var(--font-round);
+  font-family: var(--font-display);
   color: var(--ink);
-  transition: transform 0.18s ease;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.level-node::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  pointer-events: none;
 }
 
 .level-node:hover:not(:disabled) { transform: translate(-50%, -50%) scale(1.08); }
-.level-node:active:not(:disabled) { transform: translate(-50%, -50%) scale(0.94); }
-.level-node:focus-visible { outline: 3px solid rgba(255, 111, 145, 0.6); outline-offset: 3px; }
+.level-node:active:not(:disabled) { transform: translate(-50%, -50%) scale(0.93); }
+.level-node:focus-visible { outline: 3px solid rgba(255, 107, 129, 0.55); outline-offset: 6px; }
 
 .level-number {
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: 1.45rem;
+  font-weight: 1000;
   line-height: 1;
-  margin-top: 4px;
+  margin-top: 2px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .level-stars {
   position: absolute;
-  bottom: -14px;
+  bottom: -17px;
   display: flex;
-  gap: 1px;
-  font-size: 0.95rem;
-  color: rgba(74, 44, 33, 0.2);
+  align-items: flex-end;
+  gap: 0;
+  font-size: 1rem;
+  line-height: 1;
+  color: rgba(58, 33, 24, 0.18);
 }
 
+.level-stars span:nth-child(2) { font-size: 1.25rem; transform: translateY(2px); }
+
 .level-stars .is-on {
-  color: var(--gold);
-  text-shadow: 0 1px 3px rgba(200, 120, 20, 0.5);
+  background: linear-gradient(180deg, #fff1a8, #f5a300);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(200, 110, 0, 0.6));
 }
 
 .level-node.is-done {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.75), rgba(255, 214, 160, 0.45));
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(160deg, #fff6ea, #ffd9a8);
 }
+
+.level-node.is-done::after { border-color: rgba(255, 196, 110, 0.9); }
 
 .level-node.is-current {
   color: #fff;
-  background: linear-gradient(135deg, rgba(255, 128, 160, 0.95), rgba(255, 170, 90, 0.95));
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 42%),
+    var(--accent-gradient);
   animation: node-pulse 1.8s ease-in-out infinite;
 }
 
-.level-node.is-locked {
-  cursor: default;
-}
+.level-node.is-current .level-number { text-shadow: 0 1px 2px rgba(150, 40, 50, 0.4); }
+.level-node.is-current::after { border-color: #fff; }
 
-.level-node.is-locked svg {
-  opacity: 0.55;
-}
+.level-node.is-milestone { width: 76px; height: 76px; }
+.level-node.is-milestone::after { border-width: 3px; border-color: rgba(255, 205, 90, 0.95); }
+
+.level-node.is-locked { cursor: default; }
+.level-node.is-locked::after { border-color: rgba(255, 255, 255, 0.35); }
 
 .level-node svg {
   width: 22px;
@@ -103,23 +126,67 @@
   stroke: var(--ink-soft);
   stroke-width: 2.2;
   stroke-linecap: round;
+  opacity: 0.6;
 }
 
+/* Suki, decoración y cartel del siguiente mundo */
 .suki-marker {
   position: absolute;
   width: 64px;
   height: 64px;
-  transform: translate(-50%, -128%);
+  transform: translate(-50%, -132%);
   pointer-events: none;
-  filter: drop-shadow(0 4px 6px rgba(120, 60, 30, 0.25));
+  filter: drop-shadow(0 6px 6px rgba(120, 50, 30, 0.25));
+  animation: bob 2.4s ease-in-out infinite;
 }
 
+.map-deco {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+  opacity: 0.55;
+  filter: blur(0.4px) saturate(0.9);
+  pointer-events: none;
+  animation: deco-float 6s ease-in-out infinite;
+}
+
+.next-world {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  translate: -50% 0;
+  width: min(100%, 230px);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.next-world strong { font-family: var(--font-display); font-size: 1.25rem; font-weight: 1000; }
+.next-world-label { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+.next-world-status { margin-top: 4px; font-size: 0.8rem; color: #c0602a; font-weight: 800; }
+
 @keyframes node-pulse {
-  0%, 100% { box-shadow: var(--glass-shadow), 0 0 0 0 rgba(255, 111, 145, 0.45); }
-  50% { box-shadow: var(--glass-shadow), 0 0 0 12px rgba(255, 111, 145, 0); }
+  0%, 100% { box-shadow: var(--glass-shadow), 0 0 0 0 rgba(255, 107, 129, 0.5); }
+  50% { box-shadow: var(--glass-shadow), 0 0 0 14px rgba(255, 107, 129, 0); }
+}
+
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+
+@keyframes deco-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .level-node.is-current { animation: none; }
-  .journey-scroll { scroll-behavior: auto; }
+  .level-node.is-current,
+  .suki-marker,
+  .map-deco { animation: none; }
+  .stage.journey-scroll { scroll-behavior: auto; }
 }

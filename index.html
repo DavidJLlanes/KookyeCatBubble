@@ -3,50 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffd7c2">
+  <meta name="theme-color" content="#ffd2bd">
   <meta name="description" content="Suki Bubbles: un bubble shooter glotón con gatos.">
   <title>Suki Bubbles</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ff8fa6'/%3E%3Cellipse cx='23' cy='22' rx='9' ry='5' fill='white' opacity='.7' transform='rotate(-30 23 22)'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3'%3E%3Cstop offset='0' stop-color='%23ffd1db'/%3E%3Cstop offset='1' stop-color='%23ff6b81'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)'/%3E%3Cellipse cx='23' cy='21' rx='9' ry='5' fill='white' opacity='.75' transform='rotate(-30 23 21)'/%3E%3C/svg%3E">
+  <link rel="preload" href="./assets/fonts/nunito-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles/fonts.css">
   <link rel="stylesheet" href="./styles/tokens.css">
   <link rel="stylesheet" href="./styles/base.css">
   <link rel="stylesheet" href="./styles/background.css">
   <link rel="stylesheet" href="./styles/glass.css">
   <link rel="stylesheet" href="./styles/layout.css">
-  <link rel="stylesheet" href="./styles/menu.css">
   <link rel="stylesheet" href="./styles/hud.css">
-  <link rel="stylesheet" href="./styles/modal.css">
+  <link rel="stylesheet" href="./styles/menu.css">
   <link rel="stylesheet" href="./styles/journey.css">
   <link rel="stylesheet" href="./styles/banner.css">
+  <link rel="stylesheet" href="./styles/modal.css">
 </head>
 <body>
-  <div class="bg" aria-hidden="true">
-    <span class="blob blob-1"></span>
-    <span class="blob blob-2"></span>
-    <span class="blob blob-3"></span>
-    <span class="blob blob-4"></span>
+  <div id="backdrop" class="bg" aria-hidden="true">
+    <span class="glow glow-1"></span>
+    <span class="glow glow-2"></span>
+    <span class="glow glow-3"></span>
   </div>
 
   <main id="app">
-    <section id="screen-menu" class="screen" aria-label="Menú principal">
-      <div class="glass card menu-card">
-        <canvas id="menu-cat" class="menu-cat" width="240" height="240" aria-label="Suki, el gato"></canvas>
-        <h1 class="title">Suki <span>Bubbles</span></h1>
-        <p class="tagline">Un gato glotón contra montañas de comida</p>
-        <p id="menu-stars" class="menu-stars">★ 0 de 90</p>
-        <div class="menu-actions">
-          <button class="glass-btn primary" data-action="play">Jugar</button>
+    <section id="screen-menu" class="screen" aria-label="Inicio">
+      <div class="menu-hero">
+        <h1 class="title" aria-label="Suki Bubbles">
+          <span class="title-top">Suki</span>
+          <span class="title-bottom">Bubbles</span>
+        </h1>
+        <canvas id="menu-cat" class="menu-cat" aria-label="Suki rodeada de comida"></canvas>
+        <div class="glass card menu-panel">
+          <p class="tagline">Un gato glotón contra montañas de comida</p>
+          <p class="star-chip"><span class="star-icon">★</span><span id="menu-stars">0 de 90</span></p>
+          <button class="glass-btn primary big" data-action="play">Jugar</button>
+          <p class="hint">Apunta, dispara y junta 3 comidas iguales</p>
         </div>
-        <p class="hint">Apunta, dispara y junta 3 comidas iguales</p>
       </div>
     </section>
 
     <section id="screen-journey" class="screen" aria-label="Mapa del Viaje">
-      <header class="hud">
-        <button class="glass-btn icon" data-action="home" aria-label="Volver al inicio">
+      <header class="hud glass">
+        <button class="glass-btn icon-btn" data-action="home" aria-label="Volver al inicio">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
-        <div class="glass pill wide"><span class="pill-label">Mundo</span><span id="journey-world">1 · Desayuno</span></div>
-        <div class="glass pill"><span class="pill-label">Estrellas</span><span id="journey-stars">★ 0/90</span></div>
+        <div class="hud-item wide">
+          <span class="hud-label" id="journey-world-label">Mundo 1</span>
+          <span class="hud-value" id="journey-world">Desayuno</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Estrellas</span>
+          <span class="hud-value" id="journey-stars">0/90</span>
+        </div>
       </header>
       <div id="journey-scroll" class="stage glass journey-scroll">
         <div id="journey-map" class="journey-map"></div>
@@ -54,14 +64,21 @@
     </section>
 
     <section id="screen-game" class="screen" aria-label="Partida">
-      <header class="hud">
-        <button class="glass-btn icon" data-action="map" aria-label="Volver al mapa">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <header class="hud glass">
+        <button class="glass-btn icon-btn" data-action="map" aria-label="Volver al mapa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
-        <div class="glass pill"><span class="pill-label">Nivel</span><span id="hud-level">1-1</span></div>
-        <div class="glass pill"><span class="pill-label">Puntos</span><span id="hud-score">0</span></div>
-        <div class="glass pill" id="hud-ceiling-pill" title="Disparos hasta que baje el techo">
-          <span class="pill-label">Techo</span><span id="hud-ceiling">0</span>
+        <div class="hud-item">
+          <span class="hud-label">Nivel</span>
+          <span class="hud-value" id="hud-level">1-1</span>
+        </div>
+        <div class="hud-item wide">
+          <span class="hud-label">Puntos</span>
+          <span class="hud-value" id="hud-score">0</span>
+        </div>
+        <div class="hud-item hud-ceiling" id="hud-ceiling-pill" title="Disparos hasta que baje el techo">
+          <span class="hud-label">Techo</span>
+          <span class="dots" id="hud-ceiling"></span>
         </div>
       </header>
       <div id="stage" class="stage glass">
@@ -75,11 +92,15 @@
 
     <div id="result" class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
       <div class="glass card result-card">
+        <canvas id="result-cat" class="result-cat" aria-hidden="true"></canvas>
         <h2 id="result-title">¡Barriga llena!</h2>
         <p id="result-subtitle" class="subtitle"></p>
         <p id="result-badge" class="result-badge" hidden></p>
-        <div class="stars" aria-label="Estrellas">
-          <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <div class="stars-wrap">
+          <div class="rays" aria-hidden="true"></div>
+          <div class="stars" aria-label="Estrellas">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
         </div>
         <dl class="result-stats">
           <div><dt>Puntos</dt><dd id="result-score">0</dd></div>
@@ -87,8 +108,10 @@
         </dl>
         <div class="result-actions">
           <button class="glass-btn primary" data-action="next">Siguiente</button>
-          <button class="glass-btn" data-action="retry">Repetir</button>
-          <button class="glass-btn" data-action="map">Mapa</button>
+          <div class="result-row">
+            <button class="glass-btn" data-action="retry">Repetir</button>
+            <button class="glass-btn" data-action="map">Mapa</button>
+          </div>
         </div>
       </div>
     </div>

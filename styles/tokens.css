@@ -1,39 +1,47 @@
 /* Variables de diseño. Los mundos cambian solo las variables --world-*. */
 :root {
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
-  --font-round: ui-rounded, "SF Pro Rounded", "Nunito", -apple-system, system-ui, sans-serif;
+  --font: "Nunito", ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  --font-display: "Nunito", ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
 
-  --ink: #4a2c21;
-  --ink-soft: rgba(74, 44, 33, 0.65);
-  --accent: #ff6f91;
-  --accent-2: #ffb35c;
-  --gold: #ffc53d;
+  --ink: #3a2118;
+  --ink-soft: rgba(58, 33, 24, 0.62);
+  --ink-faint: rgba(58, 33, 24, 0.18);
+  --coral: #ff6b81;
+  --honey: #ffb347;
+  --gold: #f7b500;
+  --gold-soft: #ffd978;
+  --accent-gradient: linear-gradient(135deg, #ff6b8a 0%, #ff8f6b 50%, #ffb347 100%);
 
-  --radius-lg: 28px;
-  --radius-md: 18px;
+  --radius-lg: 30px;
+  --radius-md: 20px;
   --radius-pill: 999px;
 
-  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.16));
-  --glass-border: rgba(255, 255, 255, 0.6);
-  --glass-blur: blur(20px) saturate(180%);
+  --glass-bg: linear-gradient(160deg,
+      rgba(255, 255, 255, 0.66) 0%,
+      rgba(255, 255, 255, 0.3) 48%,
+      rgba(255, 255, 255, 0.2) 100%);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-blur: blur(26px) saturate(190%);
   --glass-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.2),
-    0 12px 32px rgba(120, 60, 30, 0.16);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -12px 24px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(90, 40, 20, 0.08),
+    0 20px 44px -14px rgba(120, 50, 30, 0.32);
 
-  --world-a: #ffe3c9;
-  --world-b: #ffc9d4;
-  --blob-1: #ffb36b;
-  --blob-2: #ff86a8;
-  --blob-3: #9be08a;
-  --blob-4: #8fc2ff;
+  --world-top: #ffe9d2;
+  --world-mid: #ffc8b4;
+  --world-bottom: #f4a3b6;
+  --world-glow-1: #ffd27a;
+  --world-glow-2: #c9b6f5;
+  --world-glow-3: #9fe0c0;
 }
 
 body[data-world="desayuno"] {
-  --world-a: #fff0d6;
-  --world-b: #ffd0c4;
-  --blob-1: #ffc06e;
-  --blob-2: #ff8fa8;
-  --blob-3: #a6e38f;
-  --blob-4: #9cc7ff;
+  --world-top: #ffecd4;
+  --world-mid: #ffc7b0;
+  --world-bottom: #f39fb3;
+  --world-glow-1: #ffd27a;
+  --world-glow-2: #cbb7f7;
+  --world-glow-3: #a6e3bf;
 }

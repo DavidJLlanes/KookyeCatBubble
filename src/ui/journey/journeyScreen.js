@@ -6,12 +6,15 @@ import { mapLayout } from '../../journey/mapLayout.js';
 import { createLevelNode } from './levelNode.js';
 import { createMapPath } from './mapPath.js';
 import { createSukiMarker } from './sukiMarker.js';
+import { createDecorations } from './decorations.js';
+import { createNextWorldSign } from './nextWorldSign.js';
 
 export function createJourney({ getProgress, onSelect, onBack }) {
   const root = qs('#screen-journey');
   const scroller = qs('#journey-scroll');
   const map = qs('#journey-map');
   const worldLabel = qs('#journey-world');
+  const worldNumber = qs('#journey-world-label');
   const starsLabel = qs('#journey-stars');
 
   onAction(root, 'home', onBack);
@@ -23,7 +26,7 @@ export function createJourney({ getProgress, onSelect, onBack }) {
     const current = currentLevel(progress, world.id, count);
     const { nodes, height } = mapLayout(count);
 
-    map.replaceChildren(createMapPath(nodes, height, current));
+    map.replaceChildren(...createDecorations(nodes, height), createMapPath(nodes, height, current), createNextWorldSign(worldIndex));
     map.style.height = `${height}px`;
     for (const node of nodes) {
       map.append(createLevelNode({
@@ -37,7 +40,8 @@ export function createJourney({ getProgress, onSelect, onBack }) {
     }
     map.append(createSukiMarker(nodes[current]));
 
-    setText(worldLabel, `${worldIndex + 1} · ${world.name}`);
+    setText(worldNumber, `Mundo ${worldIndex + 1}`);
+    setText(worldLabel, world.name);
     setText(starsLabel, `★ ${worldStars(progress, world.id, count)}/${count * MAX_STARS}`);
     return nodes[current];
   }

@@ -12,6 +12,7 @@ import { setMood } from './mood.js';
 import { popScore, dropScore, clearBonus } from './scoring.js';
 import { isCleared, isOverflowing, computeStars } from './rules.js';
 import { refreshLoaded } from './foodPicker.js';
+import { celebrate } from './feedback.js';
 
 function popCells(state, cells) {
   const oy = boardOffsetY(state);
@@ -56,10 +57,13 @@ export function land(state, contact) {
   state.board[cell.row][cell.col] = shot.type;
   const cluster = findCluster(state.board, cell.row, cell.col);
   if (cluster.length >= MATCH_MIN) {
+    const popped = cluster.map(([r, c]) => [r, c, state.board[r][c]]);
     popCells(state, cluster);
     const floating = findFloating(state.board);
     dropCells(state, floating);
-    state.score += popScore(cluster.length) + dropScore(floating.length);
+    const points = popScore(cluster.length) + dropScore(floating.length);
+    state.score += points;
+    celebrate(state, popped, floating.length, points, boardOffsetY(state));
     setMood(state, 'happy');
   }
   afterShot(state);

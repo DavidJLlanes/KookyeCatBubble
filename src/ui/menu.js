@@ -1,32 +1,50 @@
-// Menú principal con Suki animada.
+// Portada: Suki sobre su pedestal con burbujas de comida flotando alrededor.
 import { qs, onAction, setText } from './dom.js';
 import { CATS, DEFAULT_CAT } from '../config/cats.js';
 import { drawCat } from '../render/cat/drawCat.js';
+import { drawPedestal } from '../render/cat/pedestal.js';
+import { drawBubbleSprite } from '../render/sprites.js';
 
-const SIZE = 240;
+const W = 320;
+const H = 288;
+const ORBIT = [
+  { code: 'r', x: 52, y: 70, s: 0.95, phase: 0 },
+  { code: 'y', x: 268, y: 58, s: 1.05, phase: 1.3 },
+  { code: 'b', x: 34, y: 168, s: 0.8, phase: 2.4 },
+  { code: 'g', x: 290, y: 160, s: 0.85, phase: 3.1 },
+  { code: 'p', x: 92, y: 22, s: 0.65, phase: 4.2 },
+  { code: 'o', x: 232, y: 12, s: 0.7, phase: 5 },
+];
 
 export function createMenu({ onPlay }) {
   const root = qs('#screen-menu');
   const canvas = qs('#menu-cat');
   const ctx = canvas.getContext('2d');
+  const starsLabel = qs('#menu-stars');
   let raf = 0;
+  let dpr = 1;
 
   onAction(root, 'play', onPlay);
 
   const fit = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = SIZE * dpr;
-    canvas.height = SIZE * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dpr = Math.min(window.devicePixelRatio || 1, 2) * (canvas.clientWidth / W || 1);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
   };
 
   const frame = (now) => {
     const t = now / 1000;
-    ctx.clearRect(0, 0, SIZE, SIZE);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    for (const b of ORBIT) {
+      const bob = Math.sin(t * 1.1 + b.phase) * 7;
+      drawBubbleSprite(ctx, b.code, b.x, b.y + bob, dpr * 1.2, b.s * 1.2);
+    }
+    drawPedestal(ctx, W / 2, H - 22, 190);
     drawCat(ctx, {
-      x: 108,
-      y: 228,
-      size: 190,
+      x: W / 2 - 8,
+      y: H - 24,
+      size: 210,
       palette: CATS[DEFAULT_CAT],
       mood: Math.sin(t * 0.5) > 0.85 ? 'happy' : 'idle',
       look: { x: Math.sin(t * 0.8) * 0.7, y: Math.cos(t * 0.6) * 0.3 },
@@ -35,11 +53,9 @@ export function createMenu({ onPlay }) {
     raf = requestAnimationFrame(frame);
   };
 
-  const starsLabel = qs('#menu-stars');
-
   return {
     start(stars, maxStars) {
-      setText(starsLabel, `★ ${stars} de ${maxStars}`);
+      setText(starsLabel, `${stars} de ${maxStars}`);
       fit();
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(frame);

@@ -2,7 +2,7 @@
 import { drawPlayfield } from './playfield.js';
 import { drawBoard } from './board.js';
 import { drawAimGuide } from './aimGuide.js';
-import { drawEffects } from './effects.js';
+import { drawEffects, drawFloatingTexts, shakeOffset } from './effects.js';
 import { drawLauncher, drawShot } from './launcher.js';
 import { drawNext } from './next.js';
 import { drawSuki } from './suki.js';
@@ -10,12 +10,17 @@ import { drawSuki } from './suki.js';
 export function drawScene(view, state, time) {
   const { ctx, pixelRatio } = view;
   view.begin();
-  drawPlayfield(ctx, state, time);
+  const shake = shakeOffset(state.effects, time);
+  ctx.save();
+  ctx.translate(shake.x, shake.y);
+  drawPlayfield(ctx, state, time, pixelRatio);
   drawBoard(ctx, state, pixelRatio);
   if (state.status === 'playing' && !state.shot) drawAimGuide(ctx, state, time);
-  drawLauncher(ctx, state, pixelRatio);
-  drawNext(ctx, state, pixelRatio);
+  drawLauncher(ctx, state, pixelRatio, time);
+  drawNext(ctx, state, pixelRatio, time);
   drawSuki(ctx, state, time);
   drawShot(ctx, state, pixelRatio);
   drawEffects(ctx, state.effects, pixelRatio);
+  ctx.restore();
+  drawFloatingTexts(ctx, state.effects);
 }

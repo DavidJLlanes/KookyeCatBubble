@@ -1,17 +1,15 @@
-// Ajusta el lienzo al contenedor, a la densidad de píxeles y convierte
-// coordenadas de pantalla a coordenadas lógicas del juego.
+// Ajusta el lienzo al espacio disponible (que da `measure`), a la densidad
+// de píxeles, y convierte coordenadas de pantalla a coordenadas del juego.
 import { BOARD_WIDTH, BOARD_HEIGHT } from '../config/game.js';
 
 const MAX_DPR = 2;
 
-export function createView(canvas, container) {
+export function createView(canvas, measure) {
   const ctx = canvas.getContext('2d');
   const view = { canvas, ctx, scale: 1, pixelRatio: 1 };
 
   view.resize = () => {
-    const css = getComputedStyle(container);
-    const w = container.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
-    const h = container.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
+    const { width: w, height: h } = measure();
     const scale = Math.max(0.1, Math.min(w / BOARD_WIDTH, h / BOARD_HEIGHT));
     const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
     canvas.style.width = `${BOARD_WIDTH * scale}px`;
