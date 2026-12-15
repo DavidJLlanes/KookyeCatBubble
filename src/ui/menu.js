@@ -3,6 +3,7 @@ import { qs, onAction, setText } from './dom.js';
 import { drawCat } from '../render/cat/drawCat.js';
 import { drawPedestal } from '../render/cat/pedestal.js';
 import { drawBubbleSprite } from '../render/sprites.js';
+import { gameMaxDpr } from '../render/quality.js';
 
 const W = 320;
 const H = 288;
@@ -16,7 +17,7 @@ const ORBIT = [
   { code: 'o', x: 232, y: 32, s: 0.7, phase: 5 },
 ];
 
-export function createMenu({ onPlay, onCats, getPalette }) {
+export function createMenu({ onPlay, onCats, onSettings, onShow, getPalette }) {
   const root = qs('#screen-menu');
   const canvas = qs('#menu-cat');
   const ctx = canvas.getContext('2d');
@@ -27,9 +28,10 @@ export function createMenu({ onPlay, onCats, getPalette }) {
 
   onAction(root, 'play', onPlay);
   onAction(root, 'cats', onCats);
+  onAction(root, 'settings', onSettings);
 
   const fit = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2) * (canvas.clientWidth / W || 1);
+    dpr = Math.min(window.devicePixelRatio || 1, gameMaxDpr()) * (canvas.clientWidth / W || 1);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
   };
@@ -59,6 +61,7 @@ export function createMenu({ onPlay, onCats, getPalette }) {
     start(stars, maxStars) {
       setText(starsLabel, `${stars} de ${maxStars}`);
       palette = getPalette();
+      onShow?.();
       fit();
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(frame);

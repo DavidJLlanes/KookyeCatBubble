@@ -35,6 +35,13 @@ export function createFlow({ session, progressService, loop, refit, ui, sound })
     journey.show(worldIndex);
   }
 
+  function goSettings() {
+    stopGame();
+    menu.stop();
+    showScreen('settings');
+    ui.settings.show();
+  }
+
   function goCats() {
     stopGame();
     menu.stop();
@@ -62,6 +69,7 @@ export function createFlow({ session, progressService, loop, refit, ui, sound })
     goHome,
     goJourney,
     goCats,
+    goSettings,
     finish,
     playLevel: (world, level) => play(() => session.start(world, level)),
     retry: () => play(session.retry),

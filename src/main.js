@@ -26,6 +26,9 @@ import { createAudio } from './audio/engine.js';
 import { trackViewport } from './ui/viewport.js';
 import { createSettingsStore } from './storage/settingsStore.js';
 import { connectSound } from './app/sound.js';
+import { createSettingsService } from './app/settingsService.js';
+import { enableOffline } from './app/offline.js';
+import { createSettingsScreen } from './ui/settings/settingsScreen.js';
 
 let flow = null;
 
@@ -36,7 +39,8 @@ const settingsStore = createSettingsStore(browserStorage());
 const cats = createCatService({ store: createCatStore(browserStorage()), getProgress: () => progressService.progress });
 const audio = createAudio(settingsStore.load());
 const sound = connectSound(audio);
-bindSoundToggles(qs('#screen-menu'), { audio, save: settingsStore.save });
+const settings = createSettingsService({ store: settingsStore, audio, onQuality: () => refitAll() });
+const menuToggles = bindSoundToggles(qs('#screen-menu'), settings);
 const session = createSession({ onEnd: (summary) => flow.finish(summary), getCat: () => cats.id });
 
 const controls = {
@@ -65,9 +69,21 @@ const refit = () => {
   alignHudToStage(view.canvas);
   clearSprites();
 };
+let backdrop = null;
+const refitAll = () => {
+  backdrop?.refit();
+  if (session.state) refit();
+};
 
 const ui = {
-  menu: createMenu({ onPlay: () => flow.goJourney(), onCats: () => flow.goCats(), getPalette: () => cats.palette }),
+  menu: createMenu({
+    onPlay: () => flow.goJourney(),
+    onCats: () => flow.goCats(),
+    onSettings: () => flow.goSettings(),
+    onShow: () => menuToggles.paint(),
+    getPalette: () => cats.palette,
+  }),
+  settings: createSettingsScreen({ settings, onBack: () => flow.goHome() }),
   cats: createCatsScreen({ cats, onBack: () => flow.goHome() }),
   journey: createJourney({
     getProgress: () => progressService.progress,
@@ -89,9 +105,7 @@ flow = createFlow({ session, progressService, loop, refit, ui, sound });
 
 onAction(qs('#screen-game'), 'map', () => flow.goJourney(session.world));
 trackViewport(() => session.state && refit());
-startBackdrop(qs('#scenery'), () => document.body.dataset.world);
+backdrop = startBackdrop(qs('#scenery'), () => document.body.dataset.world);
 flow.goHome();
 document.fonts?.load('900 20px Nunito').catch(() => {});
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
-}
+enableOffline();

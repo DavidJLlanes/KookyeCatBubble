@@ -61,9 +61,10 @@ src/
     cats.js                Gatos desbloqueados por estrellas totales
     worlds.js              Mundos abiertos, mundo actual y nivel siguiente
   storage/                 localStorage seguro
-    jsonStore.js · progressStore.js · settingsStore.js (música y efectos) · catStore.js (gato elegido)
+    jsonStore.js · progressStore.js · settingsStore.js (música, efectos y calidad) · catStore.js (gato elegido)
   render/                  Canvas: lee el estado, nunca lo modifica
     view.js                Tamaño, DPR y coordenadas
+    quality.js             Calidad gráfica elegida (densidad máxima y fps del fondo)
     scene.js               Orden de dibujo
     sprites.js             Caché de bolas pre-renderizadas
     bubble.js              Una bola de comida
@@ -83,10 +84,11 @@ src/
   ui/                      Pantallas DOM de cristal
     journey/               Mapa: nodos, camino SVG, decoración, cartel del siguiente mundo
     cats/                  Pantalla «Gatos»: tarjetas y retratos (silueta si está bloqueado)
+    settings/              Pantalla «Ajustes» y aviso de si ya se puede jugar sin conexión
     menu.js · hud.js · result.js · resultCat.js · levelBanner.js · soundToggles.js
     backdrop.js (escenario animado a 30 fps) · gameLayout.js · screens.js · dom.js
   app/                     Une las piezas
-    session.js · loop.js · flow.js (navegación) · progressService.js · catService.js
+    session.js · loop.js · flow.js (navegación) · progressService.js · catService.js · settingsService.js · offline.js (service worker)
     sound.js               Avisos de la partida → efectos; música por pantalla
   audio/                   Web Audio, todo sintetizado
     engine.js              AudioContext al primer toque, buses de música y efectos

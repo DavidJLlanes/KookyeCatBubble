@@ -22,5 +22,7 @@ test('cada pista tiene melodía y bajo de la misma longitud', () => {
 
 test('ajustes guardados rotos vuelven a los de serie', () => {
   assert.deepEqual(sanitizeSettings(null), DEFAULT_SETTINGS);
-  assert.deepEqual(sanitizeSettings({ music: 'sí', sfx: false }), { music: true, sfx: false });
+  assert.deepEqual(sanitizeSettings({ music: 'sí', sfx: false }), { music: true, sfx: false, quality: 'alta' });
+  assert.equal(sanitizeSettings({ quality: 'ahorro' }).quality, 'ahorro');
+  assert.equal(sanitizeSettings({ quality: 'ultra' }).quality, 'alta');
 });

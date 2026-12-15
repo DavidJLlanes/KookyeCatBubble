@@ -1,11 +1,12 @@
-// Botones de música y efectos de la portada. Recuerdan su estado.
-export function bindSoundToggles(root, { audio, save }) {
+// Botones de música y efectos (portada y Ajustes). Recuerdan su estado y
+// `paint` los repinta al volver a la pantalla.
+export function bindSoundToggles(root, settings) {
   const buttons = [...root.querySelectorAll('[data-toggle]')];
 
   const paint = () => {
-    const settings = audio.settings;
+    const current = settings.get();
     for (const button of buttons) {
-      const on = settings[button.dataset.toggle];
+      const on = current[button.dataset.toggle];
       button.classList.toggle('is-off', !on);
       button.setAttribute('aria-pressed', String(on));
     }
@@ -14,11 +15,10 @@ export function bindSoundToggles(root, { audio, save }) {
   for (const button of buttons) {
     button.addEventListener('click', () => {
       const key = button.dataset.toggle;
-      audio.unlock();
-      audio.set(key, !audio.settings[key]);
-      save(audio.settings);
+      settings.setSound(key, !settings.get()[key]);
       paint();
     });
   }
   paint();
+  return { paint };
 }

@@ -1,0 +1,129 @@
+/* Ajustes: botón de la portada, panel crema con interruptores y selector. */
+.menu-pair {
+  display: flex;
+  gap: 12px;
+  margin-top: -6px;
+}
+
+.menu-pair .btn-cats { margin-top: 0; }
+
+.btn-settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  padding: 0.4em 1.1em 0.45em;
+}
+
+.btn-settings svg {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+  filter: drop-shadow(0 2px 0 var(--blue-edge));
+}
+
+.settings-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 22px 4px 26px;
+}
+
+.settings-panel {
+  max-width: 420px;
+  margin: 0 auto;
+  color: var(--ink);
+}
+
+.settings-title {
+  margin: 14px 0 8px;
+  font-size: 0.8rem;
+  font-weight: 1000;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a0601a;
+}
+
+.settings-title:first-child { margin-top: 0; }
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 1.2rem;
+  font-weight: 1000;
+}
+
+.settings-note {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #7a5a3a;
+}
+
+/* Interruptor verde (encendido) o gris (apagado) con bolita blanca. */
+.switch {
+  position: relative;
+  width: 64px;
+  height: 36px;
+  border: 3px solid #2f8a10;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #8fe84a, #4cbc1c);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 3px 0 #2f8a10;
+  cursor: pointer;
+}
+
+.switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 30px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #e8e8f0);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+  transition: left 0.15s ease;
+}
+
+.switch.is-off {
+  border-color: #6a7488;
+  background: linear-gradient(180deg, #cfd8e6, #95a3bb);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 3px 0 #6a7488;
+}
+
+.switch.is-off .switch-knob { left: 2px; }
+.switch:focus-visible, .segment:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+
+/* Selector de dos opciones con la elegida en azul brillante. */
+.segmented {
+  display: flex;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 999px;
+  background: rgba(120, 70, 20, 0.15);
+  box-shadow: inset 0 2px 4px rgba(80, 40, 0, 0.25);
+}
+
+.segment {
+  flex: 1;
+  padding: 8px 0 9px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font);
+  font-size: 1.05rem;
+  font-weight: 1000;
+  color: #7a5a3a;
+  background: transparent;
+  cursor: pointer;
+}
+
+.segment.is-on {
+  color: #fff;
+  background: linear-gradient(180deg, var(--blue-hi), var(--blue-lo));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 3px 0 var(--blue-edge);
+  text-shadow: 0 2px 0 var(--blue-edge);
+}

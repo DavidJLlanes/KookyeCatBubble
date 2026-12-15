@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <!-- Más hueco para la lista de archivos cargados: el modo sin conexión la usa. -->
+  <script>performance.setResourceTimingBufferSize?.(2000);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#2fa8ff">
   <meta name="description" content="Suki Bubbles: un bubble shooter glotón con gatos.">
@@ -28,6 +30,7 @@
   <link rel="stylesheet" href="./styles/menu.css">
   <link rel="stylesheet" href="./styles/journey.css">
   <link rel="stylesheet" href="./styles/cats.css">
+  <link rel="stylesheet" href="./styles/settings.css">
   <link rel="stylesheet" href="./styles/banner.css">
   <link rel="stylesheet" href="./styles/modal.css">
 </head>
@@ -43,10 +46,16 @@
       <canvas id="menu-cat" class="menu-cat" aria-label="Suki rodeada de comida"></canvas>
       <div class="menu-bottom">
         <button class="btn btn-big" data-action="play">Jugar</button>
-        <button class="btn btn-orange btn-cats" data-action="cats">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6.5" r="2"/><circle cx="14" cy="6.5" r="2"/><circle cx="18" cy="10" r="2"/></svg>
-          Gatos
-        </button>
+        <div class="menu-pair">
+          <button class="btn btn-orange btn-cats" data-action="cats">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6.5" r="2"/><circle cx="14" cy="6.5" r="2"/><circle cx="18" cy="10" r="2"/></svg>
+            Gatos
+          </button>
+          <button class="btn btn-blue btn-settings" data-action="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4z"/></svg>
+            Ajustes
+          </button>
+        </div>
         <div class="menu-row">
           <button class="btn btn-blue btn-round sound-toggle" data-toggle="music" aria-pressed="true" aria-label="Música">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off-slash" d="M3 3l18 18"/></svg>
@@ -75,6 +84,39 @@
       </header>
       <div id="journey-scroll" class="journey-scroll">
         <div id="journey-map" class="journey-map"></div>
+      </div>
+    </section>
+
+    <section id="screen-settings" class="screen" aria-label="Ajustes">
+      <header class="bar hud">
+        <button class="btn btn-red btn-round" data-action="home" aria-label="Volver al inicio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="hud-item wide">
+          <span class="hud-label">Suki Bubbles</span>
+          <span class="hud-value outlined on-blue">Ajustes</span>
+        </div>
+      </header>
+      <div class="settings-scroll">
+        <div class="panel settings-panel">
+          <h2 class="settings-title">Sonido</h2>
+          <div class="settings-row">
+            <span>Música</span>
+            <button class="switch" data-toggle="music" aria-pressed="true" aria-label="Música"><span class="switch-knob"></span></button>
+          </div>
+          <div class="settings-row">
+            <span>Efectos</span>
+            <button class="switch" data-toggle="sfx" aria-pressed="true" aria-label="Efectos de sonido"><span class="switch-knob"></span></button>
+          </div>
+          <h2 class="settings-title">Calidad gráfica</h2>
+          <div class="segmented" role="radiogroup" aria-label="Calidad gráfica">
+            <button class="segment" role="radio" data-quality="alta">Alta</button>
+            <button class="segment" role="radio" data-quality="ahorro">Ahorro</button>
+          </div>
+          <p class="settings-note" id="quality-note"></p>
+          <h2 class="settings-title">Sin conexión</h2>
+          <p class="settings-note" id="offline-note">Comprobando…</p>
+        </div>
       </div>
     </section>
 

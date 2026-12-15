@@ -3,8 +3,8 @@
 // En móviles altos el lienzo crece hacia abajo (hasta MAX_EXTRA unidades):
 // el juego es el mismo y la mesa de picnic ocupa el hueco que sobraría.
 import { BOARD_WIDTH, BOARD_HEIGHT } from '../config/game.js';
+import { gameMaxDpr } from './quality.js';
 
-const MAX_DPR = 2;
 const MAX_EXTRA = 130;
 
 export function createView(canvas, measure) {
@@ -14,7 +14,7 @@ export function createView(canvas, measure) {
   view.resize = () => {
     const { width: w, height: h } = measure();
     const scale = Math.max(0.1, Math.min(w / BOARD_WIDTH, h / BOARD_HEIGHT));
-    const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+    const dpr = Math.min(window.devicePixelRatio || 1, gameMaxDpr());
     const height = Math.min(BOARD_HEIGHT + MAX_EXTRA, Math.max(BOARD_HEIGHT, Math.floor(h / scale)));
     canvas.style.width = `${BOARD_WIDTH * scale}px`;
     canvas.style.height = `${height * scale}px`;

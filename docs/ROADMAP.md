@@ -117,5 +117,10 @@ exportado con `node tools/make-icons.mjs` a favicon (ICO y PNG), iPhone
 (apple-touch-icon 180), Android y PWA (192, 512 y adaptativo 512).
 `manifest.webmanifest` y un service worker mínimo permiten instalar el juego.
 
-## Fase 8 — Pulido
-- PWA offline, logros, ajustes (calidad del cristal, sonido), retos por enlace.
+## Fase 8 — Pulido (en curso, en tres entregas)
+- Parte 1 ✅: juego sin conexión (`sw.js` guarda una copia de todo lo que
+  carga la página; con internet siempre sirve la versión nueva) y pantalla
+  «Ajustes» con música, efectos y calidad gráfica (Alta / Ahorro: menos
+  densidad de píxeles y fondo a 8 fps).
+- Parte 2: logros.
+- Parte 3: retos por enlace.
