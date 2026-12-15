@@ -10,6 +10,9 @@ import { createSession } from './app/session.js';
 import { createFlow } from './app/flow.js';
 import { createProgressService } from './app/progressService.js';
 import { createProgressStore } from './storage/progressStore.js';
+import { createCatStore } from './storage/catStore.js';
+import { createCatService } from './app/catService.js';
+import { createCatsScreen } from './ui/cats/catsScreen.js';
 import { browserStorage } from './storage/jsonStore.js';
 import { qs, onAction } from './ui/dom.js';
 import { createHud } from './ui/hud.js';
@@ -30,10 +33,11 @@ const view = createView(qs('#game'), measureGameArea);
 const hud = createHud();
 const progressService = createProgressService(createProgressStore(browserStorage()));
 const settingsStore = createSettingsStore(browserStorage());
+const cats = createCatService({ store: createCatStore(browserStorage()), getProgress: () => progressService.progress });
 const audio = createAudio(settingsStore.load());
 const sound = connectSound(audio);
 bindSoundToggles(qs('#screen-menu'), { audio, save: settingsStore.save });
-const session = createSession({ onEnd: (summary) => flow.finish(summary) });
+const session = createSession({ onEnd: (summary) => flow.finish(summary), getCat: () => cats.id });
 
 const controls = {
   isActive: () => session.active,
@@ -63,9 +67,11 @@ const refit = () => {
 };
 
 const ui = {
-  menu: createMenu({ onPlay: () => flow.goJourney() }),
+  menu: createMenu({ onPlay: () => flow.goJourney(), onCats: () => flow.goCats(), getPalette: () => cats.palette }),
+  cats: createCatsScreen({ cats, onBack: () => flow.goHome() }),
   journey: createJourney({
     getProgress: () => progressService.progress,
+    getPalette: () => cats.palette,
     onSelect: (world, level) => flow.playLevel(world, level),
     onBack: () => flow.goHome(),
   }),
@@ -73,6 +79,7 @@ const ui = {
     onRetry: () => flow.retry(),
     onNext: () => flow.next(),
     onMap: () => flow.goJourney(),
+    getPalette: () => cats.palette,
   }),
   banner: createLevelBanner(),
 };

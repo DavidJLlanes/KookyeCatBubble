@@ -9,7 +9,7 @@ import { createSukiMarker } from './sukiMarker.js';
 import { createDecorations } from './decorations.js';
 import { createNextWorldSign } from './nextWorldSign.js';
 
-export function createJourney({ getProgress, onSelect, onBack }) {
+export function createJourney({ getProgress, getPalette, onSelect, onBack }) {
   const root = qs('#screen-journey');
   const scroller = qs('#journey-scroll');
   const map = qs('#journey-map');
@@ -38,7 +38,7 @@ export function createJourney({ getProgress, onSelect, onBack }) {
         onSelect: (index) => onSelect(worldIndex, index),
       }));
     }
-    map.append(createSukiMarker(nodes[current], markerSide(nodes, current)));
+    map.append(createSukiMarker(nodes[current], markerSide(nodes, current), getPalette()));
 
     setText(worldNumber, `Mundo ${worldIndex + 1}`);
     setText(worldLabel, world.name);

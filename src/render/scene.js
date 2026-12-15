@@ -21,7 +21,7 @@ export function drawScene(view, state, time) {
   if (state.status === 'playing' && !state.shot) drawAimGuide(ctx, state, time);
   drawLauncher(ctx, state, pixelRatio, time);
   drawNext(ctx, state, pixelRatio, time);
-  drawSuki(ctx, state, time);
+  drawSuki(ctx, state, time, state.catId);
   drawBelly(ctx, state, time);
   drawShot(ctx, state, pixelRatio);
   drawEffects(ctx, state.effects, pixelRatio);

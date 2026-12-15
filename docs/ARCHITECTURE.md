@@ -57,8 +57,9 @@ src/
     progress.js            Récords, desbloqueo, estrellas, nivel actual
     sanitize.js            Limpia datos guardados rotos o antiguos
     mapLayout.js           Posición de cada nivel en el mapa
+    cats.js                Gatos desbloqueados por estrellas totales
   storage/                 localStorage seguro
-    jsonStore.js · progressStore.js · settingsStore.js (música y efectos)
+    jsonStore.js · progressStore.js · settingsStore.js (música y efectos) · catStore.js (gato elegido)
   render/                  Canvas: lee el estado, nunca lo modifica
     view.js                Tamaño, DPR y coordenadas
     scene.js               Orden de dibujo
@@ -66,6 +67,7 @@ src/
     bubble.js              Una bola de comida
     foods/                 Un icono de comida por archivo
     cat/                   Gato por partes, solo cabeza, sombreado, pedestal y pelajes
+                           (bicolor, liso, atigrado, calicó y siamés)
     kittenBubble.js        Burbuja de gatito · diners.js gatitos que se van
     specialBubble.js       Bolas especiales · specials/ iconos (queso, guindilla, caramelo, hielo)
     boss/                  Jefes: bounds.js (dónde está) e index.js elige el dibujo (tortiton.js)
@@ -76,17 +78,18 @@ src/
   input/                   Teclado y puntero → acciones
   ui/                      Pantallas DOM de cristal
     journey/               Mapa: nodos, camino SVG, decoración, cartel del siguiente mundo
+    cats/                  Pantalla «Gatos»: tarjetas y retratos (silueta si está bloqueado)
     menu.js · hud.js · result.js · resultCat.js · levelBanner.js · soundToggles.js
     backdrop.js (escenario animado a 30 fps) · gameLayout.js · screens.js · dom.js
   app/                     Une las piezas
-    session.js · loop.js · flow.js (navegación) · progressService.js
+    session.js · loop.js · flow.js (navegación) · progressService.js · catService.js
     sound.js               Avisos de la partida → efectos; música por pantalla
   audio/                   Web Audio, todo sintetizado
     engine.js              AudioContext al primer toque, buses de música y efectos
     synth.js · notes.js    Tono con envolvente, ruido, nombres de nota
     sfx.js                 Recetas de cada efecto
     music.js · tracks.js   Secuenciador y melodías propias en bucle
-  unlocks/ achievements/   Reservadas para fases siguientes
+  achievements/            Reservada para fases siguientes
 tests/                     node:test sobre core, levels y game
 tools/serve.js             Servidor local sin dependencias
 tools/balance.js           Bot que juega todos los niveles (equilibrado)

@@ -55,8 +55,16 @@
 - Para los próximos mundos: un dibujo nuevo en `render/boss/` y su entrada en
   `config/bosses.js`.
 
-## Fase 6 — Gatos
-- Variantes desbloqueables y selector: Niebla, Regaliz, Natilla, atigrado, calicó, siamés.
+## Fase 6 — Gatos ✅
+- Siete gatos: Suki (gratis), Niebla (10 ★), Natilla (20 ★), Regaliz (30 ★),
+  Canela atigrada (45 ★), Galleta calicó (60 ★) y Moka siamés (75 ★).
+  Las estrellas se suman en todo el Viaje.
+- Pantalla «Gatos» desde la portada: los bloqueados salen en silueta con las
+  estrellas que piden; el elegido se guarda en `suki-bubbles:cat`.
+- El gato elegido sale en la portada, en el mapa, junto al aparato y en el
+  resultado. Al desbloquear uno, el resultado avisa «¡Nuevo gato: …!».
+- Para añadir un gato: paleta en `config/cats.js`, su umbral en `CAT_UNLOCKS`
+  y, si hace falta, un pelaje nuevo en `render/cat/patterns/`.
 
 ## Fase 7 — Mundos 2 a 10
 Pastelería, Pescadería, Heladería, Pizzería, Tapas de León, Dim sum, Tacos,

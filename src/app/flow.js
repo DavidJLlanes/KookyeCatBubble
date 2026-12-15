@@ -1,10 +1,10 @@
-// Navegación entre pantallas: inicio → mapa del Viaje → partida → resultado.
+// Navegación entre pantallas: inicio → (gatos) → mapa del Viaje → partida → resultado.
 import { WORLDS, levelCount } from '../levels/index.js';
 import { worldStars, MAX_STARS } from '../journey/progress.js';
 import { showScreen as show } from '../ui/screens.js';
 
 export function createFlow({ session, progressService, loop, refit, ui, sound }) {
-  const { menu, journey, result, banner } = ui;
+  const { menu, journey, result, banner, cats } = ui;
 
   function showScreen(name) {
     show(name);
@@ -33,6 +33,13 @@ export function createFlow({ session, progressService, loop, refit, ui, sound })
     journey.show(worldIndex);
   }
 
+  function goCats() {
+    stopGame();
+    menu.stop();
+    showScreen('cats');
+    cats.show();
+  }
+
   function play(startLevel) {
     result.hide();
     menu.stop();
@@ -51,6 +58,7 @@ export function createFlow({ session, progressService, loop, refit, ui, sound })
   return {
     goHome,
     goJourney,
+    goCats,
     finish,
     playLevel: (world, level) => play(() => session.start(world, level)),
     retry: () => play(session.retry),

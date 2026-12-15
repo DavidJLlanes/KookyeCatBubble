@@ -7,7 +7,7 @@ import { aimAt, fire, swapLoaded } from '../game/actions.js';
 import { effectsBusy } from '../game/effects.js';
 import { drainEvents } from '../game/events.js';
 
-export function createSession({ onEnd }) {
+export function createSession({ onEnd, getCat }) {
   let state = null;
   let position = { world: 0, level: 0 };
   let notified = false;
@@ -15,6 +15,7 @@ export function createSession({ onEnd }) {
   const start = (world, level) => {
     position = { world, level };
     state = createGameState(getLevel(world, level));
+    state.catId = getCat();
     notified = false;
   };
 

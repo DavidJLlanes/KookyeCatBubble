@@ -1,5 +1,5 @@
 // Paletas de gatos. `pattern` elige el pelaje en render/cat/patterns.
-// Suki es el gato por defecto; el resto se desbloquearán en la Fase 6.
+// Suki es el gato por defecto; el resto se desbloquean con estrellas.
 const SHARED = Object.freeze({
   nose: '#f29aa3',
   earInner: '#f6bcc2',
@@ -49,6 +49,48 @@ export const CATS = Object.freeze({
     belly: '#fbecd2',
     eye: '#d6893a',
   },
+  canela: {
+    ...SHARED,
+    name: 'Canela',
+    pattern: 'tabby',
+    base: '#d9a066',
+    patch: '#d9a066',
+    stripe: '#8a5a2e',
+    belly: '#f6e2c4',
+    eye: '#7fbf4a',
+  },
+  galleta: {
+    ...SHARED,
+    name: 'Galleta',
+    pattern: 'calico',
+    base: '#fffaf2',
+    patch: '#f39a45',
+    stripe: '#3b3640',
+    belly: '#fffaf2',
+    eye: '#efa22a',
+  },
+  moka: {
+    ...SHARED,
+    name: 'Moka',
+    pattern: 'siamese',
+    base: '#f6ead6',
+    patch: '#6b4a3a',
+    stripe: '#5a3c2e',
+    belly: '#fbf3e6',
+    eye: '#5ab4f0',
+    outline: '#7a5a46',
+  },
 });
 
 export const DEFAULT_CAT = 'suki';
+
+// Estrellas del Viaje necesarias para desbloquear cada gato, en orden.
+export const CAT_UNLOCKS = Object.freeze([
+  ['suki', 0],
+  ['niebla', 10],
+  ['natilla', 20],
+  ['regaliz', 30],
+  ['canela', 45],
+  ['galleta', 60],
+  ['moka', 75],
+]);

@@ -1,6 +1,5 @@
-// Portada: Suki sobre su pedestal con burbujas de comida flotando alrededor.
+// Portada: el gato elegido sobre su pedestal con burbujas de comida flotando alrededor.
 import { qs, onAction, setText } from './dom.js';
-import { CATS, DEFAULT_CAT } from '../config/cats.js';
 import { drawCat } from '../render/cat/drawCat.js';
 import { drawPedestal } from '../render/cat/pedestal.js';
 import { drawBubbleSprite } from '../render/sprites.js';
@@ -17,15 +16,17 @@ const ORBIT = [
   { code: 'o', x: 232, y: 32, s: 0.7, phase: 5 },
 ];
 
-export function createMenu({ onPlay }) {
+export function createMenu({ onPlay, onCats, getPalette }) {
   const root = qs('#screen-menu');
   const canvas = qs('#menu-cat');
   const ctx = canvas.getContext('2d');
   const starsLabel = qs('#menu-stars');
   let raf = 0;
+  let palette = getPalette();
   let dpr = 1;
 
   onAction(root, 'play', onPlay);
+  onAction(root, 'cats', onCats);
 
   const fit = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2) * (canvas.clientWidth / W || 1);
@@ -46,7 +47,7 @@ export function createMenu({ onPlay }) {
       x: W / 2 - 8,
       y: H - 24,
       size: 210,
-      palette: CATS[DEFAULT_CAT],
+      palette,
       mood: Math.sin(t * 0.5) > 0.85 ? 'happy' : 'idle',
       look: { x: Math.sin(t * 0.8) * 0.7, y: Math.cos(t * 0.6) * 0.3 },
       time: t,
@@ -57,6 +58,7 @@ export function createMenu({ onPlay }) {
   return {
     start(stars, maxStars) {
       setText(starsLabel, `${stars} de ${maxStars}`);
+      palette = getPalette();
       fit();
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(frame);

@@ -1,0 +1,116 @@
+/* Colección de gatos: tarjetas crema con marco dorado y el elegido resaltado. */
+.cats-next {
+  align-self: center;
+  margin: 18px 0 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+  text-align: center;
+}
+
+.cats-scroll {
+  flex: 1;
+  min-height: 0;
+  margin-top: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  margin: 0 -12px;
+  padding: 16px 18px 22px;
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 18px), transparent);
+  mask: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 18px), transparent);
+}
+
+.cats-scroll::-webkit-scrollbar { display: none; }
+
+.cats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 16px 12px;
+}
+
+.cat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 6px 12px;
+  font-family: var(--font);
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  border: 4px solid var(--gold-mid);
+  background: linear-gradient(180deg, var(--cream-hi) 0%, var(--cream-lo) 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.85),
+    0 0 0 2px var(--gold-edge),
+    0 6px 0 var(--gold-lo),
+    0 6px 0 2px var(--gold-edge),
+    0 14px 18px rgba(40, 20, 0, 0.28);
+  transition: transform 0.1s ease;
+}
+
+.cat-card:active:not(:disabled) { transform: translateY(4px); }
+.cat-card:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+
+.cat-portrait { width: 120px; height: 120px; }
+
+.cat-name { font-size: 1.15rem; font-weight: 1000; line-height: 1.1; }
+
+.cat-tag {
+  margin-top: 4px;
+  padding: 2px 14px 3px;
+  border-radius: var(--radius-pill);
+  font-weight: 1000;
+  font-size: 0.9rem;
+  color: #fff;
+  -webkit-text-stroke: 3px var(--blue-edge);
+  paint-order: stroke fill;
+  background: linear-gradient(180deg, var(--blue-hi), var(--blue-lo));
+  border: 2px solid var(--blue-edge);
+}
+
+.cat-card.is-chosen {
+  border-color: #7fe04a;
+  background: linear-gradient(180deg, #f6ffe6 0%, #d9f7b8 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.85),
+    0 0 0 2px var(--green-edge),
+    0 6px 0 var(--green-lo),
+    0 6px 0 2px var(--green-edge),
+    0 0 14px 2px rgba(255, 240, 120, 0.85);
+}
+
+.cat-card.is-chosen .cat-tag {
+  -webkit-text-stroke-color: var(--green-edge);
+  background: linear-gradient(180deg, var(--green-hi), var(--green-lo));
+  border-color: var(--green-edge);
+}
+
+.cat-card.is-locked { cursor: default; filter: saturate(0.6); }
+.cat-card.is-locked .cat-name { color: var(--ink-soft); }
+
+.cat-card.is-locked .cat-tag {
+  color: #ffc21a;
+  -webkit-text-stroke-color: #6b3a00;
+  background: linear-gradient(180deg, #8a6aa8, #5b4a6e);
+  border-color: #3b2c4e;
+}
+
+/* Botón «Gatos» de la portada */
+.btn-cats {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  padding: 0.4em 1.3em 0.45em;
+  margin-top: -6px;
+}
+
+.btn-cats svg {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+  filter: drop-shadow(0 2px 0 var(--orange-edge));
+}

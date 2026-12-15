@@ -2,17 +2,19 @@
 import { qs, onAction, setText } from './dom.js';
 import { drawResultCat } from './resultCat.js';
 import { BELLY } from '../config/belly.js';
+import { CATS } from '../config/cats.js';
 
 const WIN_TITLES = ['¡Superado!', '¡Qué rico!', '¡Ñam ñam!'];
 
 function badgeText(summary, improved) {
+  if (improved.newCats?.length) return `¡Nuevo gato: ${CATS[improved.newCats[0]].name}!`;
   if (!summary.won) return '';
   if (!improved.firstClear && improved.score) return '¡Nuevo récord!';
   if (!improved.firstClear && improved.stars) return '¡Más estrellas!';
   return summary.bellyFull ? `¡Barriga llena! +${BELLY.FULL_BONUS}` : '';
 }
 
-export function createResult({ onRetry, onNext, onMap }) {
+export function createResult({ onRetry, onNext, onMap, getPalette }) {
   const modal = qs('#result');
   const card = qs('.result-card', modal);
   const cat = qs('#result-cat');
@@ -30,7 +32,7 @@ export function createResult({ onRetry, onNext, onMap }) {
 
   return {
     show(summary, improved = {}) {
-      drawResultCat(cat, summary.won);
+      drawResultCat(cat, summary.won, getPalette());
       card.classList.toggle('is-won', summary.won);
       setText(title, summary.won ? WIN_TITLES[summary.stars - 1] : '¡Ups! No queda sitio');
       setText(subtitle, `${summary.label} · ${summary.levelName}`);
