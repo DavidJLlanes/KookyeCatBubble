@@ -92,7 +92,10 @@ Golosinas y Banquete final.
 - Mundo 6 «Tapas de León» ✅: chorizo, tortilla de patatas, croquetas,
   morcilla de León, pimientos de Padrón y cecina; páramo dorado; 30 niveles;
   jefe **El Botillo Bravo** en el 6-30 (30 de vida).
-- Siguiente: Mundo 7 «Dim sum y ramen».
+- Mundo 7 «Dim sum y ramen» ✅: ramen, huevo marinado, gyozas, tetera,
+  vaporera de baos y dango; atardecer malva con cerezos; 30 niveles; jefe
+  **El Gran Bao** en el 7-30 (32 de vida).
+- Siguiente: Mundo 8 «Tacos».
 
 Para añadir un mundo: carpeta en `levels/worlds/<id>/`, sumarlo a `WORLDS`,
 `available: true` en `config/worlds.js`, menú en `config/menus.js`, iconos en

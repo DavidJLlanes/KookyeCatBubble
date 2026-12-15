@@ -55,4 +55,12 @@ export const BOSSES = Object.freeze({
     // Paleta del dibujo: tripa, atadura, cazuela de barro y boina.
     colors: { skin: '#b8402a', skinDark: '#6e1a0c', twine: '#f0e0c0', pot: '#c2703a', potEdge: '#6e3a14', beret: '#2a2a3a' },
   },
+  bao: {
+    name: 'El Gran Bao',
+    hp: 32,
+    serveEvery: 3,
+    serveCount: 3,
+    // Paleta del dibujo: masa, pliegues, vaporera de bambú y bigote de dragón.
+    colors: { dough: '#fffaf0', fold: '#d8c8a8', steamer: '#c9d870', steamerEdge: '#5a7a1a', whisker: '#e8302a' },
+  },
 });

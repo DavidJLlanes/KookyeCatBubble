@@ -90,6 +90,21 @@ export const THEMES = Object.freeze({
     tree: { leaf: '#5a9a3a', leafLight: '#8fc45a', trunk: '#7a5030' },
     flowers: ['#ff5a3c', '#ffffff', '#ffd23f', '#8a6fe0'],
   },
+  // Dim sum y ramen: atardecer malva, montañas verdes y cerezos en flor.
+  dimsum: {
+    sky: ['#5a6fd0', '#c79be0', '#ffd9c8'],
+    sun: '#fff0d8',
+    sunGlow: 'rgba(255, 200, 210, 0.85)',
+    cloud: '#fff6fa',
+    cloudShade: '#e6c8e8',
+    hills: [
+      { top: '#6fae8a', bottom: '#3f7a5a', edge: '#a9d8bc' },
+      { top: '#8fcf6a', bottom: '#5a9a3a', edge: '#c4ec9a' },
+      { top: '#b8d86a', bottom: '#7fae3a', edge: '#e0f2a8' },
+    ],
+    tree: { leaf: '#ffa8c8', leafLight: '#ffd6e6', trunk: '#6a3a2a' },
+    flowers: ['#ffa8c8', '#ffffff', '#ff5a5a', '#ffd23f'],
+  },
 });
 
 export const themeFor = (worldId) => THEMES[worldId] ?? THEMES.desayuno;

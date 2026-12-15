@@ -36,6 +36,12 @@ import { drawCroquette } from './croquette.js';
 import { drawMorcilla } from './morcilla.js';
 import { drawPadron } from './padron.js';
 import { drawCecina } from './cecina.js';
+import { drawRamen } from './ramen.js';
+import { drawAjitama } from './ajitama.js';
+import { drawGyoza } from './gyoza.js';
+import { drawTeapot } from './teapot.js';
+import { drawSteamer } from './steamer.js';
+import { drawDango } from './dango.js';
 
 export const FOOD_ICONS = Object.freeze({
   strawberry: drawStrawberry,
@@ -74,4 +80,10 @@ export const FOOD_ICONS = Object.freeze({
   morcilla: drawMorcilla,
   padron: drawPadron,
   cecina: drawCecina,
+  ramen: drawRamen,
+  ajitama: drawAjitama,
+  gyoza: drawGyoza,
+  teapot: drawTeapot,
+  steamer: drawSteamer,
+  dango: drawDango,
 });

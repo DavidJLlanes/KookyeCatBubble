@@ -42,4 +42,12 @@ export const MENUS = Object.freeze({
     g: { name: 'Pimientos de Padrón', icon: 'padron' },
     p: { name: 'Cecina', icon: 'cecina' },
   },
+  dimsum: {
+    r: { name: 'Ramen', icon: 'ramen' },
+    y: { name: 'Huevo marinado', icon: 'ajitama' },
+    o: { name: 'Gyozas', icon: 'gyoza' },
+    b: { name: 'Tetera', icon: 'teapot' },
+    g: { name: 'Vaporera de baos', icon: 'steamer' },
+    p: { name: 'Dango', icon: 'dango' },
+  },
 });
