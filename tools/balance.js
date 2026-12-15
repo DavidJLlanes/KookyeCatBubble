@@ -2,7 +2,7 @@
 // semillas, y muestra % de victorias, disparos medios frente al par y
 // cuántas veces llena la barriga de Suki. Usa la misma resolución que el
 // juego (core/resolve.js): gatitos, helado, queso y picante incluidos.
-// Uso: node tools/balance.js [partidas por nivel]
+// Uso: node tools/balance.js [partidas por nivel] [mundo (1, 2...)]
 import { AIM_MIN, AIM_MAX, LAUNCHER, SHOT_SPEED, FIXED_DT } from '../src/config/game.js';
 import { WORLDS, getLevel } from '../src/levels/index.js';
 import { createGameState, boardOffsetY } from '../src/game/state.js';
@@ -16,6 +16,7 @@ import { chooseRainbowType } from '../src/core/specials.js';
 import { RAINBOW } from '../src/config/specials.js';
 
 const GAMES = Number(process.argv[2]) || 8;
+const ONLY_WORLD = Number(process.argv[3]) || 0;
 const STEP = (AIM_MAX - AIM_MIN) / 110;
 
 function evaluate(state, angle, type) {
@@ -59,6 +60,7 @@ function play(level, seed) {
 }
 
 WORLDS.forEach((world, w) => {
+  if (ONLY_WORLD && w !== ONLY_WORLD - 1) return;
   console.log(`\n${world.name}`);
   world.levels.forEach((_, l) => {
     const level = getLevel(w, l);

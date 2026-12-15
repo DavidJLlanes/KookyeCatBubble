@@ -23,4 +23,12 @@ export const BOSSES = Object.freeze({
     // Paleta del dibujo: bizcocho, nata rosa, fresas y corona.
     colors: { cake: '#ffe0b8', edge: '#c98a4a', cream: '#ffc2dc', creamEdge: '#d96a9a', berry: '#ff3d5e', crown: '#ffd23f' },
   },
+  atun: {
+    name: 'El Capitán Atún',
+    hp: 24,
+    serveEvery: 3,
+    serveCount: 3,
+    // Paleta del dibujo: lomo, costado, barriga, aletas y gorra.
+    colors: { back: '#2a4f8a', side: '#7fa3c9', belly: '#eef4fa', fin: '#ffd23f', edge: '#132a4f', hat: '#1a3a6b' },
+  },
 });

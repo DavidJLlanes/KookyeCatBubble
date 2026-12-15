@@ -78,7 +78,12 @@ Golosinas y Banquete final.
   té verde y dónut; cielo de algodón de azúcar; 30 niveles con helado, queso,
   picante y gatitos desde el principio, pares fijados con el bot; jefe
   **La Reina Tarta** en el 2-30 (22 de vida).
-- Siguiente: Mundo 3 «Pescadería».
+- Mundo 3 «Pescadería» ✅: gamba, limón, salmón, sardina, alga y pulpo; puerto
+  con mar, veleros y playa; 30 niveles algo más difíciles; jefe
+  **El Capitán Atún** en el 3-30 (24 de vida).
+- Pantalla completa: el fondo cubre todo el iPhone con el juego instalado y,
+  en móviles altos, la partida crece hacia abajo con más mesa.
+- Siguiente: Mundo 4 «Heladería».
 
 Para añadir un mundo: carpeta en `levels/worlds/<id>/`, sumarlo a `WORLDS`,
 `available: true` en `config/worlds.js`, menú en `config/menus.js`, iconos en

@@ -4,8 +4,9 @@ import { boardOffsetY } from '../../game/state.js';
 import { bossBounds } from './bounds.js';
 import { drawTortiton } from './tortiton.js';
 import { drawReina } from './reina.js';
+import { drawAtun } from './atun.js';
 
-const DRAWERS = { tortiton: drawTortiton, reina: drawReina };
+const DRAWERS = { tortiton: drawTortiton, reina: drawReina, atun: drawAtun };
 
 export function drawBoss(ctx, state, time) {
   const { boss } = state;

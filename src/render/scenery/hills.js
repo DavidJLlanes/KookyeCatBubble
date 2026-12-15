@@ -18,6 +18,25 @@ function hillPath(ctx, layer, w, h) {
   ctx.closePath();
 }
 
+// Velero pequeño sobre el mar (mundos con `boats` en su tema).
+function drawBoat(ctx, x, y, s, colors) {
+  ctx.beginPath();
+  ctx.moveTo(x - s * 0.9, y - s * 0.3);
+  ctx.lineTo(x + s * 0.9, y - s * 0.3);
+  ctx.lineTo(x + s * 0.6, y + s * 0.15);
+  ctx.lineTo(x - s * 0.6, y + s * 0.15);
+  ctx.closePath();
+  ctx.fillStyle = colors.hull;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(x, y - s * 0.35);
+  ctx.lineTo(x, y - s * 1.9);
+  ctx.lineTo(x + s * 0.85, y - s * 0.45);
+  ctx.closePath();
+  ctx.fillStyle = colors.sail;
+  ctx.fill();
+}
+
 function drawTree(ctx, x, y, s, tree) {
   ctx.fillStyle = tree.trunk;
   ctx.fillRect(x - s * 0.12, y - s * 0.5, s * 0.24, s * 0.6);
@@ -48,7 +67,10 @@ export function drawHills(ctx, w, h, theme) {
     if (i === 0) {
       for (let t = 0; t < 7; t++) {
         const x = rng() * w;
-        drawTree(ctx, x, ridge(layer, w, h, x) + 6, Math.min(w, h) * (0.035 + rng() * 0.025), theme.tree);
+        const size = Math.min(w, h) * (0.035 + rng() * 0.025);
+        if (theme.boats) {
+          if (t < 3) drawBoat(ctx, x, ridge(layer, w, h, x) + 4, size, theme.boats);
+        } else drawTree(ctx, x, ridge(layer, w, h, x) + 6, size, theme.tree);
       }
     }
     if (i === 2) {

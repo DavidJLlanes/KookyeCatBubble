@@ -47,4 +47,5 @@ y sus variantes de color. Repo `KookyeCatBubble`, nombre del juego **Suki Bubble
 - `npm start` → http://localhost:8000
 - `npm test` → tests de `core`, `levels`, `game` y `journey`
 - `node tools/balance.js [partidas]` → un bot juega todos los niveles y muestra
-  % de victorias y disparos frente al par. Pásalo al crear o cambiar niveles.
+  % de victorias y disparos frente al par. Pásalo al crear o cambiar niveles
+  (`node tools/balance.js 10 3` prueba solo el Mundo 3).

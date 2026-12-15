@@ -10,4 +10,12 @@ export const MENUS = Object.freeze({
     g: { name: 'Brazo de té verde', icon: 'swissroll' },
     p: { name: 'Dónut', icon: 'donut' },
   },
+  pescaderia: {
+    r: { name: 'Gamba', icon: 'shrimp' },
+    y: { name: 'Limón', icon: 'lemon' },
+    o: { name: 'Salmón', icon: 'salmon' },
+    b: { name: 'Sardina', icon: 'sardine' },
+    g: { name: 'Alga', icon: 'seaweed' },
+    p: { name: 'Pulpo', icon: 'octopus' },
+  },
 });

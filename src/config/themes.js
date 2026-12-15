@@ -29,6 +29,22 @@ export const THEMES = Object.freeze({
     tree: { leaf: '#ff8fbf', leafLight: '#ffc4dc', trunk: '#a8673a' },
     flowers: ['#ffffff', '#ffe36b', '#8fe0ff', '#c79bff'],
   },
+  // Pescadería: puerto al mediodía, mar en dos azules y playa de arena.
+  pescaderia: {
+    sky: ['#1f8fe6', '#6fd0ff', '#e0f8ff'],
+    sun: '#fffbd0',
+    sunGlow: 'rgba(255, 250, 200, 0.85)',
+    cloud: '#ffffff',
+    cloudShade: '#c4e6ff',
+    hills: [
+      { top: '#4fd2e8', bottom: '#2a9fd0', edge: '#bdf4ff' },
+      { top: '#2ab3d9', bottom: '#1478b8', edge: '#8fe6ff' },
+      { top: '#ffe3a3', bottom: '#f2c46b', edge: '#fff4d1' },
+    ],
+    tree: { leaf: '#3fae4a', leafLight: '#7fd36c', trunk: '#a8743f' },
+    boats: { hull: '#e8463c', sail: '#ffffff' },
+    flowers: ['#ffffff', '#ffb38a', '#ff8fb0', '#fff1a8'],
+  },
 });
 
 export const themeFor = (worldId) => THEMES[worldId] ?? THEMES.desayuno;
