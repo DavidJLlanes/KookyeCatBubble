@@ -39,6 +39,7 @@ export default [
   },
   {
     name: 'Desayuno de campeones',
+    intro: 'rainbow',
     par: 22,
     ceilingEvery: 8,
     pattern: [
@@ -78,13 +79,14 @@ export default [
   },
   {
     name: 'Columnas de tostadas',
+    intro: 'ice',
     ceilingEvery: 8,
     pattern: [
       'r r o o b b y y',
       ' r o o b b y y',
       'r r o o b b y y',
       ' r o o b b y y',
-      'g g g g g g g g',
+      'g G g G G g G g',
       ' r o b y r o b',
     ],
   },
@@ -118,8 +120,8 @@ export default [
     pattern: [
       'y y o o o o y y',
       ' y o r r r o y',
-      'o o r b b r o o',
-      ' y r b g b r y',
+      'o o r B B r o o',
+      ' y r b G b r y',
       'y o r b b r o y',
       ' y o r r r o y',
       '. y y o o y y .',

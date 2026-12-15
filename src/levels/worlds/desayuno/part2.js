@@ -3,14 +3,15 @@
 export default [
   {
     name: 'Panal de miel',
+    intro: 'cheese',
     ceilingEvery: 8,
     pattern: [
       'y y o o y y o o',
       ' o y y o o y y',
       'b y o o y y o b',
-      ' b b g g g b b',
+      ' b b g q g b b',
       'g g r r r r g g',
-      ' . r r . r r .',
+      ' . r r q r r .',
     ],
   },
   {
@@ -30,21 +31,22 @@ export default [
     ceilingEvery: 8,
     pattern: [
       'r r r r r r r r',
-      ' o o r r r o o',
+      ' o o R r R o o',
       'o b b o o b b o',
-      ' g b y y y b g',
+      ' g b Y y Y b g',
       'g g y r r y g g',
       ' . g . r . g .',
     ],
   },
   {
     name: 'Bol de cereales',
+    par: 15,
     ceilingEvery: 7,
     pattern: [
       'o o o o o o o o',
       ' o y y y y y o',
-      '. o y b b y o .',
-      ' . o g g g o .',
+      'q o y b b y o q',
+      ' . o g q g o .',
       '. . o r r o . .',
       ' . . o o o . .',
     ],
@@ -68,9 +70,9 @@ export default [
     ceilingEvery: 7,
     pattern: [
       'p p p g g p p p',
-      ' p p g g g p p',
+      ' p p G g G p p',
       'y p p g g p p y',
-      ' y y p g p y y',
+      ' y y p G p y y',
       'o y y p p y y o',
       ' o o y p y o o',
       'r o o b b o o r',
@@ -78,12 +80,13 @@ export default [
   },
   {
     name: 'Brunch de domingo',
+    par: 23,
     ceilingEvery: 7,
     pattern: [
       'r r y y o o b b',
-      ' g r y o o b g',
+      ' q r y o o b q',
       'g g p p r r y y',
-      ' b g p p r y o',
+      ' b g p q r y o',
       'b b o o g g p p',
       ' y b o g g p r',
       'y y r r b b o o',
@@ -91,6 +94,7 @@ export default [
   },
   {
     name: 'Bandeja del hotel',
+    par: 18,
     ceilingEvery: 7,
     pattern: [
       '1 b r r g g b 3',
@@ -103,27 +107,29 @@ export default [
   },
   {
     name: 'Croissant gigante',
+    intro: 'chili',
     ceilingEvery: 7,
     pattern: [
       '. . o o y y . .',
       ' . o o y y y .',
-      '. r r b b g g .',
+      'h r r b b g g .',
       ' r b g . p g p',
-      'r b p . . r p p',
+      'r b q . . r p p',
       ' r b . . . r p',
     ],
   },
   {
     name: 'Hora del café',
+    par: 23,
     ceilingEvery: 7,
     pattern: [
       'o o b b b b o o',
       ' o g y y y g o',
       'b g y r r y g b',
-      ' b p r o r p b',
+      ' b p r q r p b',
       'o p y r r y p o',
       ' o g y y y g o',
-      'g g o o o o g g',
+      'q g o o o o g q',
     ],
   },
 ];

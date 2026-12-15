@@ -5,6 +5,9 @@ import { TEXT_TIME } from '../game/effects.js';
 import { drawBubbleSprite } from './sprites.js';
 import { shade } from './util/color.js';
 import { drawDiners } from './diners.js';
+import { SPECIAL_TINTS } from '../config/specials.js';
+
+const tintOf = (code) => FOODS[code]?.tint ?? SPECIAL_TINTS[code] ?? FOODS[code?.toLowerCase?.()]?.tint ?? '#ffffff';
 
 function drawPops(ctx, pops, pixelRatio) {
   for (const p of pops) {
@@ -48,7 +51,7 @@ function drawParticles(ctx, particles) {
       ctx.lineTo(p.x, p.y + r * 2);
       ctx.lineTo(p.x - r * 0.5, p.y);
     } else {
-      ctx.fillStyle = shade(FOODS[p.type]?.tint ?? '#ffffff', -0.1);
+      ctx.fillStyle = shade(tintOf(p.type), -0.1);
       ctx.arc(p.x, p.y, p.size * (0.6 + fade * 0.4), 0, Math.PI * 2);
     }
     ctx.fill();

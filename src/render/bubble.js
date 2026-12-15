@@ -3,11 +3,12 @@
 import { FOODS } from '../config/foods.js';
 import { isKittenCode } from '../config/diners.js';
 import { drawKittenBubble } from './kittenBubble.js';
+import { drawSpecialBubble } from './specialBubble.js';
 import { FOOD_ICONS } from './foods/index.js';
 import { shade } from './util/color.js';
 import { circlePath, ellipsePath } from './util/shapes.js';
 
-function drawSphere(ctx, r, tint) {
+export function drawSphere(ctx, r, tint) {
   const body = ctx.createRadialGradient(-r * 0.25, -r * 0.35, r * 0.05, 0, r * 0.1, r * 1.05);
   body.addColorStop(0, shade(tint, 0.55));
   body.addColorStop(0.35, shade(tint, 0.12));
@@ -18,7 +19,7 @@ function drawSphere(ctx, r, tint) {
   ctx.fill();
 }
 
-function drawIcon(ctx, r, icon) {
+export function drawIconWith(ctx, r, drawIcon) {
   const glow = ctx.createRadialGradient(0, r * 0.05, 0, 0, r * 0.05, r * 0.7);
   glow.addColorStop(0, 'rgba(255,255,255,0.75)');
   glow.addColorStop(1, 'rgba(255,255,255,0)');
@@ -31,11 +32,11 @@ function drawIcon(ctx, r, icon) {
   ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
   ctx.shadowBlur = r * 0.12;
   ctx.shadowOffsetY = r * 0.06;
-  FOOD_ICONS[icon](ctx, r * 0.55);
+  drawIcon(ctx, r * 0.55);
   ctx.restore();
 }
 
-function drawShine(ctx, r, tint) {
+export function drawShine(ctx, r, tint) {
   ctx.save();
   circlePath(ctx, 0, 0, r);
   ctx.clip();
@@ -63,13 +64,18 @@ function drawShine(ctx, r, tint) {
   ctx.stroke();
 }
 
-export function drawBubble(ctx, r, code) {
-  if (isKittenCode(code)) return drawKittenBubble(ctx, r, code);
+export function drawFoodBubble(ctx, r, code) {
   const food = FOODS[code];
   if (!food) return;
   drawSphere(ctx, r, food.tint);
-  drawIcon(ctx, r, food.icon);
+  drawIconWith(ctx, r, FOOD_ICONS[food.icon]);
   drawShine(ctx, r, food.tint);
+}
+
+export function drawBubble(ctx, r, code) {
+  if (isKittenCode(code)) return drawKittenBubble(ctx, r, code);
+  if (drawSpecialBubble(ctx, r, code)) return;
+  drawFoodBubble(ctx, r, code);
 }
 
 // Sombra suave proyectada hacia abajo (se dibuja en una pasada previa).

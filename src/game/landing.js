@@ -1,41 +1,19 @@
-// Qué pasa cuando el disparo se engancha: estallar grupos, dar de comer a
-// los gatitos vecinos, soltar lo que cuelga, llenar la barriga, bajar el
-// techo y comprobar victoria o derrota.
-import { MATCH_MIN } from '../config/game.js';
-import { isKittenCode } from '../config/diners.js';
+// Qué pasa cuando el disparo se engancha: el tablero lo resuelve
+// core/resolve.js y aquí se puntúa, se anima y se comprueba el final.
+import { RAINBOW } from '../config/specials.js';
 import { chooseSnapCell } from '../core/collision.js';
-import { findCluster } from '../core/matcher.js';
-import { findFloating } from '../core/floating.js';
-import { removeCells } from '../core/board.js';
-import { cellCenter } from '../core/hexGrid.js';
+import { chooseRainbowType } from '../core/specials.js';
+import { resolveLanding } from '../core/resolve.js';
 import { boardOffsetY } from './state.js';
-import { addPop, addFall } from './effects.js';
 import { setMood } from './mood.js';
 import { popScore, dropScore, clearBonus } from './scoring.js';
 import { isLevelComplete, hasFood, isOverflowing, computeStars } from './rules.js';
-import { refreshLoaded } from './foodPicker.js';
+import { pickFood, refreshLoaded } from './foodPicker.js';
 import { celebrate, centroid } from './feedback.js';
-import { hungryNeighbors, feedKittens, allKittenCells } from './kittens.js';
+import { celebrateKittens, feedWaitingKittens } from './kittens.js';
 import { feedBelly } from './belly.js';
+import { animateOutcome } from './outcome.js';
 import { emit } from './events.js';
-
-function popCells(state, cells) {
-  const oy = boardOffsetY(state);
-  cells.forEach(([r, c], i) => {
-    const p = cellCenter(r, c, oy);
-    addPop(state.effects, p.x, p.y, state.board[r][c], i * 0.03);
-  });
-  removeCells(state.board, cells);
-}
-
-function dropCells(state, cells) {
-  const oy = boardOffsetY(state);
-  for (const [r, c] of cells) {
-    const p = cellCenter(r, c, oy);
-    addFall(state.effects, p.x, p.y, state.board[r][c], (state.rng() - 0.5) * 160);
-  }
-  removeCells(state.board, cells);
-}
 
 function end(state, won) {
   state.status = won ? 'won' : 'lost';
@@ -45,8 +23,7 @@ function end(state, won) {
 }
 
 function afterShot(state) {
-  // Si ya no queda comida, los gatitos que esperan comen de lo que sobra.
-  if (!hasFood(state.board)) feedKittens(state, allKittenCells(state.board), boardOffsetY(state));
+  if (!hasFood(state.board)) feedWaitingKittens(state, boardOffsetY(state));
   if (isLevelComplete(state)) return end(state, true);
   state.shotsSinceDrop++;
   if (state.shotsSinceDrop >= state.level.ceilingEvery) {
@@ -58,35 +35,33 @@ function afterShot(state) {
   refreshLoaded(state);
 }
 
-function eat(state, cluster) {
-  const oy = boardOffsetY(state);
-  const popped = cluster.map(([r, c]) => [r, c, state.board[r][c]]);
-  const center = centroid(popped, oy);
-  const diners = hungryNeighbors(state.board, cluster);
-  popCells(state, cluster);
-  feedKittens(state, diners, oy);
-  const floating = findFloating(state.board);
-  const fallingKittens = floating.filter(([r, c]) => isKittenCode(state.board[r][c]));
-  const fallingFood = floating.filter(([r, c]) => !isKittenCode(state.board[r][c]));
-  feedKittens(state, fallingKittens, oy);
-  dropCells(state, fallingFood);
-  const points = popScore(cluster.length) + dropScore(fallingFood.length);
+function score(state, result, oy) {
+  const eaten = [...result.popped, ...result.blasted];
+  if (!eaten.length && !result.floating.length) return;
+  const points = popScore(eaten.length) + dropScore(result.floating.length);
   state.score += points;
-  celebrate(state, popped, fallingFood.length, points, oy);
-  emit(state, 'pop', { count: cluster.length });
-  if (fallingFood.length) emit(state, 'drop', { count: fallingFood.length });
-  feedBelly(state, cluster.length, fallingFood.length, center);
+  const focus = eaten.length ? eaten : result.floating;
+  celebrate(state, eaten, result.floating.length, points, oy, centroid(focus, oy));
+  feedBelly(state, eaten.length, result.floating.length, centroid(focus, oy));
   setMood(state, 'happy');
 }
 
 export function land(state, contact) {
   const { shot } = state;
   state.shot = null;
-  const cell = chooseSnapCell(state.board, shot.x, shot.y, boardOffsetY(state), contact);
+  const oy = boardOffsetY(state);
+  const cell = chooseSnapCell(state.board, shot.x, shot.y, oy, contact);
   if (!cell) return end(state, false);
-  state.board[cell.row][cell.col] = shot.type;
-  const cluster = findCluster(state.board, cell.row, cell.col);
-  if (cluster.length >= MATCH_MIN) eat(state, cluster);
-  else emit(state, 'stick');
+  let type = shot.type;
+  if (type === RAINBOW) {
+    type = chooseRainbowType(state.board, cell.row, cell.col) ?? pickFood(state.rng, state.board);
+    emit(state, 'rainbow');
+  }
+  state.board[cell.row][cell.col] = type;
+  const result = resolveLanding(state.board, cell.row, cell.col);
+  animateOutcome(state, result, oy);
+  celebrateKittens(state, result.kittens, oy);
+  score(state, result, oy);
+  if (!result.matched && !result.blasted.length) emit(state, 'stick');
   afterShot(state);
 }

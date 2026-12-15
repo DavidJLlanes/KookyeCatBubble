@@ -33,8 +33,16 @@
   efectos en la portada que se recuerdan.
 - Suki se sienta al lado del nivel actual en el mapa, sin tapar el siguiente.
 
-## Fase 4 — Bolas especiales
-- Picante (bomba), helado (hielo), azúcar (arcoíris), queso (candado).
+## Fase 4 — Bolas especiales ✅
+- Helado: comida congelada (mayúscula en el patrón); se descongela al reventar
+  algo a su lado. Aparece en el 1-7.
+- Queso (`q`): bloque que no se come; sale soltándolo o con picante. Desde el 1-11.
+- Picante (`h`): explota en radio 1 al pegarle una bola o reventar algo a su
+  lado, con reacción en cadena. Desde el 1-19.
+- Azúcar arcoíris: premio de la barriga llena; se convierte en la comida vecina
+  que forme el grupo más grande. Se presenta en el 1-4.
+- Cartel con consejo la primera vez que sale cada una.
+- `core/resolve.js` resuelve cada disparo para el juego y para el bot.
 
 ## Fase 5 — Jefes
 - Un plato gigante al final de cada mundo.

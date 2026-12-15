@@ -1,17 +1,18 @@
 // Condiciones de victoria y derrota, y estrellas.
 import { RADIUS, DANGER_Y } from '../config/game.js';
-import { isFoodCode } from '../config/foods.js';
-import { isBoardEmpty, forEachBubble, countBubbles } from '../core/board.js';
+import { isEdibleCode } from '../config/specials.js';
+import { forEachBubble, countBubbles } from '../core/board.js';
 import { cellCenter } from '../core/hexGrid.js';
 import { hasKittens, kittensLeft } from './kittens.js';
 
-export const isCleared = (board) => isBoardEmpty(board);
+export const isEdible = isEdibleCode;
 
-export const hasFood = (board) => countBubbles(board, isFoodCode) > 0;
+export const hasFood = (board) => countBubbles(board, isEdible) > 0;
 
-// Con gatitos se gana al alimentarlos a todos; sin ellos, al limpiar la mesa.
+// Con gatitos se gana al alimentarlos a todos; sin ellos, al no quedar
+// comida (el queso y el picante que sobren no hace falta quitarlos).
 export const isLevelComplete = (state) =>
-  hasKittens(state) ? kittensLeft(state) === 0 : isCleared(state.board);
+  hasKittens(state) ? kittensLeft(state) === 0 : !hasFood(state.board);
 
 export function isOverflowing(board, offsetY) {
   let over = false;

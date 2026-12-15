@@ -23,12 +23,11 @@ export function dropPhrase(count) {
 }
 
 // `popped` = [[r, c, code]...] ya retiradas; `dropped` = número de bolas caídas.
-export function celebrate(state, popped, dropped, points, offsetY) {
+export function celebrate(state, popped, dropped, points, offsetY, center = centroid(popped, offsetY)) {
   for (const [r, c, code] of popped) {
     const p = cellCenter(r, c, offsetY);
     addBurst(state.effects, p.x, p.y, code, state.rng, 6);
   }
-  const center = centroid(popped, offsetY);
   addText(state.effects, center.x, center.y, `+${points}`, 1);
   const phrase = dropPhrase(dropped);
   if (phrase) {

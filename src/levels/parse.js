@@ -2,6 +2,7 @@
 import { MAX_ROWS, DANGER_ROW } from '../config/game.js';
 import { EMPTY_CODE, isFoodCode } from '../config/foods.js';
 import { isKittenCode } from '../config/diners.js';
+import { isSpecialCode } from '../config/specials.js';
 import { createBoard } from '../core/board.js';
 import { rowLength } from '../core/hexGrid.js';
 
@@ -17,7 +18,7 @@ export function parsePattern(pattern, maxRows = MAX_ROWS) {
     }
     [...cells].forEach((code, c) => {
       if (code === EMPTY_CODE) return;
-      if (!isFoodCode(code) && !isKittenCode(code)) throw new Error(`Fila ${r}: código desconocido «${code}»`);
+      if (!isFoodCode(code) && !isKittenCode(code) && !isSpecialCode(code)) throw new Error(`Fila ${r}: código desconocido «${code}»`);
       board[r][c] = code;
     });
   });

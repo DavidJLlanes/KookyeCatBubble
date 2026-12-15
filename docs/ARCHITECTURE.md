@@ -21,6 +21,7 @@ src/
     themes.js              Paleta del escenario de cada mundo
     diners.js              Gatitos comensales (códigos 1, 2, 3)
     belly.js               Pesos, capacidad y premio de la barriga
+    specials.js            Helado, queso, picante y azúcar: códigos y consejos
   core/                    Lógica pura del tablero (sin DOM)
     hexGrid.js             Celdas, centros y vecinos de la rejilla
     board.js               Crear y recorrer el tablero
@@ -29,6 +30,8 @@ src/
     collision.js           Contacto y celda donde se engancha
     shot.js                Movimiento del disparo con rebote
     aimTrace.js            Trayectoria de la guía de puntería
+    specials.js            Vecinos, elección del azúcar y explosión en cadena
+    resolve.js             Resuelve un disparo enganchado (lo usan juego y bot)
     rng.js                 Aleatorio con semilla
   levels/                  Niveles como texto
     parse.js               Texto → tablero (con validación)
@@ -42,6 +45,7 @@ src/
     update.js              Paso de simulación
     effects.js             Estallidos, caídas, partículas, textos y sacudida
     feedback.js            Qué celebrar en cada jugada
+    outcome.js             Animaciones y avisos de lo que resolvió el disparo
     kittens.js             Gatitos: a quién dar de comer y cuándo
     belly.js               Barriga de Suki
     events.js              Avisos de la partida (para el sonido)
@@ -60,6 +64,7 @@ src/
     foods/                 Un icono de comida por archivo
     cat/                   Gato por partes, solo cabeza, sombreado, pedestal y pelajes
     kittenBubble.js        Burbuja de gatito · diners.js gatitos que se van
+    specialBubble.js       Bolas especiales · specials/ iconos (queso, guindilla, caramelo, hielo)
     belly.js               Tubo de la barriga
     scenery/               Escenario ilustrado: cielo, sol, nubes, colinas
     table.js               Mesa de picnic con mantel de cuadros (cacheada)

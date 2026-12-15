@@ -43,6 +43,21 @@ cuenta toda la mesa). El bot los prioriza.
 
 El parser comprueba el número de celdas por fila y que cada código exista.
 
+## Bolas especiales
+
+| Código | Especial | Cómo funciona |
+| --- | --- | --- |
+| `R` `Y` `O` `B` `G` `P` | Helado | Comida congelada: no casa hasta que revienta algo a su lado |
+| `q` | Queso | No se come nunca; cae si se suelta o vuela con picante |
+| `h` | Picante | Explota (radio 1, en cadena) al pegarle una bola o reventar algo a su lado |
+
+El azúcar arcoíris no va en los patrones: es el premio de la barriga llena.
+Para que un nivel presente una especial, añade `intro: 'ice' | 'cheese' | 'chili' | 'rainbow'`
+y el cartel de inicio mostrará el consejo de `config/specials.js`.
+
+Para ganar basta con que no quede comida (ni congelada): el queso y el picante que
+sobren no cuentan. El par automático tampoco los cuenta.
+
 ## Equilibrado
 
 ```bash

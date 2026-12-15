@@ -1,8 +1,9 @@
 // Bot de equilibrado: juega cada nivel con una estrategia voraz y varias
 // semillas, y muestra % de victorias, disparos medios frente al par y
-// cuántas veces llena la barriga de Suki. Prioriza dar de comer a los gatitos.
+// cuántas veces llena la barriga de Suki. Usa la misma resolución que el
+// juego (core/resolve.js): gatitos, helado, queso y picante incluidos.
 // Uso: node tools/balance.js [partidas por nivel]
-import { AIM_MIN, AIM_MAX, LAUNCHER, SHOT_SPEED, FIXED_DT, MATCH_MIN } from '../src/config/game.js';
+import { AIM_MIN, AIM_MAX, LAUNCHER, SHOT_SPEED, FIXED_DT } from '../src/config/game.js';
 import { WORLDS, getLevel } from '../src/levels/index.js';
 import { createGameState, boardOffsetY } from '../src/game/state.js';
 import { aimAt, fire, swapLoaded } from '../src/game/actions.js';
@@ -10,9 +11,9 @@ import { updateGame } from '../src/game/update.js';
 import { createShot, advanceShot } from '../src/core/shot.js';
 import { chooseSnapCell } from '../src/core/collision.js';
 import { findCluster } from '../src/core/matcher.js';
-import { findFloating } from '../src/core/floating.js';
-import { isKittenCode } from '../src/config/diners.js';
-import { hungryNeighbors } from '../src/game/kittens.js';
+import { resolveLanding } from '../src/core/resolve.js';
+import { chooseRainbowType } from '../src/core/specials.js';
+import { RAINBOW } from '../src/config/specials.js';
 
 const GAMES = Number(process.argv[2]) || 8;
 const STEP = (AIM_MAX - AIM_MIN) / 110;
@@ -25,14 +26,12 @@ function evaluate(state, angle, type) {
   for (let i = 0; i < 400 && !contact; i++) contact = advanceShot(shot, SHOT_SPEED * FIXED_DT, board, oy);
   const cell = contact && chooseSnapCell(board, shot.x, shot.y, oy, contact);
   if (!cell) return -1000;
-  board[cell.row][cell.col] = type;
-  const cluster = findCluster(board, cell.row, cell.col);
-  if (cluster.length < MATCH_MIN) return cluster.length - cell.row * 0.05;
-  const fed = hungryNeighbors(board, cluster).length;
-  for (const [r, c] of cluster) board[r][c] = null;
-  const floating = findFloating(board);
-  const freed = floating.filter(([r, c]) => isKittenCode(board[r][c])).length;
-  return 10 + cluster.length + floating.length * 2 + (fed + freed) * 8;
+  board[cell.row][cell.col] = type === RAINBOW ? chooseRainbowType(board, cell.row, cell.col) ?? 'r' : type;
+  const res = resolveLanding(board, cell.row, cell.col);
+  const gained = res.popped.length + res.blasted.length + res.floating.length * 2 + res.thawed.length
+    + res.kittens.length * 8;
+  if (!gained) return findCluster(board, cell.row, cell.col).length - cell.row * 0.05;
+  return 10 + gained;
 }
 
 function bestMove(state) {

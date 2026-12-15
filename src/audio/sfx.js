@@ -45,6 +45,18 @@ export const SFX = {
     tone(ac, bp, t, { type: 'sawtooth', f0: 600, f1: 900, dur: 0.12, vol: 0.5, curve: 'lin' });
     tone(ac, bp, t + 0.1, { type: 'sawtooth', f0: 900, f1: 520, dur: 0.26, vol: 0.45, curve: 'lin' });
   },
+  // Hielo que se rompe: chasquidos agudos de cristal.
+  thaw: (ac, out, t) => {
+    noise(ac, out, t, { dur: 0.12, vol: 0.18, filter: 'bandpass', freq: 5200, q: 4 });
+    tone(ac, out, t + 0.02, { type: 'sine', f0: 2600, f1: 1800, dur: 0.08, vol: 0.1 });
+  },
+  // Explosión de picante: golpe grave y ruido que se apaga.
+  explode: (ac, out, t) => {
+    tone(ac, out, t, { type: 'sine', f0: 140, f1: 40, dur: 0.4, vol: 0.5 });
+    noise(ac, out, t, { dur: 0.45, vol: 0.35, filter: 'lowpass', freq: 1400 });
+  },
+  // Azúcar arcoíris: escala brillante muy rápida.
+  rainbow: (ac, out, t) => arpeggio(ac, out, t, ['C6', 'D6', 'E6', 'G6', 'A6', 'C7'], 0.035, { dur: 0.15, vol: 0.12 }),
   belly: (ac, out, t) => arpeggio(ac, out, t, ['C5', 'E5', 'G5', 'C6', 'E6'], 0.07, { dur: 0.25, vol: 0.2 }),
   win: (ac, out, t) => {
     arpeggio(ac, out, t, ['G4', 'C5', 'E5', 'G5'], 0.11, { dur: 0.3, vol: 0.22 });

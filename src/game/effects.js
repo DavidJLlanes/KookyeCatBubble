@@ -19,6 +19,17 @@ export function addDiner(effects, x, y, type, delay = 0) {
   effects.diners.push({ x, y, type, t: -delay });
 }
 
+// Explosión de picante: llamarada naranja además del estallido.
+export function addBlast(effects, x, y, type, rng) {
+  addBurst(effects, x, y, 'h', rng, 5);
+  effects.shake = Math.max(effects.shake, 5);
+}
+
+// Helado que se rompe: esquirlas de hielo.
+export function addThaw(effects, x, y, type, rng) {
+  addBurst(effects, x, y, 'ice', rng, 8);
+}
+
 export function addFall(effects, x, y, type, vx) {
   effects.falls.push({ x, y, type, vx, vy: -140, spin: vx * 0.02, angle: 0 });
 }
