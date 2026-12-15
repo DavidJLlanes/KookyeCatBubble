@@ -75,6 +75,21 @@ export const THEMES = Object.freeze({
     tree: { leaf: '#2f6a2a', leafLight: '#4f8f3a', trunk: '#6a4020' },
     flowers: ['#ff5a3c', '#ffd23f', '#ffffff', '#b06bff'],
   },
+  // Tapas de León: cielo limpio de meseta, páramo dorado y chopos.
+  tapas: {
+    sky: ['#2a7fe0', '#7fc4ff', '#eaf6ff'],
+    sun: '#fff6c8',
+    sunGlow: 'rgba(255, 240, 180, 0.85)',
+    cloud: '#ffffff',
+    cloudShade: '#cfe0f5',
+    hills: [
+      { top: '#a9c46a', bottom: '#7f9e43', edge: '#d6e8a0' },
+      { top: '#e8c46a', bottom: '#c99a3a', edge: '#f8e3a8' },
+      { top: '#d98a4a', bottom: '#a85a2a', edge: '#f2b88a' },
+    ],
+    tree: { leaf: '#5a9a3a', leafLight: '#8fc45a', trunk: '#7a5030' },
+    flowers: ['#ff5a3c', '#ffffff', '#ffd23f', '#8a6fe0'],
+  },
 });
 
 export const themeFor = (worldId) => THEMES[worldId] ?? THEMES.desayuno;

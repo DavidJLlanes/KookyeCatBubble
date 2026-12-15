@@ -7,8 +7,9 @@ import { drawReina } from './reina.js';
 import { drawAtun } from './atun.js';
 import { drawCopon } from './copon.js';
 import { drawPizzone } from './pizzone.js';
+import { drawBotillo } from './botillo.js';
 
-const DRAWERS = { tortiton: drawTortiton, reina: drawReina, atun: drawAtun, copon: drawCopon, pizzone: drawPizzone };
+const DRAWERS = { tortiton: drawTortiton, reina: drawReina, atun: drawAtun, copon: drawCopon, pizzone: drawPizzone, botillo: drawBotillo };
 
 export function drawBoss(ctx, state, time) {
   const { boss } = state;

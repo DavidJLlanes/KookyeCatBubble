@@ -89,7 +89,10 @@ Golosinas y Banquete final.
 - Mundo 5 «Pizzería» ✅: porción de pizza, ravioli, calzone, aceitunas,
   pimiento y berenjena; atardecer de la Toscana; 30 niveles; jefe
   **Don Pizzone** en el 5-30 (28 de vida).
-- Siguiente: Mundo 6 «Tapas de León».
+- Mundo 6 «Tapas de León» ✅: chorizo, tortilla de patatas, croquetas,
+  morcilla de León, pimientos de Padrón y cecina; páramo dorado; 30 niveles;
+  jefe **El Botillo Bravo** en el 6-30 (30 de vida).
+- Siguiente: Mundo 7 «Dim sum y ramen».
 
 Para añadir un mundo: carpeta en `levels/worlds/<id>/`, sumarlo a `WORLDS`,
 `available: true` en `config/worlds.js`, menú en `config/menus.js`, iconos en

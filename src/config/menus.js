@@ -34,4 +34,12 @@ export const MENUS = Object.freeze({
     g: { name: 'Pimiento', icon: 'pepper' },
     p: { name: 'Berenjena', icon: 'eggplant' },
   },
+  tapas: {
+    r: { name: 'Chorizo', icon: 'chorizo' },
+    y: { name: 'Tortilla de patatas', icon: 'tortilla' },
+    o: { name: 'Croquetas', icon: 'croquette' },
+    b: { name: 'Morcilla de León', icon: 'morcilla' },
+    g: { name: 'Pimientos de Padrón', icon: 'padron' },
+    p: { name: 'Cecina', icon: 'cecina' },
+  },
 });

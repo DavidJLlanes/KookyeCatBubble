@@ -47,4 +47,12 @@ export const BOSSES = Object.freeze({
     // Paleta del dibujo: masa, tomate, queso, pepperoni y gorro de cocinero.
     colors: { crust: '#f2b45c', crustEdge: '#8a4a14', sauce: '#e8402a', cheese: '#fff1b8', pepperoni: '#b8231a', hat: '#ffffff' },
   },
+  botillo: {
+    name: 'El Botillo Bravo',
+    hp: 30,
+    serveEvery: 3,
+    serveCount: 3,
+    // Paleta del dibujo: tripa, atadura, cazuela de barro y boina.
+    colors: { skin: '#b8402a', skinDark: '#6e1a0c', twine: '#f0e0c0', pot: '#c2703a', potEdge: '#6e3a14', beret: '#2a2a3a' },
+  },
 });

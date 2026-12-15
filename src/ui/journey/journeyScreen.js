@@ -52,6 +52,7 @@ export function createJourney({ getProgress, getPalette, onSelect, onWorld, onBa
 
     setText(worldNumber, `Mundo ${worldIndex + 1}`);
     setText(worldLabel, world.name);
+    worldLabel.classList.toggle('is-long', world.name.length > 11);
     setText(starsLabel, `${worldStars(progress, world.id, count)}/${count * MAX_STARS}`);
     return nodes[current];
   }

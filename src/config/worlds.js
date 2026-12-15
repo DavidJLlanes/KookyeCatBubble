@@ -5,7 +5,7 @@ export const WORLDS_META = Object.freeze([
   { id: 'pescaderia', name: 'Pescadería', available: true },
   { id: 'heladeria', name: 'Heladería', available: true },
   { id: 'pizzeria', name: 'Pizzería', available: true },
-  { id: 'tapas', name: 'Tapas de León', available: false },
+  { id: 'tapas', name: 'Tapas de León', available: true },
   { id: 'dimsum', name: 'Dim sum y ramen', available: false },
   { id: 'tacos', name: 'Tacos', available: false },
   { id: 'golosinas', name: 'Golosinas', available: false },
