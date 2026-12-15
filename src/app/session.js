@@ -5,6 +5,7 @@ import { createGameState } from '../game/state.js';
 import { updateGame } from '../game/update.js';
 import { aimAt, fire, swapLoaded } from '../game/actions.js';
 import { effectsBusy } from '../game/effects.js';
+import { drainEvents } from '../game/events.js';
 
 export function createSession({ onEnd }) {
   let state = null;
@@ -22,6 +23,7 @@ export function createSession({ onEnd }) {
     stars: state.stars,
     score: state.score,
     shots: state.shotsFired,
+    bellyFull: state.belly.full,
     levelName: state.level.name,
     label: state.level.label,
     worldId: state.level.worldId,
@@ -55,5 +57,6 @@ export function createSession({ onEnd }) {
     aimAt: (angle) => state && aimAt(state, angle),
     fire: () => state && fire(state),
     swap: () => state && swapLoaded(state),
+    drainEvents: () => (state ? drainEvents(state) : []),
   };
 }

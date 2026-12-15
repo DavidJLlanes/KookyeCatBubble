@@ -66,3 +66,11 @@ test('el mapa coloca el nivel 1 abajo', () => {
   assert.ok(nodes[0].y > nodes[29].y);
   assert.ok(nodes.every((n) => n.x > 0 && n.x < 1 && n.y > 0 && n.y < height));
 });
+
+test('Suki se sienta en el lado contrario al siguiente nivel', async () => {
+  const { markerSide } = await import('../src/journey/mapLayout.js');
+  const nodes = [{ x: 0.5 }, { x: 0.7 }, { x: 0.4 }];
+  assert.equal(markerSide(nodes, 0), -1);
+  assert.equal(markerSide(nodes, 1), 1);
+  assert.equal(markerSide(nodes, 2), -1);
+});

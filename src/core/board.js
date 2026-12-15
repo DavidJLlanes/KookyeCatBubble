@@ -14,10 +14,20 @@ export function forEachBubble(board, fn) {
   }
 }
 
-export function countBubbles(board) {
+export function countBubbles(board, accept = () => true) {
   let total = 0;
-  forEachBubble(board, () => total++);
+  forEachBubble(board, (code) => {
+    if (accept(code)) total++;
+  });
   return total;
+}
+
+export function cellsWhere(board, accept) {
+  const cells = [];
+  forEachBubble(board, (code, r, c) => {
+    if (accept(code)) cells.push([r, c]);
+  });
+  return cells;
 }
 
 export function typesOnBoard(board) {

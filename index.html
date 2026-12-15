@@ -33,7 +33,15 @@
       <canvas id="menu-cat" class="menu-cat" aria-label="Suki rodeada de comida"></canvas>
       <div class="menu-bottom">
         <button class="btn btn-big" data-action="play">Jugar</button>
-        <p class="chip star-chip"><span class="star-icon">★</span><span id="menu-stars">0 de 90</span></p>
+        <div class="menu-row">
+          <button class="btn btn-blue btn-round sound-toggle" data-toggle="music" aria-pressed="true" aria-label="Música">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off-slash" d="M3 3l18 18"/></svg>
+          </button>
+          <p class="chip star-chip"><span class="star-icon">★</span><span id="menu-stars">0 de 90</span></p>
+          <button class="btn btn-blue btn-round sound-toggle" data-toggle="sfx" aria-pressed="true" aria-label="Efectos de sonido">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on-wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off-slash" d="M3 3l18 18"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -68,6 +76,10 @@
         <div class="hud-item wide boxed">
           <span class="hud-label">Puntos</span>
           <span class="hud-value outlined gold" id="hud-score">0</span>
+        </div>
+        <div class="hud-item" id="hud-kittens-item" title="Gatitos que faltan por comer" hidden>
+          <span class="hud-label">Gatitos</span>
+          <span class="hud-value outlined on-blue" id="hud-kittens">0/0</span>
         </div>
         <div class="hud-item hud-ceiling" id="hud-ceiling-pill" title="Disparos hasta que baje el techo">
           <span class="hud-label">Techo</span>

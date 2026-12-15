@@ -5,7 +5,7 @@ import { addBurst, addText, addShake } from './effects.js';
 const BIG_DROP = 3;
 const HUGE_DROP = 8;
 
-function centroid(cells, offsetY) {
+export function centroid(cells, offsetY) {
   let x = 0;
   let y = 0;
   for (const [r, c] of cells) {

@@ -6,6 +6,7 @@ import { drawEffects, drawFloatingTexts, shakeOffset } from './effects.js';
 import { drawLauncher, drawShot } from './launcher.js';
 import { drawNext } from './next.js';
 import { drawSuki } from './suki.js';
+import { drawBelly } from './belly.js';
 
 export function drawScene(view, state, time) {
   const { ctx, pixelRatio } = view;
@@ -19,6 +20,7 @@ export function drawScene(view, state, time) {
   drawLauncher(ctx, state, pixelRatio, time);
   drawNext(ctx, state, pixelRatio, time);
   drawSuki(ctx, state, time);
+  drawBelly(ctx, state, time);
   drawShot(ctx, state, pixelRatio);
   drawEffects(ctx, state.effects, pixelRatio);
   ctx.restore();

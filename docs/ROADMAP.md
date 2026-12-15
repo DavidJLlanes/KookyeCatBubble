@@ -24,10 +24,14 @@
 - Suki redibujada: mofletes mullidos, ojos grandes con brillo, contorno cálido.
 - Botones con bisel, paneles con marco dorado, barra azul con oro, cinta roja.
 
-## Fase 3 — Barriga y sonido
-- Barriga de Suki que se llena al comer (objetivo de estrellas).
-- Comensales hambrientos (gatitos) como objetivo de nivel.
-- Música y efectos con Web Audio.
+## Fase 3 — Barriga, gatitos y sonido ✅
+- Barriga de Suki: tubo que se llena al comer (las que caen cuentan doble).
+  Llenarla da +500; no cambia las estrellas.
+- Gatitos comensales (gris, negro y crema) en 8 niveles: comen cuando revienta
+  comida a su lado o se sueltan; el nivel se gana al alimentarlos a todos.
+- Música propia (menú y partida) y efectos con Web Audio; botones de música y
+  efectos en la portada que se recuerdan.
+- Suki se sienta al lado del nivel actual en el mapa, sin tapar el siguiente.
 
 ## Fase 4 — Bolas especiales
 - Picante (bomba), helado (hielo), azúcar (arcoíris), queso (candado).

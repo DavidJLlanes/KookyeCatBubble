@@ -15,3 +15,12 @@ export function mapLayout(count) {
   }));
   return { nodes, height };
 }
+
+// Lado (-1 izquierda, 1 derecha) en el que Suki se sienta junto a un nivel:
+// el contrario al del siguiente nivel, para no taparlo.
+export function markerSide(nodes, index) {
+  const here = nodes[index];
+  const other = nodes[index + 1] ?? nodes[index - 1];
+  if (!here || !other) return 1;
+  return other.x > here.x ? -1 : 1;
+}

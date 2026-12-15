@@ -1,14 +1,15 @@
 // Ventana de cristal al terminar un nivel.
 import { qs, onAction, setText } from './dom.js';
 import { drawResultCat } from './resultCat.js';
+import { BELLY } from '../config/belly.js';
 
-const WIN_TITLES = ['¡Barriga llena!', '¡Qué rico!', '¡Ñam ñam!'];
+const WIN_TITLES = ['¡Superado!', '¡Qué rico!', '¡Ñam ñam!'];
 
 function badgeText(summary, improved) {
-  if (!summary.won || improved.firstClear) return '';
-  if (improved.score) return '¡Nuevo récord!';
-  if (improved.stars) return '¡Más estrellas!';
-  return '';
+  if (!summary.won) return '';
+  if (!improved.firstClear && improved.score) return '¡Nuevo récord!';
+  if (!improved.firstClear && improved.stars) return '¡Más estrellas!';
+  return summary.bellyFull ? `¡Barriga llena! +${BELLY.FULL_BONUS}` : '';
 }
 
 export function createResult({ onRetry, onNext, onMap }) {

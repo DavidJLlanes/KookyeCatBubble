@@ -4,6 +4,7 @@ import { FOODS } from '../config/foods.js';
 import { TEXT_TIME } from '../game/effects.js';
 import { drawBubbleSprite } from './sprites.js';
 import { shade } from './util/color.js';
+import { drawDiners } from './diners.js';
 
 function drawPops(ctx, pops, pixelRatio) {
   for (const p of pops) {
@@ -84,6 +85,7 @@ export function drawEffects(ctx, effects, pixelRatio) {
   drawFalls(ctx, effects.falls, pixelRatio);
   drawPops(ctx, effects.pops, pixelRatio);
   drawParticles(ctx, effects.particles);
+  drawDiners(ctx, effects.diners);
 }
 
 export function drawFloatingTexts(ctx, effects) {

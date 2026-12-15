@@ -2,7 +2,7 @@
 import { qs, setText, onAction } from '../dom.js';
 import { WORLDS, getLevel, levelCount } from '../../levels/index.js';
 import { getRecord, isUnlocked, worldStars, currentLevel, MAX_STARS } from '../../journey/progress.js';
-import { mapLayout } from '../../journey/mapLayout.js';
+import { mapLayout, markerSide } from '../../journey/mapLayout.js';
 import { createLevelNode } from './levelNode.js';
 import { createMapPath } from './mapPath.js';
 import { createSukiMarker } from './sukiMarker.js';
@@ -38,7 +38,7 @@ export function createJourney({ getProgress, onSelect, onBack }) {
         onSelect: (index) => onSelect(worldIndex, index),
       }));
     }
-    map.append(createSukiMarker(nodes[current]));
+    map.append(createSukiMarker(nodes[current], markerSide(nodes, current)));
 
     setText(worldNumber, `Mundo ${worldIndex + 1}`);
     setText(worldLabel, world.name);

@@ -6,10 +6,17 @@ export const TEXT_TIME = 1.1;
 const PARTICLE_GRAVITY = 520;
 const SHAKE_DECAY = 6;
 
-export const createEffects = () => ({ pops: [], falls: [], particles: [], texts: [], shake: 0 });
+export const DINER_TIME = 1.2;
+
+export const createEffects = () => ({ pops: [], falls: [], particles: [], texts: [], diners: [], shake: 0 });
 
 export function addPop(effects, x, y, type, delay = 0) {
   effects.pops.push({ x, y, type, t: -delay });
+}
+
+// Gatito que ya ha comido: sale de su burbuja y sube feliz.
+export function addDiner(effects, x, y, type, delay = 0) {
+  effects.diners.push({ x, y, type, t: -delay });
 }
 
 export function addFall(effects, x, y, type, vx) {
@@ -58,9 +65,12 @@ export function updateEffects(effects, dt) {
     p.y += p.vy * dt;
   }
   effects.particles = effects.particles.filter((p) => p.t < p.life);
+  for (const d of effects.diners) d.t += dt;
+  effects.diners = effects.diners.filter((d) => d.t < DINER_TIME);
   for (const t of effects.texts) t.t += dt;
   effects.texts = effects.texts.filter((t) => t.t < TEXT_TIME);
   effects.shake = Math.max(0, effects.shake - SHAKE_DECAY * dt * Math.max(effects.shake, 1));
 }
 
-export const effectsBusy = (effects) => effects.pops.length > 0 || effects.falls.length > 0;
+export const effectsBusy = (effects) =>
+  effects.pops.length > 0 || effects.falls.length > 0 || effects.diners.length > 0;

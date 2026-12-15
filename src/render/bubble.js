@@ -1,6 +1,8 @@
 // Burbuja de caramelo: esfera de color intenso con brillo fuerte, borde
 // oscuro, reflejo inferior y la comida dentro sobre un resplandor claro.
 import { FOODS } from '../config/foods.js';
+import { isKittenCode } from '../config/diners.js';
+import { drawKittenBubble } from './kittenBubble.js';
 import { FOOD_ICONS } from './foods/index.js';
 import { shade } from './util/color.js';
 import { circlePath, ellipsePath } from './util/shapes.js';
@@ -62,6 +64,7 @@ function drawShine(ctx, r, tint) {
 }
 
 export function drawBubble(ctx, r, code) {
+  if (isKittenCode(code)) return drawKittenBubble(ctx, r, code);
   const food = FOODS[code];
   if (!food) return;
   drawSphere(ctx, r, food.tint);

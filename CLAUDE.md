@@ -34,7 +34,8 @@ y sus variantes de color. Repo `KookyeCatBubble`, nombre del juego **Suki Bubble
 - `src/render` dibujo en Canvas (lee el estado, nunca lo cambia).
 - `src/input` teclado y puntero → acciones.
 - `src/ui` pantallas DOM (botones, paneles y barra con relieve).
-- `src/app` une todo (sesión y bucle).
+- `src/audio` sonido con Web Audio (música y efectos sintetizados).
+- `src/app` une todo (sesión, bucle y sonido).
 
 `core`, `levels`, `game` y `journey` no pueden importar de `render`, `input`, `ui` ni `app`.
 

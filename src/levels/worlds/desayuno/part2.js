@@ -17,8 +17,8 @@ export default [
     name: 'Macedonia',
     ceilingEvery: 8,
     pattern: [
-      'r g b y p r g b',
-      ' r g b y p r g',
+      'r 3 b y p r g b',
+      ' r g b y p 1 g',
       'b y p r g b y p',
       ' b y p r g b y',
       'g g r r p p y y',
@@ -51,10 +51,11 @@ export default [
   },
   {
     name: 'Tortitas apiladas',
+    par: 17,
     ceilingEvery: 7,
     pattern: [
-      'o o o o o o o o',
-      ' y y y y y y y',
+      'o 2 o o o o o o',
+      ' y y y y y 3 y',
       'o o o o o o o o',
       ' r r r r r r r',
       'o o o o o o o o',
@@ -92,8 +93,8 @@ export default [
     name: 'Bandeja del hotel',
     ceilingEvery: 7,
     pattern: [
-      'b b r r g g b b',
-      ' b r o o o r b',
+      '1 b r r g g b 3',
+      ' b r o 2 o r b',
       'p r o y y o r p',
       ' p g y y y g p',
       'b g p p p p g b',

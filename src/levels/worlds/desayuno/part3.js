@@ -3,10 +3,11 @@
 export default [
   {
     name: 'Desayuno inglés',
+    par: 20,
     ceilingEvery: 7,
     pattern: [
-      'o o r r y y b b',
-      ' o r r y y b b',
+      'o o r 3 y y b 2',
+      ' 1 r r y y b b',
       'g g o o p p r r',
       ' g o o p p r r',
       'y y b b g g o o',
@@ -45,10 +46,11 @@ export default [
   },
   {
     name: 'Gofres de cuadros',
+    par: 18,
     ceilingEvery: 7,
     pattern: [
-      'y y y y y y y y',
-      ' y o y o y o y',
+      'y 1 y y y y 3 y',
+      ' y o y 2 y o y',
       'y o o y o o y y',
       ' y o y o y o y',
       'y y y y y y y y',
@@ -89,10 +91,11 @@ export default [
   },
   {
     name: 'Mesa del abuelo',
+    par: 12,
     ceilingEvery: 6,
     pattern: [
-      'r r o o g g b b',
-      ' y r o p g b y',
+      '2 r o o g g b 3',
+      ' y r o 1 g b y',
       'y y r p p b y y',
       ' o y r p b y o',
       'o o y r b y o o',

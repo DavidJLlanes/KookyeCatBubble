@@ -1,5 +1,6 @@
 // Bot de equilibrado: juega cada nivel con una estrategia voraz y varias
-// semillas, y muestra % de victorias y disparos medios frente al par.
+// semillas, y muestra % de victorias, disparos medios frente al par y
+// cuántas veces llena la barriga de Suki. Prioriza dar de comer a los gatitos.
 // Uso: node tools/balance.js [partidas por nivel]
 import { AIM_MIN, AIM_MAX, LAUNCHER, SHOT_SPEED, FIXED_DT, MATCH_MIN } from '../src/config/game.js';
 import { WORLDS, getLevel } from '../src/levels/index.js';
@@ -10,6 +11,8 @@ import { createShot, advanceShot } from '../src/core/shot.js';
 import { chooseSnapCell } from '../src/core/collision.js';
 import { findCluster } from '../src/core/matcher.js';
 import { findFloating } from '../src/core/floating.js';
+import { isKittenCode } from '../src/config/diners.js';
+import { hungryNeighbors } from '../src/game/kittens.js';
 
 const GAMES = Number(process.argv[2]) || 8;
 const STEP = (AIM_MAX - AIM_MIN) / 110;
@@ -25,8 +28,11 @@ function evaluate(state, angle, type) {
   board[cell.row][cell.col] = type;
   const cluster = findCluster(board, cell.row, cell.col);
   if (cluster.length < MATCH_MIN) return cluster.length - cell.row * 0.05;
+  const fed = hungryNeighbors(board, cluster).length;
   for (const [r, c] of cluster) board[r][c] = null;
-  return 10 + cluster.length + findFloating(board).length * 2;
+  const floating = findFloating(board);
+  const freed = floating.filter(([r, c]) => isKittenCode(board[r][c])).length;
+  return 10 + cluster.length + floating.length * 2 + (fed + freed) * 8;
 }
 
 function bestMove(state) {
@@ -60,17 +66,19 @@ WORLDS.forEach((world, w) => {
     let wins = 0;
     let shots = 0;
     let stars = 0;
+    let bellies = 0;
     for (let g = 0; g < GAMES; g++) {
       const s = play(level, 1000 + g * 7919);
       if (s.status === 'won') {
         wins++;
         shots += s.shotsFired;
         stars += s.stars;
+        if (s.belly.full) bellies++;
       }
     }
     const avg = wins ? (shots / wins).toFixed(1) : '-';
     const avgStars = wins ? (stars / wins).toFixed(1) : '-';
     const pct = String(Math.round((wins / GAMES) * 100)).padStart(3);
-    console.log(`${level.label.padEnd(5)} ${pct}%  disparos ${String(avg).padStart(5)} / par ${String(level.par).padStart(2)}  ★${avgStars}  ${level.name}`);
+    console.log(`${level.label.padEnd(5)} ${pct}%  disparos ${String(avg).padStart(5)} / par ${String(level.par).padStart(2)}  ★${avgStars}  barriga ${String(Math.round((bellies / Math.max(1, wins)) * 100)).padStart(3)}%  ${level.name}`);
   });
 });

@@ -19,6 +19,8 @@ src/
     cats.js                Paletas de gatos (Suki y variantes)
     worlds.js              Los 10 mundos
     themes.js              Paleta del escenario de cada mundo
+    diners.js              Gatitos comensales (códigos 1, 2, 3)
+    belly.js               Pesos, capacidad y premio de la barriga
   core/                    Lógica pura del tablero (sin DOM)
     hexGrid.js             Celdas, centros y vecinos de la rejilla
     board.js               Crear y recorrer el tablero
@@ -40,31 +42,42 @@ src/
     update.js              Paso de simulación
     effects.js             Estallidos, caídas, partículas, textos y sacudida
     feedback.js            Qué celebrar en cada jugada
+    kittens.js             Gatitos: a quién dar de comer y cuándo
+    belly.js               Barriga de Suki
+    events.js              Avisos de la partida (para el sonido)
     rules.js · scoring.js · mood.js · foodPicker.js
   journey/                 Progreso del Viaje (sin DOM)
     progress.js            Récords, desbloqueo, estrellas, nivel actual
     sanitize.js            Limpia datos guardados rotos o antiguos
     mapLayout.js           Posición de cada nivel en el mapa
   storage/                 localStorage seguro
-    jsonStore.js · progressStore.js
+    jsonStore.js · progressStore.js · settingsStore.js (música y efectos)
   render/                  Canvas: lee el estado, nunca lo modifica
     view.js                Tamaño, DPR y coordenadas
     scene.js               Orden de dibujo
     sprites.js             Caché de bolas pre-renderizadas
     bubble.js              Una bola de comida
     foods/                 Un icono de comida por archivo
-    cat/                   Gato por partes, sombreado, pedestal y patrones de pelaje
+    cat/                   Gato por partes, solo cabeza, sombreado, pedestal y pelajes
+    kittenBubble.js        Burbuja de gatito · diners.js gatitos que se van
+    belly.js               Tubo de la barriga
     scenery/               Escenario ilustrado: cielo, sol, nubes, colinas
     table.js               Mesa de picnic con mantel de cuadros (cacheada)
     playfield.js · board.js · launcher.js · aimGuide.js · effects.js · next.js · suki.js
   input/                   Teclado y puntero → acciones
   ui/                      Pantallas DOM de cristal
     journey/               Mapa: nodos, camino SVG, decoración, cartel del siguiente mundo
-    menu.js · hud.js · result.js · resultCat.js · levelBanner.js
+    menu.js · hud.js · result.js · resultCat.js · levelBanner.js · soundToggles.js
     backdrop.js (escenario animado a 30 fps) · gameLayout.js · screens.js · dom.js
   app/                     Une las piezas
     session.js · loop.js · flow.js (navegación) · progressService.js
-  audio/ unlocks/ achievements/   Reservadas para fases siguientes
+    sound.js               Avisos de la partida → efectos; música por pantalla
+  audio/                   Web Audio, todo sintetizado
+    engine.js              AudioContext al primer toque, buses de música y efectos
+    synth.js · notes.js    Tono con envolvente, ruido, nombres de nota
+    sfx.js                 Recetas de cada efecto
+    music.js · tracks.js   Secuenciador y melodías propias en bucle
+  unlocks/ achievements/   Reservadas para fases siguientes
 tests/                     node:test sobre core, levels y game
 tools/serve.js             Servidor local sin dependencias
 tools/balance.js           Bot que juega todos los niveles (equilibrado)
@@ -73,7 +86,10 @@ docs/                      Esta documentación
 
 ## Reglas de dependencia
 
-`config` ← `core` ← `levels` ← `game` / `journey` ← `storage` ← (`render`, `input`, `ui`) ← `app` ← `main.js`
+`config` ← `core` ← `levels` ← `game` / `journey` ← `storage` ← (`render`, `input`, `ui`, `audio`) ← `app` ← `main.js`
+
+La partida no llama al sonido: apunta avisos en `state.events` y `app/sound.js`
+los recoge en cada paso.
 
 Las capas internas nunca importan de las externas. Así la lógica se prueba en Node
 y el dibujo se puede cambiar sin tocar las reglas.

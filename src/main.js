@@ -19,12 +19,20 @@ import { createLevelBanner } from './ui/levelBanner.js';
 import { createJourney } from './ui/journey/journeyScreen.js';
 import { startBackdrop } from './ui/backdrop.js';
 import { measureGameArea, alignHudToStage } from './ui/gameLayout.js';
+import { bindSoundToggles } from './ui/soundToggles.js';
+import { createAudio } from './audio/engine.js';
+import { createSettingsStore } from './storage/settingsStore.js';
+import { connectSound } from './app/sound.js';
 
 let flow = null;
 
 const view = createView(qs('#game'), measureGameArea);
 const hud = createHud();
 const progressService = createProgressService(createProgressStore(browserStorage()));
+const settingsStore = createSettingsStore(browserStorage());
+const audio = createAudio(settingsStore.load());
+const sound = connectSound(audio);
+bindSoundToggles(qs('#screen-menu'), { audio, save: settingsStore.save });
 const session = createSession({ onEnd: (summary) => flow.finish(summary) });
 
 const controls = {
@@ -37,7 +45,10 @@ const held = bindKeyboard(window, controls);
 bindPointer(view, controls);
 
 const loop = createLoop({
-  step: (dt) => session.step(dt, held),
+  step: (dt) => {
+    session.step(dt, held);
+    sound.events(session.drainEvents());
+  },
   draw: (t) => {
     if (!session.state) return;
     drawScene(view, session.state, t);
@@ -66,7 +77,7 @@ const ui = {
   banner: createLevelBanner(),
 };
 
-flow = createFlow({ session, progressService, loop, refit, ui });
+flow = createFlow({ session, progressService, loop, refit, ui, sound });
 
 onAction(qs('#screen-game'), 'map', () => flow.goJourney());
 window.addEventListener('resize', () => session.state && refit());

@@ -71,6 +71,23 @@
   animation: breathe 2.2s ease-in-out infinite;
 }
 
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sound-toggle .off-slash { display: none; }
+
+.sound-toggle.is-off {
+  --hi: #cfd8e6;
+  --lo: #95a3bb;
+  --edge: #5d6a82;
+}
+
+.sound-toggle.is-off .off-slash { display: inline; }
+.sound-toggle.is-off .on-wave { display: none; }
+
 .star-chip .star-icon {
   color: #ffc21a;
   -webkit-text-stroke: 2px #8a4a00;

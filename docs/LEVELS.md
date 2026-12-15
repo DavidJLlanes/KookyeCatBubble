@@ -28,6 +28,19 @@ Los espacios solo sirven para verlo alineado; se ignoran. `.` es una celda vací
 | `g` | Kiwi | verde |
 | `p` | Uvas | morado |
 
+## Gatitos comensales
+
+| Código | Gatito |
+| --- | --- |
+| `1` | Gris (Niebla) |
+| `2` | Negro (Regaliz) |
+| `3` | Crema (Natilla) |
+
+Un nivel con gatitos se gana al darles de comer a todos (reventando comida a su
+lado o soltándolos), sin limpiar la mesa. Colócalos en las filas 0–1, rodeados
+de comida, para que haya que abrirse paso; y fija `par` a mano (el automático
+cuenta toda la mesa). El bot los prioriza.
+
 El parser comprueba el número de celdas por fila y que cada código exista.
 
 ## Equilibrado

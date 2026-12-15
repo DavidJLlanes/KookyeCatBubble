@@ -4,6 +4,8 @@ import { createRng } from '../core/rng.js';
 import { parsePattern } from '../levels/parse.js';
 import { createEffects } from './effects.js';
 import { pickFood } from './foodPicker.js';
+import { createKittens } from './kittens.js';
+import { createBelly } from './belly.js';
 
 export function createGameState(level, seed = Date.now()) {
   const rng = createRng(seed);
@@ -22,6 +24,9 @@ export function createGameState(level, seed = Date.now()) {
     next: pickFood(rng, board),
     shot: null,
     effects: createEffects(),
+    events: [],
+    kittens: createKittens(board),
+    belly: createBelly(board),
     mood: { name: 'idle', time: 0 },
     status: 'playing',
     stars: 0,

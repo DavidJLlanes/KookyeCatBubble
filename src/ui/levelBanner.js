@@ -10,9 +10,10 @@ export function createLevelBanner() {
   let timer = 0;
 
   return {
-    show(level) {
+    show(level, kittens = 0) {
       setText(title, `${level.label} · ${level.name}`);
-      setText(goal, `★★★ en ${level.par} disparos o menos`);
+      const stars = `★★★ en ${level.par} disparos o menos`;
+      setText(goal, kittens ? `Da de comer a ${kittens} gatitos · ${stars}` : stars);
       clearTimeout(timer);
       banner.classList.add('is-visible');
       timer = setTimeout(() => banner.classList.remove('is-visible'), VISIBLE_MS);

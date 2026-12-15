@@ -66,9 +66,10 @@ export default [
   },
   {
     name: 'Zumo de naranja',
+    par: 10,
     ceilingEvery: 9,
     pattern: [
-      'g g o o o o g g',
+      'g g o 1 o o g g',
       ' g o r r r o g',
       'b b r y y r b b',
       ' b y y g y y b',
@@ -100,9 +101,10 @@ export default [
   },
   {
     name: 'Diagonal de kiwis',
+    par: 10,
     ceilingEvery: 8,
     pattern: [
-      'g r r y y b b o',
+      'g r 2 y y b 1 o',
       ' g r r y y b b',
       'o g g r r y y b',
       ' o g g r r y y',
