@@ -23,6 +23,7 @@ import { startBackdrop } from './ui/backdrop.js';
 import { measureGameArea, alignHudToStage } from './ui/gameLayout.js';
 import { bindSoundToggles } from './ui/soundToggles.js';
 import { createAudio } from './audio/engine.js';
+import { trackViewport } from './ui/viewport.js';
 import { createSettingsStore } from './storage/settingsStore.js';
 import { connectSound } from './app/sound.js';
 
@@ -87,7 +88,7 @@ const ui = {
 flow = createFlow({ session, progressService, loop, refit, ui, sound });
 
 onAction(qs('#screen-game'), 'map', () => flow.goJourney(session.world));
-window.addEventListener('resize', () => session.state && refit());
+trackViewport(() => session.state && refit());
 startBackdrop(qs('#scenery'), () => document.body.dataset.world);
 flow.goHome();
 document.fonts?.load('900 20px Nunito').catch(() => {});

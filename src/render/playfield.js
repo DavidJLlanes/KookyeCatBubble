@@ -77,11 +77,11 @@ function drawDangerLine(ctx, state, time) {
   ctx.restore();
 }
 
-export function drawPlayfield(ctx, state, time, pixelRatio) {
+export function drawPlayfield(ctx, state, time, pixelRatio, height) {
   const oy = boardOffsetY(state);
   drawArea(ctx);
   if (oy > 0) drawPlanks(ctx, oy);
   drawDangerLine(ctx, state, time);
-  drawTable(ctx, pixelRatio);
+  drawTable(ctx, pixelRatio, height);
   drawBeam(ctx, oy - 4);
 }

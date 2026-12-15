@@ -15,7 +15,7 @@ export function drawScene(view, state, time) {
   const shake = shakeOffset(state.effects, time);
   ctx.save();
   ctx.translate(shake.x, shake.y);
-  drawPlayfield(ctx, state, time, pixelRatio);
+  drawPlayfield(ctx, state, time, pixelRatio, view.height);
   drawBoard(ctx, state, pixelRatio);
   drawBoss(ctx, state, time);
   if (state.status === 'playing' && !state.shot) drawAimGuide(ctx, state, time);

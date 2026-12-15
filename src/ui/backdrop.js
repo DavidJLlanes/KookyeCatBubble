@@ -3,6 +3,7 @@
 // no se ve.
 import { createScenery } from '../render/scenery/scenery.js';
 import { themeFor } from '../config/themes.js';
+import { viewportHeight } from './viewport.js';
 
 const FRAME_MS = 1000 / 30;
 const MAX_DPR = 1.5;
@@ -14,10 +15,11 @@ export function startBackdrop(canvas, getWorldId) {
   let h = 0;
   let dpr = 1;
   let last = 0;
+  let painted = null;
 
   const fit = () => {
     w = window.innerWidth;
-    h = window.innerHeight;
+    h = viewportHeight();
     dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
     canvas.width = Math.ceil(w * dpr);
     canvas.height = Math.ceil(h * dpr);
@@ -28,7 +30,13 @@ export function startBackdrop(canvas, getWorldId) {
     if (now - last < FRAME_MS || document.hidden) return;
     last = now;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    scenery.draw(ctx, w, h, dpr, themeFor(getWorldId()), now / 1000);
+    const theme = themeFor(getWorldId());
+    if (theme !== painted) {
+      painted = theme;
+      // Debajo del lienzo, el color del suelo: si algo asoma, no se nota.
+      document.documentElement.style.background = theme.hills.at(-1).bottom;
+    }
+    scenery.draw(ctx, w, h, dpr, theme, now / 1000);
   };
 
   fit();

@@ -55,8 +55,10 @@
 }
 
 .menu-cat {
-  width: min(82vw, 330px);
-  height: min(70vw, 280px);
+  /* Crece con la pantalla: en móviles altos Suki ocupa el hueco libre. */
+  width: min(94vw, 460px, calc(var(--app-h, 100dvh) * 0.62 - 90px));
+  aspect-ratio: 320 / 288;
+  height: auto;
 }
 
 .menu-bottom {
