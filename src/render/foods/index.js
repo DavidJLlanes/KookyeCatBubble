@@ -24,6 +24,12 @@ import { drawMilkshake } from './milkshake.js';
 import { drawIceSandwich } from './icesandwich.js';
 import { drawMochi } from './mochi.js';
 import { drawSundae } from './sundae.js';
+import { drawPizza } from './pizza.js';
+import { drawRavioli } from './ravioli.js';
+import { drawCalzone } from './calzone.js';
+import { drawOlive } from './olive.js';
+import { drawPepper } from './pepper.js';
+import { drawEggplant } from './eggplant.js';
 
 export const FOOD_ICONS = Object.freeze({
   strawberry: drawStrawberry,
@@ -50,4 +56,10 @@ export const FOOD_ICONS = Object.freeze({
   icesandwich: drawIceSandwich,
   mochi: drawMochi,
   sundae: drawSundae,
+  pizza: drawPizza,
+  ravioli: drawRavioli,
+  calzone: drawCalzone,
+  olive: drawOlive,
+  pepper: drawPepper,
+  eggplant: drawEggplant,
 });

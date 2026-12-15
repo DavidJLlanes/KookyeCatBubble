@@ -86,7 +86,10 @@ Golosinas y Banquete final.
 - Mundo 4 «Heladería» ✅: cucurucho, polo, batido, sándwich de helado, mochi
   y copa; colinas de nieve, menta y fresa; 30 niveles; jefe **El Gran Copón**
   en el 4-30 (26 de vida).
-- Siguiente: Mundo 5 «Pizzería».
+- Mundo 5 «Pizzería» ✅: porción de pizza, ravioli, calzone, aceitunas,
+  pimiento y berenjena; atardecer de la Toscana; 30 niveles; jefe
+  **Don Pizzone** en el 5-30 (28 de vida).
+- Siguiente: Mundo 6 «Tapas de León».
 
 Para añadir un mundo: carpeta en `levels/worlds/<id>/`, sumarlo a `WORLDS`,
 `available: true` en `config/worlds.js`, menú en `config/menus.js`, iconos en

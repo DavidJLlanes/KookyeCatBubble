@@ -39,4 +39,12 @@ export const BOSSES = Object.freeze({
     // Paleta del dibujo: bolas (fresa, vainilla, menta), cristal y sirope.
     colors: { scoops: ['#ff8fb0', '#fff1d6', '#9be8c8'], scoopEdge: '#b0557a', glass: 'rgba(220, 240, 255, 0.9)', glassEdge: '#7fa3c9', syrup: '#7a3a1a' },
   },
+  pizzone: {
+    name: 'Don Pizzone',
+    hp: 28,
+    serveEvery: 3,
+    serveCount: 3,
+    // Paleta del dibujo: masa, tomate, queso, pepperoni y gorro de cocinero.
+    colors: { crust: '#f2b45c', crustEdge: '#8a4a14', sauce: '#e8402a', cheese: '#fff1b8', pepperoni: '#b8231a', hat: '#ffffff' },
+  },
 });

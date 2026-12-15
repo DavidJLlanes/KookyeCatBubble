@@ -26,4 +26,12 @@ export const MENUS = Object.freeze({
     g: { name: 'Mochi de té verde', icon: 'mochi' },
     p: { name: 'Copa de uva', icon: 'sundae' },
   },
+  pizzeria: {
+    r: { name: 'Porción de pizza', icon: 'pizza' },
+    y: { name: 'Ravioli', icon: 'ravioli' },
+    o: { name: 'Calzone', icon: 'calzone' },
+    b: { name: 'Aceitunas', icon: 'olive' },
+    g: { name: 'Pimiento', icon: 'pepper' },
+    p: { name: 'Berenjena', icon: 'eggplant' },
+  },
 });

@@ -60,6 +60,21 @@ export const THEMES = Object.freeze({
     tree: { leaf: '#7fcfb0', leafLight: '#ffffff', trunk: '#a8743f' },
     flowers: ['#ff6b9a', '#6fd6ff', '#ffd23f', '#b06bff'],
   },
+  // Pizzería: atardecer de la Toscana, viñedos y cipreses.
+  pizzeria: {
+    sky: ['#ff8a4a', '#ffc27a', '#fff0c8'],
+    sun: '#fff2b0',
+    sunGlow: 'rgba(255, 200, 120, 0.9)',
+    cloud: '#fff6ea',
+    cloudShade: '#ffd6b0',
+    hills: [
+      { top: '#c9c46a', bottom: '#a3a043', edge: '#ece9a0' },
+      { top: '#9fbf4a', bottom: '#6e9a2a', edge: '#cde08a' },
+      { top: '#e0a46a', bottom: '#c27a3f', edge: '#f5cfa0' },
+    ],
+    tree: { leaf: '#2f6a2a', leafLight: '#4f8f3a', trunk: '#6a4020' },
+    flowers: ['#ff5a3c', '#ffd23f', '#ffffff', '#b06bff'],
+  },
 });
 
 export const themeFor = (worldId) => THEMES[worldId] ?? THEMES.desayuno;

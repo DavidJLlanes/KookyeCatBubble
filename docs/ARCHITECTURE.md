@@ -74,7 +74,7 @@ src/
                            (bicolor, liso, atigrado, calicó y siamés)
     kittenBubble.js        Burbuja de gatito · diners.js gatitos que se van
     specialBubble.js       Bolas especiales · specials/ iconos (queso, guindilla, caramelo, hielo)
-    boss/                  Jefes: bounds.js (dónde está) e index.js elige el dibujo (tortiton.js, reina.js, atun.js, copon.js)
+    boss/                  Jefes: bounds.js (dónde está) e index.js elige el dibujo (tortiton.js, reina.js, atun.js, copon.js, pizzone.js)
     belly.js               Tubo de la barriga
     scenery/               Escenario ilustrado: cielo, sol, nubes, colinas
     table.js               Mesa de picnic con mantel de cuadros (cacheada)
