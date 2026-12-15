@@ -1,5 +1,6 @@
 // Colinas en capas con brillo en la cresta, árboles redondos y flores.
 import { createRng } from '../../core/rng.js';
+import { drawCactus } from './cactus.js';
 
 const LAYERS = [
   { base: 0.58, amp: 0.045, freq: 1.6, phase: 0.4 },
@@ -70,6 +71,8 @@ export function drawHills(ctx, w, h, theme) {
         const size = Math.min(w, h) * (0.035 + rng() * 0.025);
         if (theme.boats) {
           if (t < 3) drawBoat(ctx, x, ridge(layer, w, h, x) + 4, size, theme.boats);
+        } else if (theme.cactus) {
+          drawCactus(ctx, x, ridge(layer, w, h, x) + 6, size, theme.cactus);
         } else drawTree(ctx, x, ridge(layer, w, h, x) + 6, size, theme.tree);
       }
     }

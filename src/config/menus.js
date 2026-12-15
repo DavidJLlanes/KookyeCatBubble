@@ -50,4 +50,12 @@ export const MENUS = Object.freeze({
     g: { name: 'Vaporera de baos', icon: 'steamer' },
     p: { name: 'Dango', icon: 'dango' },
   },
+  tacos: {
+    r: { name: 'Sandía', icon: 'watermelon' },
+    y: { name: 'Elote', icon: 'elote' },
+    o: { name: 'Burrito', icon: 'burrito' },
+    b: { name: 'Frijoles', icon: 'beans' },
+    g: { name: 'Aguacate', icon: 'avocado' },
+    p: { name: 'Cebolla morada', icon: 'onion' },
+  },
 });

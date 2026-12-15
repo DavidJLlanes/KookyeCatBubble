@@ -95,7 +95,9 @@ Golosinas y Banquete final.
 - Mundo 7 «Dim sum y ramen» ✅: ramen, huevo marinado, gyozas, tetera,
   vaporera de baos y dango; atardecer malva con cerezos; 30 niveles; jefe
   **El Gran Bao** en el 7-30 (32 de vida).
-- Siguiente: Mundo 8 «Tacos».
+- Mundo 8 «Tacos» ✅: sandía, elote, burrito, frijoles, aguacate y cebolla
+  morada; desierto con cactus; jefe El Taco Loco (34 golpes) en el 8-30.
+- Siguiente: Mundo 9 «Golosinas».
 
 Para añadir un mundo: carpeta en `levels/worlds/<id>/`, sumarlo a `WORLDS`,
 `available: true` en `config/worlds.js`, menú en `config/menus.js`, iconos en

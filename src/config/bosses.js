@@ -63,4 +63,12 @@ export const BOSSES = Object.freeze({
     // Paleta del dibujo: masa, pliegues, vaporera de bambú y bigote de dragón.
     colors: { dough: '#fffaf0', fold: '#d8c8a8', steamer: '#c9d870', steamerEdge: '#5a7a1a', whisker: '#e8302a' },
   },
+  tacoloco: {
+    name: 'El Taco Loco',
+    hp: 34,
+    serveEvery: 3,
+    serveCount: 3,
+    // Paleta del dibujo: tortilla, relleno, lechuga, tomate y sombrero.
+    colors: { shell: '#ffd23f', shellEdge: '#a3771a', meat: '#a8541a', lettuce: '#6fcf3a', tomato: '#e8302a', hat: '#e8a83a', hatBand: '#e8302a' },
+  },
 });

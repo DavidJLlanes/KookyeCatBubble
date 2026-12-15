@@ -105,6 +105,22 @@ export const THEMES = Object.freeze({
     tree: { leaf: '#ffa8c8', leafLight: '#ffd6e6', trunk: '#6a3a2a' },
     flowers: ['#ffa8c8', '#ffffff', '#ff5a5a', '#ffd23f'],
   },
+  // Tacos: desierto al mediodía, mesetas rojizas y cactus.
+  tacos: {
+    sky: ['#1fa0e6', '#7fd6ff', '#fff4d8'],
+    sun: '#fff6b0',
+    sunGlow: 'rgba(255, 230, 140, 0.9)',
+    cloud: '#ffffff',
+    cloudShade: '#ffe0c0',
+    hills: [
+      { top: '#e8885a', bottom: '#c25a2a', edge: '#ffc4a0' },
+      { top: '#f2b46a', bottom: '#d98a3a', edge: '#ffe0b0' },
+      { top: '#ffd98f', bottom: '#f0b45a', edge: '#fff0c8' },
+    ],
+    tree: { leaf: '#3f9a4a', leafLight: '#6fc46a', trunk: '#3f9a4a' },
+    cactus: { body: '#3f9a4a', light: '#7fd06a', flower: '#ff5a8a' },
+    flowers: ['#ff3d7a', '#ffd23f', '#3fd6e8', '#ff8a1a'],
+  },
 });
 
 export const themeFor = (worldId) => THEMES[worldId] ?? THEMES.desayuno;
