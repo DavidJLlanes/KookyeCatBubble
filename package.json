@@ -1,0 +1,14 @@
+{
+  "name": "suki-bubbles",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Suki Bubbles: bubble shooter glotón con gatos",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

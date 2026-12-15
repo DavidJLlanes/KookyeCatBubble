@@ -1,0 +1,56 @@
+// Sesión de juego: qué nivel se juega, acciones del jugador y aviso de fin.
+import { END_DELAY } from '../config/game.js';
+import { getLevel, hasLevel } from '../levels/index.js';
+import { createGameState } from '../game/state.js';
+import { updateGame } from '../game/update.js';
+import { aimAt, fire, swapLoaded } from '../game/actions.js';
+import { effectsBusy } from '../game/effects.js';
+
+export function createSession({ onEnd }) {
+  let state = null;
+  let position = { world: 0, level: 0 };
+  let notified = false;
+
+  const start = (world, level) => {
+    position = { world, level };
+    state = createGameState(getLevel(world, level));
+    notified = false;
+  };
+
+  const summary = () => ({
+    won: state.status === 'won',
+    stars: state.stars,
+    score: state.score,
+    shots: state.shotsFired,
+    levelName: state.level.name,
+    label: state.level.label,
+    hasNext: hasLevel(position.world, position.level + 1),
+  });
+
+  return {
+    get state() {
+      return state;
+    },
+    get active() {
+      return state !== null && state.status === 'playing';
+    },
+    start,
+    retry: () => start(position.world, position.level),
+    next: () => start(position.world, position.level + 1),
+    stop: () => {
+      state = null;
+    },
+    step(dt, held) {
+      if (!state) return;
+      updateGame(state, dt, held);
+      const finished = state.status !== 'playing' && state.endTimer >= END_DELAY;
+      if (!notified && finished && !effectsBusy(state.effects)) {
+        notified = true;
+        onEnd(summary());
+      }
+    },
+    aimAt: (angle) => state && aimAt(state, angle),
+    fire: () => state && fire(state),
+    swap: () => state && swapLoaded(state),
+  };
+}

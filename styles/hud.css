@@ -1,0 +1,33 @@
+.hud {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.pill {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: 1.1rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.3s ease;
+}
+
+.pill-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.pill.is-warning {
+  background: linear-gradient(135deg, rgba(255, 140, 160, 0.6), rgba(255, 255, 255, 0.2));
+}

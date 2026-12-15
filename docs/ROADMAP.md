@@ -1,0 +1,33 @@
+# Hoja de ruta
+
+## Fase 1 — Esqueleto y núcleo jugable ✅
+- Estructura completa, documentación y reglas.
+- Bubble shooter: rebote, enganche, grupos de 3, caídas y techo que baja.
+- Suki dibujada por código, aparato lanzabolas, interfaz de cristal.
+- Mundo 1 «Desayuno»: 5 niveles de prueba.
+
+## Fase 2 — El Viaje
+- Mapa del mundo con camino de niveles y Suki avanzando.
+- 30 niveles del Mundo 1, 1 a 3 estrellas por nivel.
+- Guardado local del progreso.
+
+## Fase 3 — Barriga y sonido
+- Barriga de Suki que se llena al comer (objetivo de estrellas).
+- Comensales hambrientos (gatitos) como objetivo de nivel.
+- Música y efectos con Web Audio.
+
+## Fase 4 — Bolas especiales
+- Picante (bomba), helado (hielo), azúcar (arcoíris), queso (candado).
+
+## Fase 5 — Jefes
+- Un plato gigante al final de cada mundo.
+
+## Fase 6 — Gatos
+- Variantes desbloqueables y selector: Niebla, Regaliz, Natilla, atigrado, calicó, siamés.
+
+## Fase 7 — Mundos 2 a 10
+Pastelería, Pescadería, Heladería, Pizzería, Tapas de León, Dim sum, Tacos,
+Golosinas y Banquete final.
+
+## Fase 8 — Pulido
+- PWA offline, logros, ajustes (calidad del cristal, sonido), retos por enlace.

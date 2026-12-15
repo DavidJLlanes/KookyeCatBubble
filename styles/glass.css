@@ -1,0 +1,76 @@
+/* Cristal estilo Apple: desenfoque, borde luminoso y brillo interior. */
+.glass {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 38%);
+  mix-blend-mode: soft-light;
+}
+
+.card {
+  border-radius: var(--radius-lg);
+}
+
+.glass-btn {
+  appearance: none;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  padding: 0.8em 1.6em;
+  font-family: var(--font-round);
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.glass-btn:hover:not(:disabled) { transform: translateY(-1px) scale(1.02); }
+.glass-btn:active:not(:disabled) { transform: scale(0.96); }
+.glass-btn:focus-visible { outline: 3px solid rgba(255, 111, 145, 0.6); outline-offset: 2px; }
+.glass-btn:disabled { opacity: 0.5; cursor: default; }
+
+.glass-btn.primary {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+  background: linear-gradient(135deg, rgba(255, 128, 160, 0.92), rgba(255, 170, 90, 0.92));
+  text-shadow: 0 1px 2px rgba(150, 40, 60, 0.35);
+}
+
+.glass-btn.icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.glass-btn.icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  fill: none;
+}
+
+/* Calidad baja (ajustes, fase 8): sin desenfoque para móviles modestos. */
+body.low-fx .glass,
+body.low-fx .glass-btn {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(255, 255, 255, 0.78);
+}

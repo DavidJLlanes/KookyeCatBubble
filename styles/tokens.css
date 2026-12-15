@@ -1,0 +1,39 @@
+/* Variables de diseño. Los mundos cambian solo las variables --world-*. */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-round: ui-rounded, "SF Pro Rounded", "Nunito", -apple-system, system-ui, sans-serif;
+
+  --ink: #4a2c21;
+  --ink-soft: rgba(74, 44, 33, 0.65);
+  --accent: #ff6f91;
+  --accent-2: #ffb35c;
+  --gold: #ffc53d;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-pill: 999px;
+
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.16));
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-blur: blur(20px) saturate(180%);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+    0 12px 32px rgba(120, 60, 30, 0.16);
+
+  --world-a: #ffe3c9;
+  --world-b: #ffc9d4;
+  --blob-1: #ffb36b;
+  --blob-2: #ff86a8;
+  --blob-3: #9be08a;
+  --blob-4: #8fc2ff;
+}
+
+body[data-world="desayuno"] {
+  --world-a: #fff0d6;
+  --world-b: #ffd0c4;
+  --blob-1: #ffc06e;
+  --blob-2: #ff8fa8;
+  --blob-3: #a6e38f;
+  --blob-4: #9cc7ff;
+}

@@ -1,0 +1,37 @@
+# Suki Bubbles — reglas del proyecto
+
+Juego *bubble shooter* de comida protagonizado por Suki (gato exótico naranja y blanco)
+y sus variantes de color. Repo `KookyeCatBubble`, nombre del juego **Suki Bubbles**.
+
+## Reglas obligatorias
+
+1. **No tocar nada fuera de `/var/www/djl.com.es/bubble`.** El dominio `djl.com.es`
+   aloja muchos otros proyectos. Ningún comando puede crear, modificar ni borrar
+   archivos fuera de esa carpeta. Nada de `rm -rf` con variables o rutas padre, nada de
+   `rsync --delete`, nada de editar el `server` de Nginx del dominio. Si algo de Nginx
+   hiciera falta, se propone un bloque `location /bubble/` para que David lo revise.
+2. **Al final de cada acción**, dar el comando de despliegue (ver `docs/DEPLOY.md`).
+3. **Organización perfecta para no refactorizar**: archivos pequeños (idealmente
+   menos de ~120 líneas), una responsabilidad por archivo, carpetas por dominio.
+4. **Todo por código**: sin imágenes externas. Gatos, comida, fondos y sonido se
+   generan con Canvas, CSS, SVG en línea y Web Audio.
+5. **Rutas relativas siempre** (`./src/...`): el juego vive en el subpath `/bubble/`.
+6. **Vanilla JS con módulos ES nativos**, sin dependencias ni paso de build.
+
+## Capas (de dentro afuera)
+
+- `src/config` datos puros (constantes, comidas, gatos, mundos).
+- `src/core` lógica pura del tablero: sin DOM, testeable en Node.
+- `src/levels` datos de niveles en texto y su parser.
+- `src/game` estado de partida y reglas (sin DOM).
+- `src/render` dibujo en Canvas (lee el estado, nunca lo cambia).
+- `src/input` teclado y puntero → acciones.
+- `src/ui` pantallas DOM de cristal.
+- `src/app` une todo (sesión y bucle).
+
+`core`, `levels` y `game` no pueden importar de `render`, `input`, `ui` ni `app`.
+
+## Comandos
+
+- `npm start` → http://localhost:8000
+- `npm test` → tests de `core`, `levels` y `game`

@@ -1,0 +1,65 @@
+# Arquitectura
+
+```
+index.html                 Entrada única (rutas relativas)
+styles/                    Un CSS por área de interfaz
+  tokens.css               Variables: colores, radios, sombras de cristal
+  base.css                 Reset y tipografía
+  background.css           Fondo animado por mundo
+  glass.css                Componentes de cristal (paneles y botones)
+  layout.css               Pantallas y escenario
+  menu.css · hud.css · modal.css
+src/
+  main.js                  Arranque: crea vista, sesión, entrada y UI
+  config/                  Datos puros
+    game.js                Medidas del tablero, velocidades, tiempos
+    foods.js               Comidas (código, nombre, tinte, icono)
+    cats.js                Paletas de gatos (Suki y variantes)
+    worlds.js              Los 10 mundos y su tema visual
+  core/                    Lógica pura del tablero (sin DOM)
+    hexGrid.js             Celdas, centros y vecinos de la rejilla
+    board.js               Crear y recorrer el tablero
+    matcher.js             Grupo del mismo tipo
+    floating.js            Bolas desenganchadas del techo
+    collision.js           Contacto y celda donde se engancha
+    shot.js                Movimiento del disparo con rebote
+    aimTrace.js            Trayectoria de la guía de puntería
+    rng.js                 Aleatorio con semilla
+  levels/                  Niveles como texto
+    parse.js               Texto → tablero (con validación)
+    index.js               Acceso a mundos y niveles
+    worlds/                Un archivo por mundo
+  game/                    Partida (sin DOM)
+    state.js               Estado inicial
+    actions.js             Apuntar, disparar, cambiar bola
+    landing.js             Qué pasa al engancharse una bola
+    update.js              Paso de simulación
+    rules.js · scoring.js · effects.js · mood.js · foodPicker.js
+  render/                  Canvas: lee el estado, nunca lo modifica
+    view.js                Tamaño, DPR y coordenadas
+    scene.js               Orden de dibujo
+    sprites.js             Caché de bolas pre-renderizadas
+    bubble.js              Una bola de comida
+    foods/                 Un icono de comida por archivo
+    cat/                   Gato por partes + patrones de pelaje
+    playfield.js · board.js · launcher.js · aimGuide.js · effects.js · next.js · suki.js
+  input/                   Teclado y puntero → acciones
+  ui/                      Pantallas DOM de cristal
+  app/                     Sesión y bucle de juego
+  audio/ storage/ journey/ unlocks/ achievements/   Reservadas para fases siguientes
+tests/                     node:test sobre core, levels y game
+tools/serve.js             Servidor local sin dependencias
+docs/                      Esta documentación
+```
+
+## Reglas de dependencia
+
+`config` ← `core` ← `levels` ← `game` ← (`render`, `input`, `ui`) ← `app` ← `main.js`
+
+Las capas internas nunca importan de las externas. Así la lógica se prueba en Node
+y el dibujo se puede cambiar sin tocar las reglas.
+
+## Coordenadas
+
+El juego trabaja en un espacio lógico fijo de 320 × 540 unidades. `render/view.js`
+lo escala al tamaño de pantalla y a la densidad de píxeles.
