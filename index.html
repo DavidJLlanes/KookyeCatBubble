@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="./styles/menu.css">
   <link rel="stylesheet" href="./styles/hud.css">
   <link rel="stylesheet" href="./styles/modal.css">
+  <link rel="stylesheet" href="./styles/journey.css">
+  <link rel="stylesheet" href="./styles/banner.css">
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -30,17 +32,30 @@
         <canvas id="menu-cat" class="menu-cat" width="240" height="240" aria-label="Suki, el gato"></canvas>
         <h1 class="title">Suki <span>Bubbles</span></h1>
         <p class="tagline">Un gato glotón contra montañas de comida</p>
+        <p id="menu-stars" class="menu-stars">★ 0 de 90</p>
         <div class="menu-actions">
           <button class="glass-btn primary" data-action="play">Jugar</button>
-          <button class="glass-btn" disabled>Viaje · muy pronto</button>
         </div>
         <p class="hint">Apunta, dispara y junta 3 comidas iguales</p>
       </div>
     </section>
 
+    <section id="screen-journey" class="screen" aria-label="Mapa del Viaje">
+      <header class="hud">
+        <button class="glass-btn icon" data-action="home" aria-label="Volver al inicio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="glass pill wide"><span class="pill-label">Mundo</span><span id="journey-world">1 · Desayuno</span></div>
+        <div class="glass pill"><span class="pill-label">Estrellas</span><span id="journey-stars">★ 0/90</span></div>
+      </header>
+      <div id="journey-scroll" class="stage glass journey-scroll">
+        <div id="journey-map" class="journey-map"></div>
+      </div>
+    </section>
+
     <section id="screen-game" class="screen" aria-label="Partida">
       <header class="hud">
-        <button class="glass-btn icon" data-action="menu" aria-label="Volver al menú">
+        <button class="glass-btn icon" data-action="map" aria-label="Volver al mapa">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
         <div class="glass pill"><span class="pill-label">Nivel</span><span id="hud-level">1-1</span></div>
@@ -51,6 +66,10 @@
       </header>
       <div id="stage" class="stage glass">
         <canvas id="game" aria-label="Tablero de juego"></canvas>
+        <div id="level-banner" class="level-banner glass" aria-live="polite">
+          <strong id="level-banner-title"></strong>
+          <span id="level-banner-goal"></span>
+        </div>
       </div>
     </section>
 
@@ -58,6 +77,7 @@
       <div class="glass card result-card">
         <h2 id="result-title">¡Barriga llena!</h2>
         <p id="result-subtitle" class="subtitle"></p>
+        <p id="result-badge" class="result-badge" hidden></p>
         <div class="stars" aria-label="Estrellas">
           <span class="star">★</span><span class="star">★</span><span class="star">★</span>
         </div>
@@ -68,7 +88,7 @@
         <div class="result-actions">
           <button class="glass-btn primary" data-action="next">Siguiente</button>
           <button class="glass-btn" data-action="retry">Repetir</button>
-          <button class="glass-btn" data-action="menu">Menú</button>
+          <button class="glass-btn" data-action="map">Mapa</button>
         </div>
       </div>
     </div>

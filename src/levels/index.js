@@ -1,8 +1,12 @@
-// Acceso a mundos y niveles. Para añadir un mundo: crear su archivo en
+// Acceso a mundos y niveles. Para añadir un mundo: crear su carpeta en
 // worlds/ y sumarlo a WORLDS en el mismo orden que config/worlds.js.
-import desayuno from './worlds/desayuno.js';
+import desayuno from './worlds/desayuno/index.js';
+import { parsePattern } from './parse.js';
+import { defaultPar } from './par.js';
 
 export const WORLDS = Object.freeze([desayuno]);
+
+export const levelCount = (worldIndex) => WORLDS[worldIndex]?.levels.length ?? 0;
 
 export function getLevel(worldIndex, levelIndex) {
   const world = WORLDS[worldIndex];
@@ -10,6 +14,7 @@ export function getLevel(worldIndex, levelIndex) {
   if (!level) return null;
   return {
     ...level,
+    par: level.par ?? defaultPar(parsePattern(level.pattern)),
     worldId: world.id,
     worldName: world.name,
     worldIndex,

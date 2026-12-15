@@ -1,5 +1,5 @@
 // Menú principal con Suki animada.
-import { qs, onAction } from './dom.js';
+import { qs, onAction, setText } from './dom.js';
 import { CATS, DEFAULT_CAT } from '../config/cats.js';
 import { drawCat } from '../render/cat/drawCat.js';
 
@@ -35,8 +35,11 @@ export function createMenu({ onPlay }) {
     raf = requestAnimationFrame(frame);
   };
 
+  const starsLabel = qs('#menu-stars');
+
   return {
-    start() {
+    start(stars, maxStars) {
+      setText(starsLabel, `★ ${stars} de ${maxStars}`);
       fit();
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(frame);

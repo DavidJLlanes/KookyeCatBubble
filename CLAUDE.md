@@ -24,14 +24,18 @@ y sus variantes de color. Repo `KookyeCatBubble`, nombre del juego **Suki Bubble
 - `src/core` lógica pura del tablero: sin DOM, testeable en Node.
 - `src/levels` datos de niveles en texto y su parser.
 - `src/game` estado de partida y reglas (sin DOM).
+- `src/journey` progreso del Viaje y diseño del mapa (sin DOM).
+- `src/storage` acceso seguro a localStorage (clave `suki-bubbles:*`).
 - `src/render` dibujo en Canvas (lee el estado, nunca lo cambia).
 - `src/input` teclado y puntero → acciones.
 - `src/ui` pantallas DOM de cristal.
 - `src/app` une todo (sesión y bucle).
 
-`core`, `levels` y `game` no pueden importar de `render`, `input`, `ui` ni `app`.
+`core`, `levels`, `game` y `journey` no pueden importar de `render`, `input`, `ui` ni `app`.
 
 ## Comandos
 
 - `npm start` → http://localhost:8000
-- `npm test` → tests de `core`, `levels` y `game`
+- `npm test` → tests de `core`, `levels`, `game` y `journey`
+- `node tools/balance.js [partidas]` → un bot juega todos los niveles y muestra
+  % de victorias y disparos frente al par. Pásalo al crear o cambiar niveles.

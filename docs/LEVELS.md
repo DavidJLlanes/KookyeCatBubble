@@ -1,11 +1,12 @@
 # Formato de niveles
 
-Cada mundo es un archivo en `src/levels/worlds/`. Un nivel es un objeto:
+Cada mundo es una carpeta en `src/levels/worlds/` con un `index.js` y los niveles
+en archivos de 10 (`part1.js`, `part2.js`...). Un nivel es un objeto:
 
 ```js
 {
   name: 'Primer bocado',
-  par: 12,            // disparos máximos para 3 estrellas
+  par: 12,            // opcional: disparos para 3 estrellas (si falta: bolas / 2,4)
   ceilingEvery: 10,   // disparos antes de que baje el techo
   pattern: [
     'r r y y b b r r',  // filas pares: 8 celdas
@@ -28,3 +29,16 @@ Los espacios solo sirven para verlo alineado; se ignoran. `.` es una celda vací
 | `p` | Uvas | morado |
 
 El parser comprueba el número de celdas por fila y que cada código exista.
+
+## Equilibrado
+
+```bash
+node tools/balance.js 10
+```
+
+Un bot con puntería perfecta juega cada nivel 10 veces. Reglas de diseño:
+
+- El bot debe ganar el 100 % salvo en el nivel final del mundo (≥ 90 %).
+- Sus disparos medios deben quedar por debajo del par (una persona necesitará más).
+- Si gana en 2–4 disparos, el nivel tiene un marco de un solo color pegado al techo:
+  partirlo en tramos de colores.

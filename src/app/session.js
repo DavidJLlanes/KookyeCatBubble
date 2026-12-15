@@ -24,6 +24,9 @@ export function createSession({ onEnd }) {
     shots: state.shotsFired,
     levelName: state.level.name,
     label: state.level.label,
+    worldId: state.level.worldId,
+    world: position.world,
+    level: position.level,
     hasNext: hasLevel(position.world, position.level + 1),
   });
 

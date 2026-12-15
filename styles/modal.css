@@ -79,3 +79,15 @@
   display: grid;
   gap: 10px;
 }
+
+.result-badge {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}

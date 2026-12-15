@@ -1,0 +1,16 @@
+// Posiciones de los niveles en el mapa: camino en zigzag suave de abajo
+// (nivel 1) hacia arriba. x es fracción del ancho (0–1), y en píxeles.
+export const MAP_STEP_Y = 92;
+export const MAP_PADDING = 70;
+const AMPLITUDE = 0.3;
+const FREQUENCY = 0.85;
+
+export function mapLayout(count) {
+  const height = MAP_PADDING * 2 + Math.max(0, count - 1) * MAP_STEP_Y;
+  const nodes = Array.from({ length: count }, (_, i) => ({
+    index: i,
+    x: 0.5 + Math.sin(i * FREQUENCY) * AMPLITUDE,
+    y: height - MAP_PADDING - i * MAP_STEP_Y,
+  }));
+  return { nodes, height };
+}

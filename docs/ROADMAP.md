@@ -6,10 +6,10 @@
 - Suki dibujada por código, aparato lanzabolas, interfaz de cristal.
 - Mundo 1 «Desayuno»: 5 niveles de prueba.
 
-## Fase 2 — El Viaje
+## Fase 2 — El Viaje ✅
 - Mapa del mundo con camino de niveles y Suki avanzando.
-- 30 niveles del Mundo 1, 1 a 3 estrellas por nivel.
-- Guardado local del progreso.
+- 30 niveles del Mundo 1, 1 a 3 estrellas por nivel, equilibrados con un bot.
+- Guardado local del progreso, cartel de inicio de nivel y récords.
 
 ## Fase 3 — Barriga y sonido
 - Barriga de Suki que se llena al comer (objetivo de estrellas).

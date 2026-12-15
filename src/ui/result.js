@@ -3,10 +3,18 @@ import { qs, onAction, setText } from './dom.js';
 
 const WIN_TITLES = ['¡Barriga llena!', '¡Qué rico!', '¡Ñam ñam!'];
 
-export function createResult({ onRetry, onNext, onMenu }) {
+function badgeText(summary, improved) {
+  if (!summary.won || improved.firstClear) return '';
+  if (improved.score) return '¡Nuevo récord!';
+  if (improved.stars) return '¡Más estrellas!';
+  return '';
+}
+
+export function createResult({ onRetry, onNext, onMap }) {
   const modal = qs('#result');
   const title = qs('#result-title');
   const subtitle = qs('#result-subtitle');
+  const badge = qs('#result-badge');
   const stars = [...modal.querySelectorAll('.star')];
   const score = qs('#result-score');
   const shots = qs('#result-shots');
@@ -14,12 +22,15 @@ export function createResult({ onRetry, onNext, onMenu }) {
 
   onAction(modal, 'retry', onRetry);
   onAction(modal, 'next', onNext);
-  onAction(modal, 'menu', onMenu);
+  onAction(modal, 'map', onMap);
 
   return {
-    show(summary) {
+    show(summary, improved = {}) {
       setText(title, summary.won ? WIN_TITLES[summary.stars - 1] : '¡Ups! No queda sitio');
       setText(subtitle, `${summary.label} · ${summary.levelName}`);
+      const text = badgeText(summary, improved);
+      setText(badge, text);
+      badge.hidden = !text;
       stars.forEach((star, i) => star.classList.toggle('is-on', i < summary.stars));
       setText(score, summary.score.toLocaleString('es-ES'));
       setText(shots, summary.shots);

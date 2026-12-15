@@ -1,4 +1,4 @@
-// Arranque: une vista, sesión, entrada y pantallas.
+// Arranque: crea las piezas y las conecta. La navegación vive en app/flow.js.
 import { WORLDS } from './levels/index.js';
 import { createView } from './render/view.js';
 import { drawScene } from './render/scene.js';
@@ -7,17 +7,23 @@ import { bindKeyboard } from './input/keyboard.js';
 import { bindPointer } from './input/pointer.js';
 import { createLoop } from './app/loop.js';
 import { createSession } from './app/session.js';
+import { createFlow } from './app/flow.js';
+import { createProgressService } from './app/progressService.js';
+import { createProgressStore } from './storage/progressStore.js';
+import { browserStorage } from './storage/jsonStore.js';
 import { qs, onAction } from './ui/dom.js';
-import { showScreen } from './ui/screens.js';
 import { createHud } from './ui/hud.js';
 import { createMenu } from './ui/menu.js';
 import { createResult } from './ui/result.js';
+import { createLevelBanner } from './ui/levelBanner.js';
+import { createJourney } from './ui/journey/journeyScreen.js';
+
+let flow = null;
 
 const view = createView(qs('#game'), qs('#stage'));
 const hud = createHud();
-const result = createResult({ onRetry: () => play(session.retry), onNext: () => play(session.next), onMenu: goMenu });
-const session = createSession({ onEnd: (summary) => result.show(summary) });
-const menu = createMenu({ onPlay: () => play(() => session.start(0, 0)) });
+const progressService = createProgressService(createProgressStore(browserStorage()));
+const session = createSession({ onEnd: (summary) => flow.finish(summary) });
 
 const controls = {
   isActive: () => session.active,
@@ -37,29 +43,29 @@ const loop = createLoop({
   },
 });
 
-function refit() {
+const refit = () => {
   view.resize();
   clearSprites();
-}
+};
 
-function play(startLevel) {
-  result.hide();
-  menu.stop();
-  showScreen('game');
-  startLevel();
-  refit();
-  loop.start();
-}
+const ui = {
+  menu: createMenu({ onPlay: () => flow.goJourney() }),
+  journey: createJourney({
+    getProgress: () => progressService.progress,
+    onSelect: (world, level) => flow.playLevel(world, level),
+    onBack: () => flow.goHome(),
+  }),
+  result: createResult({
+    onRetry: () => flow.retry(),
+    onNext: () => flow.next(),
+    onMap: () => flow.goJourney(),
+  }),
+  banner: createLevelBanner(),
+};
 
-function goMenu() {
-  loop.stop();
-  session.stop();
-  result.hide();
-  showScreen('menu');
-  menu.start();
-}
+flow = createFlow({ session, progressService, loop, refit, ui });
 
-onAction(qs('#screen-game'), 'menu', goMenu);
+onAction(qs('#screen-game'), 'map', () => flow.goJourney());
 window.addEventListener('resize', () => session.state && refit());
 document.body.dataset.world = WORLDS[0].id;
-goMenu();
+flow.goHome();

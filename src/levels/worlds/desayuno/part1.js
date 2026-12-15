@@ -1,0 +1,126 @@
+// Desayuno · niveles 1–10: se aprende a jugar, de 3 a 5 comidas.
+// r fresa · y huevo · o tostada · b arándano · g kiwi · p uvas
+export default [
+  {
+    name: 'Primer bocado',
+    par: 12,
+    ceilingEvery: 10,
+    pattern: [
+      'r r y y b b r r',
+      ' r y y b b r r',
+      'b b r r y y b b',
+      ' b r r y y b b',
+    ],
+  },
+  {
+    name: 'Tostadas calientes',
+    par: 16,
+    ceilingEvery: 9,
+    pattern: [
+      'o o r r y y o o',
+      ' o r r y y o o',
+      'b b o o r r b b',
+      ' y b o o r b y',
+      'y y b b o o y y',
+    ],
+  },
+  {
+    name: 'Huevos rotos',
+    par: 18,
+    ceilingEvery: 9,
+    pattern: [
+      'y y y y y y y y',
+      ' b b b b b b b',
+      '. r r r r r r .',
+      ' . o o o o o .',
+      '. . y y y y . .',
+      ' . . b b b . .',
+    ],
+  },
+  {
+    name: 'Desayuno de campeones',
+    par: 22,
+    ceilingEvery: 8,
+    pattern: [
+      'g g r r b b g g',
+      ' g r y y b o g',
+      'r r y g g b o o',
+      ' r y g g b o o',
+      'y y o o r r g g',
+      ' b b o r r g y',
+    ],
+  },
+  {
+    name: 'Buffet del amanecer',
+    par: 26,
+    ceilingEvery: 8,
+    pattern: [
+      'p p g g y y r r',
+      ' p g g y y r b',
+      'b b p p o o r r',
+      ' b p o o g r r',
+      'o o b b p p g g',
+      ' y y b p p g o',
+      'r r y . . y o o',
+    ],
+  },
+  {
+    name: 'Zumo de naranja',
+    ceilingEvery: 9,
+    pattern: [
+      'g g o o o o g g',
+      ' g o r r r o g',
+      'b b r y y r b b',
+      ' b y y g y y b',
+      'o o b b b b o o',
+    ],
+  },
+  {
+    name: 'Columnas de tostadas',
+    ceilingEvery: 8,
+    pattern: [
+      'r r o o b b y y',
+      ' r o o b b y y',
+      'r r o o b b y y',
+      ' r o o b b y y',
+      'g g g g g g g g',
+      ' r o b y r o b',
+    ],
+  },
+  {
+    name: 'La huevera',
+    ceilingEvery: 8,
+    pattern: [
+      'y . y . y . y .',
+      ' y b y b y b y',
+      'b b g g g g b b',
+      ' . r r o r r .',
+      '. . o o o o . .',
+    ],
+  },
+  {
+    name: 'Diagonal de kiwis',
+    ceilingEvery: 8,
+    pattern: [
+      'g r r y y b b o',
+      ' g r r y y b b',
+      'o g g r r y y b',
+      ' o g g r r y y',
+      'b o o g g r r y',
+      ' b o o g g r r',
+    ],
+  },
+  {
+    name: 'Sartén llena',
+    ceilingEvery: 8,
+    pattern: [
+      'y y o o o o y y',
+      ' y o r r r o y',
+      'o o r b b r o o',
+      ' y r b g b r y',
+      'y o r b b r o y',
+      ' y o r r r o y',
+      '. y y o o y y .',
+    ],
+  },
+];

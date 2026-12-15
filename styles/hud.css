@@ -31,3 +31,7 @@
 .pill.is-warning {
   background: linear-gradient(135deg, rgba(255, 140, 160, 0.6), rgba(255, 255, 255, 0.2));
 }
+
+.pill.wide {
+  flex: 2;
+}

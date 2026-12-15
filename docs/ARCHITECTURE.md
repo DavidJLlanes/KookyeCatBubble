@@ -27,14 +27,21 @@ src/
     rng.js                 Aleatorio con semilla
   levels/                  Niveles como texto
     parse.js               Texto → tablero (con validación)
+    par.js                 Par automático si el nivel no lo fija
     index.js               Acceso a mundos y niveles
-    worlds/                Un archivo por mundo
+    worlds/<mundo>/        index.js + niveles en archivos de 10
   game/                    Partida (sin DOM)
     state.js               Estado inicial
     actions.js             Apuntar, disparar, cambiar bola
     landing.js             Qué pasa al engancharse una bola
     update.js              Paso de simulación
     rules.js · scoring.js · effects.js · mood.js · foodPicker.js
+  journey/                 Progreso del Viaje (sin DOM)
+    progress.js            Récords, desbloqueo, estrellas, nivel actual
+    sanitize.js            Limpia datos guardados rotos o antiguos
+    mapLayout.js           Posición de cada nivel en el mapa
+  storage/                 localStorage seguro
+    jsonStore.js · progressStore.js
   render/                  Canvas: lee el estado, nunca lo modifica
     view.js                Tamaño, DPR y coordenadas
     scene.js               Orden de dibujo
@@ -45,16 +52,20 @@ src/
     playfield.js · board.js · launcher.js · aimGuide.js · effects.js · next.js · suki.js
   input/                   Teclado y puntero → acciones
   ui/                      Pantallas DOM de cristal
-  app/                     Sesión y bucle de juego
-  audio/ storage/ journey/ unlocks/ achievements/   Reservadas para fases siguientes
+    journey/               Mapa: nodos, camino SVG, Suki en miniatura
+    menu.js · hud.js · result.js · levelBanner.js · screens.js · dom.js
+  app/                     Une las piezas
+    session.js · loop.js · flow.js (navegación) · progressService.js
+  audio/ unlocks/ achievements/   Reservadas para fases siguientes
 tests/                     node:test sobre core, levels y game
 tools/serve.js             Servidor local sin dependencias
+tools/balance.js           Bot que juega todos los niveles (equilibrado)
 docs/                      Esta documentación
 ```
 
 ## Reglas de dependencia
 
-`config` ← `core` ← `levels` ← `game` ← (`render`, `input`, `ui`) ← `app` ← `main.js`
+`config` ← `core` ← `levels` ← `game` / `journey` ← `storage` ← (`render`, `input`, `ui`) ← `app` ← `main.js`
 
 Las capas internas nunca importan de las externas. Así la lógica se prueba en Node
 y el dibujo se puede cambiar sin tocar las reglas.

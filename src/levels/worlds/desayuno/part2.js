@@ -1,0 +1,128 @@
+// Desayuno · niveles 11–20: formas con huecos y llegan las 6 comidas.
+// r fresa · y huevo · o tostada · b arándano · g kiwi · p uvas
+export default [
+  {
+    name: 'Panal de miel',
+    ceilingEvery: 8,
+    pattern: [
+      'y y o o y y o o',
+      ' o y y o o y y',
+      'b y o o y y o b',
+      ' b b g g g b b',
+      'g g r r r r g g',
+      ' . r r . r r .',
+    ],
+  },
+  {
+    name: 'Macedonia',
+    ceilingEvery: 8,
+    pattern: [
+      'r g b y p r g b',
+      ' r g b y p r g',
+      'b y p r g b y p',
+      ' b y p r g b y',
+      'g g r r p p y y',
+      ' . b b y b b .',
+    ],
+  },
+  {
+    name: 'Mermelada de fresa',
+    ceilingEvery: 8,
+    pattern: [
+      'r r r r r r r r',
+      ' o o r r r o o',
+      'o b b o o b b o',
+      ' g b y y y b g',
+      'g g y r r y g g',
+      ' . g . r . g .',
+    ],
+  },
+  {
+    name: 'Bol de cereales',
+    ceilingEvery: 7,
+    pattern: [
+      'o o o o o o o o',
+      ' o y y y y y o',
+      '. o y b b y o .',
+      ' . o g g g o .',
+      '. . o r r o . .',
+      ' . . o o o . .',
+    ],
+  },
+  {
+    name: 'Tortitas apiladas',
+    ceilingEvery: 7,
+    pattern: [
+      'o o o o o o o o',
+      ' y y y y y y y',
+      'o o o o o o o o',
+      ' r r r r r r r',
+      'o o o o o o o o',
+      ' b b b b b b b',
+      'g g . . . . g g',
+    ],
+  },
+  {
+    name: 'Uvas al sol',
+    ceilingEvery: 7,
+    pattern: [
+      'p p p g g p p p',
+      ' p p g g g p p',
+      'y p p g g p p y',
+      ' y y p g p y y',
+      'o y y p p y y o',
+      ' o o y p y o o',
+      'r o o b b o o r',
+    ],
+  },
+  {
+    name: 'Brunch de domingo',
+    ceilingEvery: 7,
+    pattern: [
+      'r r y y o o b b',
+      ' g r y o o b g',
+      'g g p p r r y y',
+      ' b g p p r y o',
+      'b b o o g g p p',
+      ' y b o g g p r',
+      'y y r r b b o o',
+    ],
+  },
+  {
+    name: 'Bandeja del hotel',
+    ceilingEvery: 7,
+    pattern: [
+      'b b r r g g b b',
+      ' b r o o o r b',
+      'p r o y y o r p',
+      ' p g y y y g p',
+      'b g p p p p g b',
+      ' b . r r r . b',
+    ],
+  },
+  {
+    name: 'Croissant gigante',
+    ceilingEvery: 7,
+    pattern: [
+      '. . o o y y . .',
+      ' . o o y y y .',
+      '. r r b b g g .',
+      ' r b g . p g p',
+      'r b p . . r p p',
+      ' r b . . . r p',
+    ],
+  },
+  {
+    name: 'Hora del café',
+    ceilingEvery: 7,
+    pattern: [
+      'o o b b b b o o',
+      ' o g y y y g o',
+      'b g y r r y g b',
+      ' b p r o r p b',
+      'o p y r r y p o',
+      ' o g y y y g o',
+      'g g o o o o g g',
+    ],
+  },
+];
