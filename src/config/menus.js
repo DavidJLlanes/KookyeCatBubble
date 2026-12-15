@@ -18,4 +18,12 @@ export const MENUS = Object.freeze({
     g: { name: 'Alga', icon: 'seaweed' },
     p: { name: 'Pulpo', icon: 'octopus' },
   },
+  heladeria: {
+    r: { name: 'Cucurucho de fresa', icon: 'cone' },
+    y: { name: 'Polo de limón', icon: 'popsicle' },
+    o: { name: 'Batido de mango', icon: 'milkshake' },
+    b: { name: 'Sándwich de helado', icon: 'icesandwich' },
+    g: { name: 'Mochi de té verde', icon: 'mochi' },
+    p: { name: 'Copa de uva', icon: 'sundae' },
+  },
 });

@@ -83,7 +83,10 @@ Golosinas y Banquete final.
   **El Capitán Atún** en el 3-30 (24 de vida).
 - Pantalla completa: el fondo cubre todo el iPhone con el juego instalado y,
   en móviles altos, la partida crece hacia abajo con más mesa.
-- Siguiente: Mundo 4 «Heladería».
+- Mundo 4 «Heladería» ✅: cucurucho, polo, batido, sándwich de helado, mochi
+  y copa; colinas de nieve, menta y fresa; 30 niveles; jefe **El Gran Copón**
+  en el 4-30 (26 de vida).
+- Siguiente: Mundo 5 «Pizzería».
 
 Para añadir un mundo: carpeta en `levels/worlds/<id>/`, sumarlo a `WORLDS`,
 `available: true` en `config/worlds.js`, menú en `config/menus.js`, iconos en

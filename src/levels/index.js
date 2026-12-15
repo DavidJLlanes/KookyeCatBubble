@@ -3,10 +3,11 @@
 import desayuno from './worlds/desayuno/index.js';
 import pasteleria from './worlds/pasteleria/index.js';
 import pescaderia from './worlds/pescaderia/index.js';
+import heladeria from './worlds/heladeria/index.js';
 import { parsePattern } from './parse.js';
 import { defaultPar } from './par.js';
 
-export const WORLDS = Object.freeze([desayuno, pasteleria, pescaderia]);
+export const WORLDS = Object.freeze([desayuno, pasteleria, pescaderia, heladeria]);
 
 export const levelCount = (worldIndex) => WORLDS[worldIndex]?.levels.length ?? 0;
 

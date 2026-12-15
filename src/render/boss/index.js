@@ -5,8 +5,9 @@ import { bossBounds } from './bounds.js';
 import { drawTortiton } from './tortiton.js';
 import { drawReina } from './reina.js';
 import { drawAtun } from './atun.js';
+import { drawCopon } from './copon.js';
 
-const DRAWERS = { tortiton: drawTortiton, reina: drawReina, atun: drawAtun };
+const DRAWERS = { tortiton: drawTortiton, reina: drawReina, atun: drawAtun, copon: drawCopon };
 
 export function drawBoss(ctx, state, time) {
   const { boss } = state;

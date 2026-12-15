@@ -31,4 +31,12 @@ export const BOSSES = Object.freeze({
     // Paleta del dibujo: lomo, costado, barriga, aletas y gorra.
     colors: { back: '#2a4f8a', side: '#7fa3c9', belly: '#eef4fa', fin: '#ffd23f', edge: '#132a4f', hat: '#1a3a6b' },
   },
+  copon: {
+    name: 'El Gran Copón',
+    hp: 26,
+    serveEvery: 3,
+    serveCount: 3,
+    // Paleta del dibujo: bolas (fresa, vainilla, menta), cristal y sirope.
+    colors: { scoops: ['#ff8fb0', '#fff1d6', '#9be8c8'], scoopEdge: '#b0557a', glass: 'rgba(220, 240, 255, 0.9)', glassEdge: '#7fa3c9', syrup: '#7a3a1a' },
+  },
 });
