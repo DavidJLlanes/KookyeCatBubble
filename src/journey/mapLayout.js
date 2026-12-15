@@ -2,7 +2,7 @@
 // (nivel 1) hacia arriba. x es fracción del ancho (0–1), y en píxeles.
 export const MAP_STEP_Y = 92;
 export const MAP_PADDING = 70;
-export const MAP_TOP_SPACE = 190;
+export const MAP_TOP_SPACE = 236;
 const AMPLITUDE = 0.3;
 const FREQUENCY = 0.85;
 

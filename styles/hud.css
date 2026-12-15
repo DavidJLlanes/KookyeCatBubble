@@ -112,3 +112,18 @@
   background: linear-gradient(180deg, #ff9a8a, #ff3b3b 55%, #c4101a);
   transition: width 0.35s ease;
 }
+
+/* Móviles estrechos: textos y botón un poco más pequeños para que nada se
+   corte con puntos suspensivos (sobre todo con gatitos o jefe). */
+@media (max-width: 360px) {
+  .hud { gap: 4px; }
+  .hud .btn-round { width: 40px; height: 40px; }
+  .hud-label { font-size: 0.58rem; letter-spacing: 0.04em; }
+  .hud-value { font-size: 1.2rem; --stroke: 3px; padding: 0 2px; }
+  .hud-item.boxed .hud-value { min-width: 0; padding: 2px 6px 3px; }
+  .hud.has-kittens .hud-value,
+  .hud.has-boss .hud-value { font-size: 1rem; }
+  .dots { max-width: 60px; gap: 2px; }
+  .dots span { width: 8px; height: 8px; }
+  .boss-bar { height: 11px; }
+}

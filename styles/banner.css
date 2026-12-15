@@ -8,7 +8,8 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  white-space: nowrap;
+  width: max-content;
+  max-width: calc(100% - 16px);
   pointer-events: none;
   opacity: 0;
   scale: 0.6;
@@ -26,12 +27,24 @@
 }
 
 .level-banner .chip {
+  max-width: 100%;
   font-size: 0.9rem;
   color: var(--ink);
+  text-align: center;
+  line-height: 1.25;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.level-banner strong {
+  max-width: calc(100% - 40px);
+  white-space: nowrap;
+  font-size: clamp(0.95rem, 5vw, 1.35rem);
+  padding-inline: 22px;
 }
 
 .level-banner .banner-tip {
-  max-width: min(78vw, 290px);
+  max-width: min(100%, 290px);
   white-space: normal;
   text-align: center;
   line-height: 1.25;

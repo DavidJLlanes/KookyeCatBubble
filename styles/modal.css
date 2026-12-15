@@ -4,7 +4,10 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 20px;
+  /* Arriba queda sitio para Suki, que asoma por encima de la tarjeta. */
+  padding: 118px 16px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: radial-gradient(circle at 50% 45%, rgba(20, 40, 90, 0.35), rgba(10, 20, 50, 0.7));
   opacity: 0;
   transition: opacity 0.25s ease;
@@ -150,6 +153,21 @@
 }
 
 .result-row .btn { font-size: 1.05rem; padding-inline: 0.6em; }
+
+/* Pantallas bajas o estrechas: Suki, estrellas y márgenes más pequeños para
+   que la tarjeta quepa entera sin cortes. */
+@media (max-height: 700px), (max-width: 350px) {
+  .modal { padding-top: 92px; }
+  .result-card { padding: 40px 16px 18px; }
+  .result-cat { top: -84px; right: -6px; width: 92px; height: 86px; }
+  .stars { font-size: 2.6rem; }
+  .star:nth-child(2) { font-size: 3.3rem; }
+  .rays { width: 210px; height: 210px; }
+  .result-stats { margin: 8px 0 14px; }
+  .result-stats dd { font-size: 1.25rem; }
+  .result-actions { gap: 12px; }
+  .result-card h2 { font-size: 1.35rem; }
+}
 
 @keyframes star-pop {
   from { transform: scale(0) rotate(-60deg); }
