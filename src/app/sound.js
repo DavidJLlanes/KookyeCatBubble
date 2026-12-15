@@ -1,7 +1,7 @@
 // Une el sonido con el juego: desbloquea el audio al primer toque, suena al
 // pulsar botones, traduce los avisos de la partida en efectos y elige la
 // música de cada pantalla.
-const TRACK_FOR_SCREEN = { menu: 'menu', journey: 'menu', cats: 'menu', game: 'game' };
+const TRACK_FOR_SCREEN = { menu: 'menu', journey: 'menu', cats: 'menu', settings: 'menu', achievements: 'menu', game: 'game' };
 
 export function connectSound(audio) {
   const unlock = () => audio.unlock();

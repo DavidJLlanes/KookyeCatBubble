@@ -26,6 +26,7 @@ export function createSession({ onEnd, getCat }) {
     score: state.score,
     shots: state.shotsFired,
     bellyFull: state.belly.full,
+    kittensFed: state.kittens.fed,
     levelName: state.level.name,
     label: state.level.label,
     worldId: state.level.worldId,

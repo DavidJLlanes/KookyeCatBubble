@@ -1,0 +1,97 @@
+/* Logros: botón trofeo de la portada, lista de medallas y aviso en el resultado. */
+.btn-trophy svg {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn-trophy svg path:first-child { fill: #fff; }
+
+.achievements-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  margin: 0 -12px;
+  padding: 18px 14px 24px;
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 18px), transparent);
+  mask: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 18px), transparent);
+}
+
+.achievements-scroll::-webkit-scrollbar { display: none; }
+
+.achievements-list {
+  display: grid;
+  gap: 12px;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  border-radius: var(--radius-md);
+  border: 4px solid #d8c8a8;
+  background: linear-gradient(180deg, #fffaf0, #f2e6cc);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8), 0 4px 0 #b8a07a, 0 8px 12px rgba(40, 20, 0, 0.2);
+  color: #8a7a62;
+}
+
+.achievement.is-earned {
+  border-color: var(--gold-mid);
+  background: linear-gradient(180deg, var(--cream-hi), var(--cream-lo));
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 0 2px var(--gold-edge), 0 5px 0 var(--gold-lo), 0 10px 14px rgba(40, 20, 0, 0.25);
+  color: var(--ink);
+}
+
+.medal { flex: none; width: 56px; height: 56px; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.18)); }
+.achievement:not(.is-earned) .medal { opacity: 0.75; }
+
+.achievement-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.achievement-text strong { font-size: 1.1rem; font-weight: 1000; }
+
+.achievement-bar {
+  display: block;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: rgba(120, 80, 30, 0.2);
+  overflow: hidden;
+}
+
+.achievement-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #8fe84a, #4cbc1c);
+}
+
+.achievement-count { font-size: 0.78rem; text-align: right; }
+
+.result-medal {
+  margin: 0 0 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: #7a4a00;
+  background: linear-gradient(180deg, #fff4a0, #ffc21a);
+  box-shadow: 0 2px 0 #9a5a00;
+  animation: badge-pop 0.5s 1.2s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}

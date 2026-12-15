@@ -28,6 +28,9 @@ import { createSettingsStore } from './storage/settingsStore.js';
 import { connectSound } from './app/sound.js';
 import { createSettingsService } from './app/settingsService.js';
 import { enableOffline } from './app/offline.js';
+import { createAchievementService } from './app/achievementService.js';
+import { createStatsStore } from './storage/statsStore.js';
+import { createAchievementsScreen } from './ui/achievements/achievementsScreen.js';
 import { createSettingsScreen } from './ui/settings/settingsScreen.js';
 
 let flow = null;
@@ -37,6 +40,7 @@ const hud = createHud();
 const progressService = createProgressService(createProgressStore(browserStorage()));
 const settingsStore = createSettingsStore(browserStorage());
 const cats = createCatService({ store: createCatStore(browserStorage()), getProgress: () => progressService.progress });
+const achievements = createAchievementService({ store: createStatsStore(browserStorage()), getProgress: () => progressService.progress });
 const audio = createAudio(settingsStore.load());
 const sound = connectSound(audio);
 const settings = createSettingsService({ store: settingsStore, audio, onQuality: () => refitAll() });
@@ -80,10 +84,12 @@ const ui = {
     onPlay: () => flow.goJourney(),
     onCats: () => flow.goCats(),
     onSettings: () => flow.goSettings(),
+    onAchievements: () => flow.goAchievements(),
     onShow: () => menuToggles.paint(),
     getPalette: () => cats.palette,
   }),
   settings: createSettingsScreen({ settings, onBack: () => flow.goHome() }),
+  achievements: createAchievementsScreen({ achievements, onBack: () => flow.goHome() }),
   cats: createCatsScreen({ cats, onBack: () => flow.goHome() }),
   journey: createJourney({
     getProgress: () => progressService.progress,
@@ -101,7 +107,7 @@ const ui = {
   banner: createLevelBanner(),
 };
 
-flow = createFlow({ session, progressService, loop, refit, ui, sound });
+flow = createFlow({ session, progressService, achievements, loop, refit, ui, sound });
 
 onAction(qs('#screen-game'), 'map', () => flow.goJourney(session.world));
 trackViewport(() => session.state && refit());

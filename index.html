@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="./styles/journey.css">
   <link rel="stylesheet" href="./styles/cats.css">
   <link rel="stylesheet" href="./styles/settings.css">
+  <link rel="stylesheet" href="./styles/achievements.css">
   <link rel="stylesheet" href="./styles/banner.css">
   <link rel="stylesheet" href="./styles/modal.css">
 </head>
@@ -61,8 +62,8 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off-slash" d="M3 3l18 18"/></svg>
           </button>
           <p class="chip star-chip"><span class="star-icon">★</span><span id="menu-stars">0 de 90</span></p>
-          <button class="btn btn-blue btn-round sound-toggle" data-toggle="sfx" aria-pressed="true" aria-label="Efectos de sonido">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on-wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off-slash" d="M3 3l18 18"/></svg>
+          <button class="btn btn-orange btn-round btn-trophy" data-action="achievements" aria-label="Logros">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/><path d="M12 14v4M8 20h8"/></svg>
           </button>
         </div>
       </div>
@@ -117,6 +118,25 @@
           <h2 class="settings-title">Sin conexión</h2>
           <p class="settings-note" id="offline-note">Comprobando…</p>
         </div>
+      </div>
+    </section>
+
+    <section id="screen-achievements" class="screen" aria-label="Logros">
+      <header class="bar hud">
+        <button class="btn btn-red btn-round" data-action="home" aria-label="Volver al inicio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="hud-item wide">
+          <span class="hud-label">Medallas</span>
+          <span class="hud-value outlined on-blue">Logros</span>
+        </div>
+        <div class="hud-item boxed">
+          <span class="hud-label">Ganados</span>
+          <span class="hud-value outlined gold" id="achievements-count">0/16</span>
+        </div>
+      </header>
+      <div class="achievements-scroll">
+        <ul id="achievements-list" class="achievements-list"></ul>
       </div>
     </section>
 
@@ -182,6 +202,7 @@
         <div class="ribbon"><h2 id="result-title" class="outlined on-red">¡Barriga llena!</h2></div>
         <p id="result-subtitle" class="subtitle"></p>
         <p id="result-badge" class="result-badge" hidden></p>
+        <p id="result-medal" class="result-medal" hidden></p>
         <div class="stars-wrap">
           <div class="rays" aria-hidden="true"></div>
           <div class="stars" aria-label="Estrellas">

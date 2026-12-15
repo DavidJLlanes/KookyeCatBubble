@@ -33,6 +33,7 @@ y sus variantes de color. Repo `KookyeCatBubble`, nombre del juego **Suki Bubble
 - `src/levels` datos de niveles en texto y su parser.
 - `src/game` estado de partida y reglas (sin DOM).
 - `src/journey` progreso del Viaje y diseño del mapa (sin DOM).
+- `src/achievements` logros: contadores y medallas ganadas (sin DOM).
 - `src/storage` acceso seguro a localStorage (clave `suki-bubbles:*`).
 - `src/render` dibujo en Canvas (lee el estado, nunca lo cambia).
 - `src/input` teclado y puntero → acciones.
@@ -40,7 +41,7 @@ y sus variantes de color. Repo `KookyeCatBubble`, nombre del juego **Suki Bubble
 - `src/audio` sonido con Web Audio (música y efectos sintetizados).
 - `src/app` une todo (sesión, bucle y sonido).
 
-`core`, `levels`, `game` y `journey` no pueden importar de `render`, `input`, `ui` ni `app`.
+`core`, `levels`, `game`, `journey` y `achievements` no pueden importar de `render`, `input`, `ui` ni `app`.
 
 ## Comandos
 

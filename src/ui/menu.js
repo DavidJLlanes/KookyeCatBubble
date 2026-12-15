@@ -17,7 +17,7 @@ const ORBIT = [
   { code: 'o', x: 232, y: 32, s: 0.7, phase: 5 },
 ];
 
-export function createMenu({ onPlay, onCats, onSettings, onShow, getPalette }) {
+export function createMenu({ onPlay, onCats, onSettings, onAchievements, onShow, getPalette }) {
   const root = qs('#screen-menu');
   const canvas = qs('#menu-cat');
   const ctx = canvas.getContext('2d');
@@ -29,6 +29,7 @@ export function createMenu({ onPlay, onCats, onSettings, onShow, getPalette }) {
   onAction(root, 'play', onPlay);
   onAction(root, 'cats', onCats);
   onAction(root, 'settings', onSettings);
+  onAction(root, 'achievements', onAchievements);
 
   const fit = () => {
     dpr = Math.min(window.devicePixelRatio || 1, gameMaxDpr()) * (canvas.clientWidth / W || 1);

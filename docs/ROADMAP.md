@@ -122,5 +122,7 @@ exportado con `node tools/make-icons.mjs` a favicon (ICO y PNG), iPhone
   carga la página; con internet siempre sirve la versión nueva) y pantalla
   «Ajustes» con música, efectos y calidad gráfica (Alta / Ahorro: menos
   densidad de píxeles y fondo a 8 fps).
-- Parte 2: logros.
+- Parte 2 ✅: 16 logros con medallas de bronce, plata y oro (estrellas,
+  jefes, mundos perfectos, gatitos, barrigas llenas, gatos, partidas). Botón
+  trofeo en la portada y aviso «Logro: …» en el resultado.
 - Parte 3: retos por enlace.

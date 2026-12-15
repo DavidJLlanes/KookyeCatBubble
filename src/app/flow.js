@@ -4,8 +4,8 @@ import { totalStars } from '../journey/cats.js';
 import { showScreen as show } from '../ui/screens.js';
 import { applyWorld } from '../ui/worldTheme.js';
 
-export function createFlow({ session, progressService, loop, refit, ui, sound }) {
-  const { menu, journey, result, banner, cats } = ui;
+export function createFlow({ session, progressService, achievements, loop, refit, ui, sound }) {
+  const { menu, journey, result, banner } = ui;
 
   function showScreen(name) {
     show(name);
@@ -35,19 +35,14 @@ export function createFlow({ session, progressService, loop, refit, ui, sound })
     journey.show(worldIndex);
   }
 
-  function goSettings() {
+  // Pantallas sencillas que salen de la portada (ajustes, logros, gatos).
+  function goPanel(name) {
     stopGame();
     menu.stop();
-    showScreen('settings');
-    ui.settings.show();
+    showScreen(name);
+    ui[name].show();
   }
 
-  function goCats() {
-    stopGame();
-    menu.stop();
-    showScreen('cats');
-    cats.show();
-  }
 
   function play(startLevel) {
     result.hide();
@@ -62,14 +57,18 @@ export function createFlow({ session, progressService, loop, refit, ui, sound })
 
   function finish(summary) {
     banner.hide();
-    result.show(summary, progressService.complete(summary));
+    const before = progressService.progress;
+    const improved = progressService.complete(summary);
+    const medals = achievements.complete(summary, before);
+    result.show(summary, { ...improved, medals });
   }
 
   return {
     goHome,
     goJourney,
-    goCats,
-    goSettings,
+    goCats: () => goPanel('cats'),
+    goSettings: () => goPanel('settings'),
+    goAchievements: () => goPanel('achievements'),
     finish,
     playLevel: (world, level) => play(() => session.start(world, level)),
     retry: () => play(session.retry),
