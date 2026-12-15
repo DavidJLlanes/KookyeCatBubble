@@ -1,7 +1,7 @@
 // Mundos del Viaje (lógica pura): un mundo se abre al completar el último
 // nivel del anterior.
 import { WORLDS, levelCount } from '../levels/index.js';
-import { isCompleted, MAX_STARS } from './progress.js';
+import { isCompleted, isUnlocked, MAX_STARS } from './progress.js';
 
 export const worldCount = () => WORLDS.length;
 
@@ -30,3 +30,8 @@ export function nextPosition(world, level) {
   if (world + 1 < WORLDS.length) return { world: world + 1, level: 0 };
   return null;
 }
+
+// ¿Puede jugarse ya este nivel en el Viaje? (Un reto puede llevar a uno que
+// aún no: se juega, pero no cuenta para el progreso.)
+export const isLevelPlayable = (progress, world, level) =>
+  isWorldUnlocked(progress, world) && isUnlocked(progress, WORLDS[world].id, level);

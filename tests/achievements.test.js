@@ -35,3 +35,29 @@ test('el avance de un logro no pasa de su meta', () => {
   assert.equal(games.value, 100);
   assert.ok(games.earned);
 });
+
+import { encodeChallenge, parseChallenge, challengeOutcome } from '../src/journey/challenge.js';
+import { isLevelPlayable } from '../src/journey/worlds.js';
+
+test('un reto va y vuelve por el enlace y rechaza enlaces raros', () => {
+  const link = encodeChallenge({ world: 2, level: 11, score: 12340 });
+  assert.equal(link, 'reto=3-12-12340');
+  assert.deepEqual(parseChallenge(`#${link}`), { world: 2, level: 11, score: 12340 });
+  for (const bad of ['', '#reto=99-1-100', '#reto=1-31-100', '#reto=1-1-0', '#reto=1-1-abc', '#otra=1-1-5']) {
+    assert.equal(parseChallenge(bad), null, bad);
+  }
+});
+
+test('el reto se supera solo ganando con más puntos', () => {
+  const challenge = { world: 0, level: 4, score: 1000 };
+  assert.deepEqual(challengeOutcome(challenge, { world: 0, level: 4, won: true, score: 1200 }), { beaten: true, missing: 0, target: 1000 });
+  assert.equal(challengeOutcome(challenge, { world: 0, level: 4, won: true, score: 900 }).missing, 101);
+  assert.equal(challengeOutcome(challenge, { world: 0, level: 5, won: true, score: 5000 }), null);
+});
+
+test('un nivel bloqueado no se puede jugar en el Viaje', () => {
+  const empty = { version: 1, levels: {} };
+  assert.ok(isLevelPlayable(empty, 0, 0));
+  assert.ok(!isLevelPlayable(empty, 0, 5));
+  assert.ok(!isLevelPlayable(empty, 3, 0));
+});

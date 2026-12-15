@@ -3,6 +3,7 @@ import { qs, onAction, setText } from './dom.js';
 import { drawResultCat } from './resultCat.js';
 import { BELLY } from '../config/belly.js';
 import { CATS } from '../config/cats.js';
+import { createResultExtras } from './resultExtras.js';
 
 const WIN_TITLES = ['¡Superado!', '¡Qué rico!', '¡Ñam ñam!'];
 
@@ -14,14 +15,14 @@ function badgeText(summary, improved) {
   return summary.bellyFull ? `¡Barriga llena! +${BELLY.FULL_BONUS}` : '';
 }
 
-export function createResult({ onRetry, onNext, onMap, getPalette }) {
+export function createResult({ onRetry, onNext, onMap, onShare, getPalette }) {
   const modal = qs('#result');
   const card = qs('.result-card', modal);
   const cat = qs('#result-cat');
   const title = qs('#result-title');
   const subtitle = qs('#result-subtitle');
   const badge = qs('#result-badge');
-  const medal = qs('#result-medal');
+  const extras = createResultExtras(modal, { onShare });
   const stars = [...modal.querySelectorAll('.star')];
   const score = qs('#result-score');
   const shots = qs('#result-shots');
@@ -40,9 +41,7 @@ export function createResult({ onRetry, onNext, onMap, getPalette }) {
       const text = badgeText(summary, improved);
       setText(badge, text);
       badge.hidden = !text;
-      const medals = improved.medals ?? [];
-      setText(medal, medals.length ? `Logro: ${medals.map((m) => m.name).join(' · ')}` : '');
-      medal.hidden = !medals.length;
+      extras.show(summary, improved);
       stars.forEach((star, i) => star.classList.toggle('is-on', i < summary.stars));
       setText(score, summary.score.toLocaleString('es-ES'));
       setText(shots, summary.shots);

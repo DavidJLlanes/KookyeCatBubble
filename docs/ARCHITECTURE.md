@@ -54,7 +54,7 @@ src/
     belly.js               Barriga de Suki
     events.js              Avisos de la partida (para el sonido)
     rules.js · scoring.js · mood.js · foodPicker.js
-  journey/                 Progreso del Viaje (sin DOM)
+  journey/                 Progreso del Viaje y retos por enlace (sin DOM)
     progress.js            Récords, desbloqueo, estrellas, nivel actual
     sanitize.js            Limpia datos guardados rotos o antiguos
     mapLayout.js           Posición de cada nivel en el mapa
@@ -89,7 +89,7 @@ src/
     menu.js · hud.js · result.js · resultCat.js · levelBanner.js · soundToggles.js
     backdrop.js (escenario animado a 30 fps) · gameLayout.js · screens.js · dom.js
   app/                     Une las piezas
-    session.js · loop.js · flow.js (navegación) · progressService.js · catService.js · settingsService.js · achievementService.js · offline.js (service worker)
+    session.js · loop.js · flow.js (navegación) · progressService.js · catService.js · settingsService.js · achievementService.js · challengeService.js (retos por enlace) · offline.js (service worker)
     sound.js               Avisos de la partida → efectos; música por pantalla
   audio/                   Web Audio, todo sintetizado
     engine.js              AudioContext al primer toque, buses de música y efectos

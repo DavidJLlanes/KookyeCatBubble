@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="./styles/cats.css">
   <link rel="stylesheet" href="./styles/settings.css">
   <link rel="stylesheet" href="./styles/achievements.css">
+  <link rel="stylesheet" href="./styles/challenge.css">
   <link rel="stylesheet" href="./styles/banner.css">
   <link rel="stylesheet" href="./styles/modal.css">
 </head>
@@ -203,6 +204,7 @@
         <p id="result-subtitle" class="subtitle"></p>
         <p id="result-badge" class="result-badge" hidden></p>
         <p id="result-medal" class="result-medal" hidden></p>
+        <p id="result-challenge" class="result-challenge" hidden></p>
         <div class="stars-wrap">
           <div class="rays" aria-hidden="true"></div>
           <div class="stars" aria-label="Estrellas">
@@ -219,6 +221,24 @@
             <button class="btn btn-orange" data-action="retry">Repetir</button>
             <button class="btn btn-blue" data-action="map">Mapa</button>
           </div>
+          <button class="btn btn-blue btn-share" data-action="share">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
+            <span id="share-label">Retar a un amigo</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="challenge" class="modal challenge-modal" role="dialog" aria-modal="true" aria-labelledby="challenge-title" hidden>
+      <div class="panel result-card challenge-card">
+        <div class="ribbon"><h2 id="challenge-title" class="outlined on-red">¡Te han retado!</h2></div>
+        <p class="challenge-intro">Un amigo te reta en</p>
+        <p id="challenge-level" class="challenge-level"></p>
+        <p class="challenge-intro">Gana con más de</p>
+        <p id="challenge-target" class="challenge-target outlined gold"></p>
+        <div class="result-actions">
+          <button class="btn" data-action="accept">¡Acepto!</button>
+          <button class="btn btn-blue" data-action="decline">Ahora no</button>
         </div>
       </div>
     </div>

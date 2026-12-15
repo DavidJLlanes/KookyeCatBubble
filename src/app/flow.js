@@ -1,10 +1,10 @@
 // Navegación entre pantallas: inicio → (gatos) → mapa del Viaje → partida → resultado.
-import { currentWorld, maxJourneyStars } from '../journey/worlds.js';
+import { currentWorld, maxJourneyStars, isLevelPlayable, isWorldUnlocked } from '../journey/worlds.js';
 import { totalStars } from '../journey/cats.js';
 import { showScreen as show } from '../ui/screens.js';
 import { applyWorld } from '../ui/worldTheme.js';
 
-export function createFlow({ session, progressService, achievements, loop, refit, ui, sound }) {
+export function createFlow({ session, progressService, achievements, challenges, loop, refit, ui, sound }) {
   const { menu, journey, result, banner } = ui;
 
   function showScreen(name) {
@@ -58,20 +58,38 @@ export function createFlow({ session, progressService, achievements, loop, refit
   function finish(summary) {
     banner.hide();
     const before = progressService.progress;
-    const improved = progressService.complete(summary);
+    // Un reto puede llevar a un nivel aún bloqueado: se juega, pero no cuenta.
+    const counts = isLevelPlayable(before, summary.world, summary.level);
+    const improved = counts ? progressService.complete(summary) : {};
     const medals = achievements.complete(summary, before);
-    result.show(summary, { ...improved, medals });
+    const shown = { ...summary, hasNext: summary.hasNext && counts };
+    result.show(shown, { ...improved, medals, challenge: challenges.outcome(summary) });
   }
 
   return {
     goHome,
     goJourney,
+    // Mapa del mundo de la partida, o el actual si ese aún está cerrado (retos).
+    goMap: () => {
+      const progress = progressService.progress;
+      goJourney(isWorldUnlocked(progress, session.world) ? session.world : currentWorld(progress));
+    },
     goCats: () => goPanel('cats'),
     goSettings: () => goPanel('settings'),
     goAchievements: () => goPanel('achievements'),
     finish,
-    playLevel: (world, level) => play(() => session.start(world, level)),
+    playLevel: (world, level) => {
+      challenges.clear();
+      play(() => session.start(world, level));
+    },
+    playChallenge: (challenge) => {
+      challenges.accept(challenge);
+      play(() => session.start(challenge.world, challenge.level));
+    },
     retry: () => play(session.retry),
-    next: () => play(session.next),
+    next: () => {
+      challenges.clear();
+      play(session.next);
+    },
   };
 }

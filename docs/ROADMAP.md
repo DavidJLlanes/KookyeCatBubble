@@ -117,7 +117,7 @@ exportado con `node tools/make-icons.mjs` a favicon (ICO y PNG), iPhone
 (apple-touch-icon 180), Android y PWA (192, 512 y adaptativo 512).
 `manifest.webmanifest` y un service worker mínimo permiten instalar el juego.
 
-## Fase 8 — Pulido (en curso, en tres entregas)
+## Fase 8 — Pulido ✅ (en tres entregas)
 - Parte 1 ✅: juego sin conexión (`sw.js` guarda una copia de todo lo que
   carga la página; con internet siempre sirve la versión nueva) y pantalla
   «Ajustes» con música, efectos y calidad gráfica (Alta / Ahorro: menos
@@ -125,4 +125,7 @@ exportado con `node tools/make-icons.mjs` a favicon (ICO y PNG), iPhone
 - Parte 2 ✅: 16 logros con medallas de bronce, plata y oro (estrellas,
   jefes, mundos perfectos, gatitos, barrigas llenas, gatos, partidas). Botón
   trofeo en la portada y aviso «Logro: …» en el resultado.
-- Parte 3: retos por enlace.
+- Parte 3 ✅: retos por enlace. Al ganar, «Retar a un amigo» comparte (o
+  copia) `…/bubble/#reto=3-12-12340`. Quien lo abre ve «¡Te han retado!» y
+  juega ese nivel; el resultado dice si superó el reto. Si el nivel aún está
+  bloqueado para él, se juega pero no cuenta para su progreso.

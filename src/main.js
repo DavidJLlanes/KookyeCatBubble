@@ -31,6 +31,8 @@ import { enableOffline } from './app/offline.js';
 import { createAchievementService } from './app/achievementService.js';
 import { createStatsStore } from './storage/statsStore.js';
 import { createAchievementsScreen } from './ui/achievements/achievementsScreen.js';
+import { createChallengeService, listenForChallenges } from './app/challengeService.js';
+import { createChallengeModal } from './ui/challengeModal.js';
 import { createSettingsScreen } from './ui/settings/settingsScreen.js';
 
 let flow = null;
@@ -41,6 +43,7 @@ const progressService = createProgressService(createProgressStore(browserStorage
 const settingsStore = createSettingsStore(browserStorage());
 const cats = createCatService({ store: createCatStore(browserStorage()), getProgress: () => progressService.progress });
 const achievements = createAchievementService({ store: createStatsStore(browserStorage()), getProgress: () => progressService.progress });
+const challenges = createChallengeService();
 const audio = createAudio(settingsStore.load());
 const sound = connectSound(audio);
 const settings = createSettingsService({ store: settingsStore, audio, onQuality: () => refitAll() });
@@ -101,17 +104,20 @@ const ui = {
   result: createResult({
     onRetry: () => flow.retry(),
     onNext: () => flow.next(),
-    onMap: () => flow.goJourney(session.world),
+    onMap: () => flow.goMap(),
+    onShare: (summary) => challenges.share(summary),
     getPalette: () => cats.palette,
   }),
   banner: createLevelBanner(),
 };
 
-flow = createFlow({ session, progressService, achievements, loop, refit, ui, sound });
+flow = createFlow({ session, progressService, achievements, challenges, loop, refit, ui, sound });
+const offerChallenge = listenForChallenges(challenges, createChallengeModal({ onAccept: (c) => flow.playChallenge(c) }));
 
-onAction(qs('#screen-game'), 'map', () => flow.goJourney(session.world));
+onAction(qs('#screen-game'), 'map', () => flow.goMap());
 trackViewport(() => session.state && refit());
 backdrop = startBackdrop(qs('#scenery'), () => document.body.dataset.world);
 flow.goHome();
+offerChallenge();
 document.fonts?.load('900 20px Nunito').catch(() => {});
 enableOffline();
