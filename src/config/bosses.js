@@ -79,4 +79,12 @@ export const BOSSES = Object.freeze({
     // Paleta del dibujo: gominola, brillo, borde, pajarita y cara.
     colors: { gummy: '#e8203a', light: '#ff9aa8', edge: '#9a0a1e', bow: '#3fd6e8', face: '#5a0a14' },
   },
+  chef: {
+    name: 'El Chef Supremo',
+    hp: 38,
+    serveEvery: 3,
+    serveCount: 3,
+    // Paleta del dibujo: campana de plata, bandeja dorada, gorro y bigote.
+    colors: { silver: '#f4f6fa', silverDark: '#9aa4b8', edge: '#5a6478', gold: '#ffd23f', goldEdge: '#a3771a', hat: '#ffffff', hatEdge: '#c8c8d8', face: '#3a2a1a' },
+  },
 });

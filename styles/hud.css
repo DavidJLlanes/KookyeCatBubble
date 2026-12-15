@@ -127,3 +127,8 @@
   .dots span { width: 8px; height: 8px; }
   .boss-bar { height: 11px; }
 }
+
+/* Números de mundo de dos cifras («10-30»): letra algo menor para que quepa. */
+#hud-level.is-long { font-size: 1.2rem; letter-spacing: -0.02em; }
+.hud.has-kittens #hud-level.is-long,
+.hud.has-boss #hud-level.is-long { font-size: 0.98rem; padding: 0; }

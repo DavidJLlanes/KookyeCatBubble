@@ -2,7 +2,7 @@
 // elegido y carteles para cambiar de mundo.
 import { qs, setText, onAction } from '../dom.js';
 import { WORLDS, getLevel, levelCount } from '../../levels/index.js';
-import { getRecord, isUnlocked, worldStars, currentLevel, MAX_STARS } from '../../journey/progress.js';
+import { getRecord, isUnlocked, worldStars, currentLevel, isCompleted, MAX_STARS } from '../../journey/progress.js';
 import { mapLayout, markerSide } from '../../journey/mapLayout.js';
 import { createLevelNode } from './levelNode.js';
 import { createMapPath } from './mapPath.js';
@@ -32,6 +32,7 @@ export function createJourney({ getProgress, getPalette, onSelect, onWorld, onBa
     const { nodes, height } = mapLayout(count, prevSign ? PREV_SIGN_SPACE : 0);
     const nextSign = createNextWorldSign(worldIndex, {
       open: isWorldUnlocked(progress, worldIndex + 1),
+      finished: isCompleted(progress, world.id, count - 1),
       onGo: () => onWorld(worldIndex + 1),
     });
 

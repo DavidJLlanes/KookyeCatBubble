@@ -9,10 +9,11 @@ import tapas from './worlds/tapas/index.js';
 import dimsum from './worlds/dimsum/index.js';
 import tacos from './worlds/tacos/index.js';
 import golosinas from './worlds/golosinas/index.js';
+import banquete from './worlds/banquete/index.js';
 import { parsePattern } from './parse.js';
 import { defaultPar } from './par.js';
 
-export const WORLDS = Object.freeze([desayuno, pasteleria, pescaderia, heladeria, pizzeria, tapas, dimsum, tacos, golosinas]);
+export const WORLDS = Object.freeze([desayuno, pasteleria, pescaderia, heladeria, pizzeria, tapas, dimsum, tacos, golosinas, banquete]);
 
 export const levelCount = (worldIndex) => WORLDS[worldIndex]?.levels.length ?? 0;
 

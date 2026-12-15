@@ -9,5 +9,5 @@ export const WORLDS_META = Object.freeze([
   { id: 'dimsum', name: 'Dim sum y ramen', available: true },
   { id: 'tacos', name: 'Tacos', available: true },
   { id: 'golosinas', name: 'Golosinas', available: true },
-  { id: 'banquete', name: 'Banquete final', available: false },
+  { id: 'banquete', name: 'Banquete final', available: true },
 ]);

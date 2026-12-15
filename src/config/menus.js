@@ -66,4 +66,12 @@ export const MENUS = Object.freeze({
     g: { name: 'Gusanito', icon: 'gummyworm' },
     p: { name: 'Bombón', icon: 'bonbon' },
   },
+  banquete: {
+    r: { name: 'Langosta', icon: 'lobster' },
+    y: { name: 'Paella', icon: 'paella' },
+    o: { name: 'Pavo asado', icon: 'turkey' },
+    b: { name: 'Tarta de arándanos', icon: 'bluepie' },
+    g: { name: 'Ensalada', icon: 'salad' },
+    p: { name: 'Copa de mosto', icon: 'goblet' },
+  },
 });

@@ -49,6 +49,7 @@ import { drawBeans } from './beans.js';
 import { drawAvocado } from './avocado.js';
 import { drawOnion } from './onion.js';
 import { SWEET_ICONS } from './sweets.js';
+import { FEAST_ICONS } from './feast.js';
 
 export const FOOD_ICONS = Object.freeze({
   strawberry: drawStrawberry,
@@ -100,4 +101,5 @@ export const FOOD_ICONS = Object.freeze({
   avocado: drawAvocado,
   onion: drawOnion,
   ...SWEET_ICONS,
+  ...FEAST_ICONS,
 });

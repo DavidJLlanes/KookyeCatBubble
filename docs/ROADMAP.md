@@ -66,7 +66,7 @@
 - Para añadir un gato: paleta en `config/cats.js`, su umbral en `CAT_UNLOCKS`
   y, si hace falta, un pelaje nuevo en `render/cat/patterns/`.
 
-## Fase 7 — Mundos 2 a 10 (en curso, un mundo por entrega)
+## Fase 7 — Mundos 2 a 10 ✅
 Pastelería, Pescadería, Heladería, Pizzería, Tapas de León, Dim sum, Tacos,
 Golosinas y Banquete final.
 - Base para varios mundos ✅: cada mundo tiene su menú (mismos colores y
@@ -100,7 +100,11 @@ Golosinas y Banquete final.
 - Mundo 9 «Golosinas» ✅: corazón de gominola, caramelo, osito, piruleta,
   gusanito y bombón; colinas de nata con piruletas; jefe El Osito Gigante
   (36 golpes) en el 9-30.
-- Siguiente: Mundo 10 «Banquete final».
+- Mundo 10 «Banquete final» ✅: langosta, paella, pavo asado, tarta de
+  arándanos, ensalada y copa de mosto; jardines de palacio al atardecer;
+  jefe final El Chef Supremo (38 golpes) en el 10-30. El cartel de arriba
+  del mapa anuncia el fin del Viaje y lo celebra al superar el 10-30.
+- Siguiente: Fase 8 (pulido).
 
 Para añadir un mundo: carpeta en `levels/worlds/<id>/`, sumarlo a `WORLDS`,
 `available: true` en `config/worlds.js`, menú en `config/menus.js`, iconos en

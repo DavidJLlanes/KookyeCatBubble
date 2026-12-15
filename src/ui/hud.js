@@ -26,6 +26,7 @@ export function createHud() {
   return {
     update(state) {
       setText(level, state.level.label);
+      level.classList.toggle('is-long', state.level.label.length > 4);
       if (state.score < shown) shown = 0;
       shown += Math.ceil((state.score - shown) * COUNT_SPEED);
       setText(score, shown.toLocaleString('es-ES'));

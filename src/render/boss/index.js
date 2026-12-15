@@ -11,8 +11,9 @@ import { drawBotillo } from './botillo.js';
 import { drawBao } from './bao.js';
 import { drawTacoLoco } from './tacoloco.js';
 import { drawOsito } from './osito.js';
+import { drawChef } from './chef.js';
 
-const DRAWERS = { tortiton: drawTortiton, reina: drawReina, atun: drawAtun, copon: drawCopon, pizzone: drawPizzone, botillo: drawBotillo, bao: drawBao, tacoloco: drawTacoLoco, osito: drawOsito };
+const DRAWERS = { tortiton: drawTortiton, reina: drawReina, atun: drawAtun, copon: drawCopon, pizzone: drawPizzone, botillo: drawBotillo, bao: drawBao, tacoloco: drawTacoLoco, osito: drawOsito, chef: drawChef };
 
 export function drawBoss(ctx, state, time) {
   const { boss } = state;
