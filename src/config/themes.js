@@ -121,6 +121,21 @@ export const THEMES = Object.freeze({
     cactus: { body: '#3f9a4a', light: '#7fd06a', flower: '#ff5a8a' },
     flowers: ['#ff3d7a', '#ffd23f', '#3fd6e8', '#ff8a1a'],
   },
+  // Golosinas: cielo de algodón de azúcar, colinas de nata y piruletas.
+  golosinas: {
+    sky: ['#ff8ac8', '#ffc4e4', '#fff0f8'],
+    sun: '#fffbe0',
+    sunGlow: 'rgba(255, 240, 200, 0.9)',
+    cloud: '#ffffff',
+    cloudShade: '#ffd0ec',
+    hills: [
+      { top: '#c79aff', bottom: '#9a5ae8', edge: '#ecd8ff' },
+      { top: '#8ae8c8', bottom: '#3fc49a', edge: '#d8fff0' },
+      { top: '#ffe0b0', bottom: '#ffb8d0', edge: '#fff6e8' },
+    ],
+    tree: { leaf: '#ff4a8a', leafLight: '#ffd0e4', trunk: '#fff8ec' },
+    flowers: ['#ff3d7a', '#ffd23f', '#3fd6e8', '#8a5aff'],
+  },
 });
 
 export const themeFor = (worldId) => THEMES[worldId] ?? THEMES.desayuno;

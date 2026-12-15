@@ -71,4 +71,12 @@ export const BOSSES = Object.freeze({
     // Paleta del dibujo: tortilla, relleno, lechuga, tomate y sombrero.
     colors: { shell: '#ffd23f', shellEdge: '#a3771a', meat: '#a8541a', lettuce: '#6fcf3a', tomato: '#e8302a', hat: '#e8a83a', hatBand: '#e8302a' },
   },
+  osito: {
+    name: 'El Osito Gigante',
+    hp: 36,
+    serveEvery: 3,
+    serveCount: 3,
+    // Paleta del dibujo: gominola, brillo, borde, pajarita y cara.
+    colors: { gummy: '#e8203a', light: '#ff9aa8', edge: '#9a0a1e', bow: '#3fd6e8', face: '#5a0a14' },
+  },
 });

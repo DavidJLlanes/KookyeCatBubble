@@ -97,7 +97,10 @@ Golosinas y Banquete final.
   **El Gran Bao** en el 7-30 (32 de vida).
 - Mundo 8 «Tacos» ✅: sandía, elote, burrito, frijoles, aguacate y cebolla
   morada; desierto con cactus; jefe El Taco Loco (34 golpes) en el 8-30.
-- Siguiente: Mundo 9 «Golosinas».
+- Mundo 9 «Golosinas» ✅: corazón de gominola, caramelo, osito, piruleta,
+  gusanito y bombón; colinas de nata con piruletas; jefe El Osito Gigante
+  (36 golpes) en el 9-30.
+- Siguiente: Mundo 10 «Banquete final».
 
 Para añadir un mundo: carpeta en `levels/worlds/<id>/`, sumarlo a `WORLDS`,
 `available: true` en `config/worlds.js`, menú en `config/menus.js`, iconos en

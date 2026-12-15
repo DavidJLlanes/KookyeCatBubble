@@ -58,4 +58,12 @@ export const MENUS = Object.freeze({
     g: { name: 'Aguacate', icon: 'avocado' },
     p: { name: 'Cebolla morada', icon: 'onion' },
   },
+  golosinas: {
+    r: { name: 'Corazón de gominola', icon: 'gummyheart' },
+    y: { name: 'Caramelo', icon: 'candy' },
+    o: { name: 'Osito de gominola', icon: 'gummybear' },
+    b: { name: 'Piruleta', icon: 'lollipop' },
+    g: { name: 'Gusanito', icon: 'gummyworm' },
+    p: { name: 'Bombón', icon: 'bonbon' },
+  },
 });
