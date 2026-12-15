@@ -44,8 +44,16 @@
 - Cartel con consejo la primera vez que sale cada una.
 - `core/resolve.js` resuelve cada disparo para el juego y para el bot.
 
-## Fase 5 — Jefes
-- Un plato gigante al final de cada mundo.
+## Fase 5 — Jefes ✅
+- El 1-30 es el jefe del Desayuno: **El Gran Tortitón**, una torre de tortitas
+  con sirope y cara que ocupa las celdas `X` del patrón.
+- Vida (18): cada bola reventada o explotada pegada al plato le quita 1. El
+  picante no rompe el plato, pero lo que vuela a su lado cuenta.
+- Cada 3 disparos sirve 3 bolas nuevas en huecos libres (nunca cerca de la línea).
+- Al vencerlo, todo lo que queda se cae. Barra de vida en la barra superior,
+  nodo rojo con corona en el mapa y sonidos propios.
+- Para los próximos mundos: un dibujo nuevo en `render/boss/` y su entrada en
+  `config/bosses.js`.
 
 ## Fase 6 — Gatos
 - Variantes desbloqueables y selector: Niebla, Regaliz, Natilla, atigrado, calicó, siamés.

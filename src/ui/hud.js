@@ -17,6 +17,9 @@ export function createHud() {
   const kittensItem = qs('#hud-kittens-item');
   const kittens = qs('#hud-kittens');
   const bar = kittensItem.parentElement;
+  const bossItem = qs('#hud-boss-item');
+  const bossName = qs('#hud-boss-name');
+  const bossFill = qs('#hud-boss-fill');
   let shown = 0;
   let dotsFor = null;
 
@@ -34,6 +37,13 @@ export function createHud() {
       kittensItem.hidden = !hasKittens(state);
       bar.classList.toggle('has-kittens', hasKittens(state));
       if (hasKittens(state)) setText(kittens, `${state.kittens.fed}/${state.kittens.total}`);
+
+      bossItem.hidden = !state.boss;
+      bar.classList.toggle('has-boss', Boolean(state.boss));
+      if (state.boss) {
+        setText(bossName, state.boss.name);
+        bossFill.style.width = `${(state.boss.hp / state.boss.maxHp) * 100}%`;
+      }
 
       const left = shotsUntilDrop(state);
       [...dots.children].forEach((dot, i) => dot.classList.toggle('is-on', i < left));

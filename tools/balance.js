@@ -29,7 +29,7 @@ function evaluate(state, angle, type) {
   board[cell.row][cell.col] = type === RAINBOW ? chooseRainbowType(board, cell.row, cell.col) ?? 'r' : type;
   const res = resolveLanding(board, cell.row, cell.col);
   const gained = res.popped.length + res.blasted.length + res.floating.length * 2 + res.thawed.length
-    + res.kittens.length * 8;
+    + res.kittens.length * 8 + res.bossHits * 4;
   if (!gained) return findCluster(board, cell.row, cell.col).length - cell.row * 0.05;
   return 10 + gained;
 }

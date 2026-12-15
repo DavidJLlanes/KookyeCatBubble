@@ -1,5 +1,5 @@
-// Desayuno · niveles 21–30: tableros altos y techo rápido. El 30 es el gran final.
-// r fresa · y huevo · o tostada · b arándano · g kiwi · p uvas
+// Desayuno · niveles 21–30: tableros altos y techo rápido. El 30 es el jefe: El Gran Tortitón.
+// r fresa · y huevo · o tostada · b arándano · g kiwi · p uvas · X jefe
 export default [
   {
     name: 'Desayuno inglés',
@@ -139,19 +139,19 @@ export default [
     ],
   },
   {
-    name: 'Desayuno de reyes',
-    par: 27,
+    name: 'El Gran Tortitón',
+    intro: 'boss',
+    boss: 'tortiton',
+    par: 28,
     ceilingEvery: 10,
     pattern: [
-      'y . y . . y . y',
-      ' y y y . y y y',
-      'y y y y y y y y',
-      ' r B r g r B r',
-      'h p p p p p p h',
-      ' o g o b o g o',
-      'r r r q r r r r',
-      ' y b y p y b y',
-      'g g o o o o g g',
+      'y y X X X X y y',
+      ' y r X X X r y',
+      'b b r X X r b b',
+      ' b g r r r g b',
+      'p p g o o g p p',
+      ' p o y y y o p',
+      'r r o b b o r r',
     ],
   },
 ];

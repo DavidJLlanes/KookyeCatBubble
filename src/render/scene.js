@@ -7,6 +7,7 @@ import { drawLauncher, drawShot } from './launcher.js';
 import { drawNext } from './next.js';
 import { drawSuki } from './suki.js';
 import { drawBelly } from './belly.js';
+import { drawBoss } from './boss/index.js';
 
 export function drawScene(view, state, time) {
   const { ctx, pixelRatio } = view;
@@ -16,6 +17,7 @@ export function drawScene(view, state, time) {
   ctx.translate(shake.x, shake.y);
   drawPlayfield(ctx, state, time, pixelRatio);
   drawBoard(ctx, state, pixelRatio);
+  drawBoss(ctx, state, time);
   if (state.status === 'playing' && !state.shot) drawAimGuide(ctx, state, time);
   drawLauncher(ctx, state, pixelRatio, time);
   drawNext(ctx, state, pixelRatio, time);

@@ -33,4 +33,5 @@ export const SPECIAL_TIPS = Object.freeze({
   cheese: 'Nuevo: queso. No se come: suéltalo o hazlo volar con picante.',
   chili: 'Nuevo: picante. Pega una bola a su lado y ¡bum!',
   rainbow: 'Llena la barriga y Suki te dará una bola de azúcar arcoíris.',
+  boss: '¡Jefe! Revienta comida pegada al plato para quitarle vida. Cada 3 disparos sirve más comida.',
 });

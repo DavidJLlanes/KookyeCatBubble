@@ -57,6 +57,20 @@ export const SFX = {
   },
   // Azúcar arcoíris: escala brillante muy rápida.
   rainbow: (ac, out, t) => arpeggio(ac, out, t, ['C6', 'D6', 'E6', 'G6', 'A6', 'C7'], 0.035, { dur: 0.15, vol: 0.12 }),
+  // Jefe: golpe blando con queja, servir comida y derrota.
+  bossHit: (ac, out, t) => {
+    tone(ac, out, t, { type: 'sine', f0: 200, f1: 90, dur: 0.25, vol: 0.4 });
+    tone(ac, out, t + 0.08, { type: 'square', f0: 520, f1: 300, dur: 0.18, vol: 0.06 });
+  },
+  bossServe: (ac, out, t) => {
+    noise(ac, out, t, { dur: 0.25, vol: 0.12, filter: 'bandpass', freq: 1200, q: 1.5 });
+    arpeggio(ac, out, t + 0.1, ['G4', 'E4', 'C4'], 0.08, { dur: 0.15, vol: 0.12 });
+  },
+  bossDown: (ac, out, t) => {
+    tone(ac, out, t, { type: 'sine', f0: 160, f1: 40, dur: 0.6, vol: 0.5 });
+    noise(ac, out, t, { dur: 0.6, vol: 0.3, filter: 'lowpass', freq: 900 });
+    arpeggio(ac, out, t + 0.35, ['C5', 'E5', 'G5', 'C6', 'E6', 'G6'], 0.07, { dur: 0.35, vol: 0.18 });
+  },
   belly: (ac, out, t) => arpeggio(ac, out, t, ['C5', 'E5', 'G5', 'C6', 'E6'], 0.07, { dur: 0.25, vol: 0.2 }),
   win: (ac, out, t) => {
     arpeggio(ac, out, t, ['G4', 'C5', 'E5', 'G5'], 0.11, { dur: 0.3, vol: 0.22 });

@@ -58,6 +58,12 @@ y el cartel de inicio mostrará el consejo de `config/specials.js`.
 Para ganar basta con que no quede comida (ni congelada): el queso y el picante que
 sobren no cuentan. El par automático tampoco los cuenta.
 
+## Jefes
+
+Un nivel de jefe lleva `boss: 'tortiton'` (ver `config/bosses.js`) y marca con `X`
+las celdas que ocupa el plato, pegadas al techo. Se gana al dejarlo sin vida.
+Añade `intro: 'boss'` para el consejo del cartel.
+
 ## Equilibrado
 
 ```bash

@@ -14,6 +14,7 @@ import { celebrateKittens, feedWaitingKittens } from './kittens.js';
 import { feedBelly } from './belly.js';
 import { animateOutcome } from './outcome.js';
 import { emit } from './events.js';
+import { hitBoss, bossTurn } from './boss.js';
 
 function end(state, won) {
   state.status = won ? 'won' : 'lost';
@@ -25,6 +26,7 @@ function end(state, won) {
 function afterShot(state) {
   if (!hasFood(state.board)) feedWaitingKittens(state, boardOffsetY(state));
   if (isLevelComplete(state)) return end(state, true);
+  bossTurn(state);
   state.shotsSinceDrop++;
   if (state.shotsSinceDrop >= state.level.ceilingEvery) {
     state.offsetRows++;
@@ -62,6 +64,7 @@ export function land(state, contact) {
   animateOutcome(state, result, oy);
   celebrateKittens(state, result.kittens, oy);
   score(state, result, oy);
+  hitBoss(state, result.bossHits, oy);
   if (!result.matched && !result.blasted.length) emit(state, 'stick');
   afterShot(state);
 }

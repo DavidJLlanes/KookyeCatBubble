@@ -1,6 +1,7 @@
 // Reglas puras de las bolas especiales sobre el tablero.
 import { isFoodCode } from '../config/foods.js';
 import { CHILI } from '../config/specials.js';
+import { isBossCode } from '../config/bosses.js';
 import { neighbors, cellKey } from './hexGrid.js';
 import { findCluster } from './matcher.js';
 
@@ -32,6 +33,7 @@ export function chooseRainbowType(board, row, col) {
 }
 
 // Celdas que vuelan al explotar los picantes dados, con reacción en cadena.
+// El jefe no vuela: recibe daño (lo cuenta core/resolve.js).
 export function blastCells(board, chilis) {
   const blown = new Map();
   const queue = [...chilis];
@@ -46,7 +48,7 @@ export function blastCells(board, chilis) {
       if (code === CHILI && !lit.has(key)) {
         lit.add(key);
         queue.push([nr, nc]);
-      } else if (code !== CHILI) {
+      } else if (code !== CHILI && !isBossCode(code)) {
         blown.set(key, [nr, nc]);
       }
     }

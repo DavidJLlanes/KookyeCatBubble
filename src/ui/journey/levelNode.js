@@ -13,6 +13,7 @@ export function createLevelNode({ node, level, record, unlocked, current, onSele
   button.classList.toggle('is-current', current);
   button.classList.toggle('is-done', stars > 0);
   button.classList.toggle('is-milestone', (node.index + 1) % 10 === 0);
+  button.classList.toggle('is-boss', Boolean(level.boss));
   button.style.left = `${node.x * 100}%`;
   button.style.top = `${node.y}px`;
   button.disabled = !unlocked;

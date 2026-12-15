@@ -14,10 +14,11 @@ export function createLevelBanner() {
   let timer = 0;
 
   return {
-    show(level, kittens = 0) {
+    show(level, kittens = 0, boss = null) {
       setText(title, `${level.label} · ${level.name}`);
       const stars = `★★★ en ${level.par} disparos o menos`;
-      setText(goal, kittens ? `Da de comer a ${kittens} gatitos · ${stars}` : stars);
+      const aim = boss ? 'Vence al jefe' : kittens ? `Da de comer a ${kittens} gatitos` : '';
+      setText(goal, aim ? `${aim} · ${stars}` : stars);
       const tipText = SPECIAL_TIPS[level.intro] ?? '';
       setText(tip, tipText);
       tip.hidden = !tipText;

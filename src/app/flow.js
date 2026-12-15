@@ -39,7 +39,7 @@ export function createFlow({ session, progressService, loop, refit, ui, sound })
     showScreen('game');
     startLevel();
     refit();
-    banner.show(session.state.level, session.state.kittens.total);
+    banner.show(session.state.level, session.state.kittens.total, session.state.boss);
     loop.start();
   }
 

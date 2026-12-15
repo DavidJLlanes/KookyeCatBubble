@@ -11,8 +11,11 @@ export const hasFood = (board) => countBubbles(board, isEdible) > 0;
 
 // Con gatitos se gana al alimentarlos a todos; sin ellos, al no quedar
 // comida (el queso y el picante que sobren no hace falta quitarlos).
-export const isLevelComplete = (state) =>
-  hasKittens(state) ? kittensLeft(state) === 0 : !hasFood(state.board);
+// Con jefe, al dejarlo sin vida.
+export function isLevelComplete(state) {
+  if (state.boss) return state.boss.hp === 0;
+  return hasKittens(state) ? kittensLeft(state) === 0 : !hasFood(state.board);
+}
 
 export function isOverflowing(board, offsetY) {
   let over = false;

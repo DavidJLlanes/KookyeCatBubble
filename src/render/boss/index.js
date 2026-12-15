@@ -1,0 +1,15 @@
+// Dibuja el jefe de la partida (si hay) sobre sus celdas del tablero.
+import { BOSSES } from '../../config/bosses.js';
+import { boardOffsetY } from '../../game/state.js';
+import { bossBounds } from './bounds.js';
+import { drawTortiton } from './tortiton.js';
+
+const DRAWERS = { tortiton: drawTortiton };
+
+export function drawBoss(ctx, state, time) {
+  const { boss } = state;
+  if (!boss || boss.hp <= 0) return;
+  const bounds = bossBounds(state.board, boardOffsetY(state));
+  const draw = DRAWERS[boss.id];
+  if (bounds && draw) draw(ctx, bounds, boss, BOSSES[boss.id].colors, time);
+}

@@ -33,13 +33,17 @@
   padding: 0 4px;
 }
 
-.hud.has-kittens .hud-value {
+.hud.has-kittens .hud-value,
+.hud.has-boss .hud-value {
   --stroke: 3px;
   font-size: 1.15rem;
   padding: 0 2px;
 }
 
-.hud.has-kittens .hud-item.boxed .hud-value { padding: 2px 6px 3px; }
+.hud.has-kittens .hud-item.boxed .hud-value,
+.hud.has-boss .hud-item.boxed .hud-value { padding: 2px 6px 3px; }
+.hud.has-boss .hud-item.boxed { flex: 1.1; }
+#hud-boss-item .hud-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .hud-item.wide {
   flex: 1.5;
@@ -85,4 +89,26 @@
 
 @keyframes dot-warn {
   to { transform: scale(1.3); }
+}
+
+/* Vida del jefe */
+.boss-bar {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  height: 14px;
+  margin-top: 5px;
+  border-radius: 8px;
+  background: rgba(0, 25, 70, 0.5);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.45), 0 0 0 2px #ffd23a;
+  overflow: hidden;
+}
+
+.boss-bar span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ff9a8a, #ff3b3b 55%, #c4101a);
+  transition: width 0.35s ease;
 }

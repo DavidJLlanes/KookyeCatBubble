@@ -22,6 +22,7 @@ src/
     diners.js              Gatitos comensales (códigos 1, 2, 3)
     belly.js               Pesos, capacidad y premio de la barriga
     specials.js            Helado, queso, picante y azúcar: códigos y consejos
+    bosses.js              Jefes: vida, ritmo de servir y colores
   core/                    Lógica pura del tablero (sin DOM)
     hexGrid.js             Celdas, centros y vecinos de la rejilla
     board.js               Crear y recorrer el tablero
@@ -32,6 +33,7 @@ src/
     aimTrace.js            Trayectoria de la guía de puntería
     specials.js            Vecinos, elección del azúcar y explosión en cadena
     resolve.js             Resuelve un disparo enganchado (lo usan juego y bot)
+    serve.js               Huecos donde el jefe sirve comida
     rng.js                 Aleatorio con semilla
   levels/                  Niveles como texto
     parse.js               Texto → tablero (con validación)
@@ -46,6 +48,7 @@ src/
     effects.js             Estallidos, caídas, partículas, textos y sacudida
     feedback.js            Qué celebrar en cada jugada
     outcome.js             Animaciones y avisos de lo que resolvió el disparo
+    boss.js                Jefe: daño, servir comida y derrota
     kittens.js             Gatitos: a quién dar de comer y cuándo
     belly.js               Barriga de Suki
     events.js              Avisos de la partida (para el sonido)
@@ -65,6 +68,7 @@ src/
     cat/                   Gato por partes, solo cabeza, sombreado, pedestal y pelajes
     kittenBubble.js        Burbuja de gatito · diners.js gatitos que se van
     specialBubble.js       Bolas especiales · specials/ iconos (queso, guindilla, caramelo, hielo)
+    boss/                  Jefes: bounds.js (dónde está) e index.js elige el dibujo (tortiton.js)
     belly.js               Tubo de la barriga
     scenery/               Escenario ilustrado: cielo, sol, nubes, colinas
     table.js               Mesa de picnic con mantel de cuadros (cacheada)

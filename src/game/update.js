@@ -6,6 +6,7 @@ import { rotateAim } from './actions.js';
 import { land } from './landing.js';
 import { updateEffects } from './effects.js';
 import { tickMood } from './mood.js';
+import { tickBoss } from './boss.js';
 
 // `held` = { left, right } desde el teclado.
 export function updateGame(state, dt, held = {}) {
@@ -22,4 +23,5 @@ export function updateGame(state, dt, held = {}) {
   }
   updateEffects(state.effects, dt);
   tickMood(state, dt);
+  tickBoss(state, dt);
 }

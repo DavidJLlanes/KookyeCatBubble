@@ -139,6 +139,30 @@
   stroke-linejoin: round;
 }
 
+/* Nivel del jefe: rojo, más grande y con corona */
+.level-node.is-boss:not(.is-locked) {
+  --hi: #ff8a7a;
+  --lo: #e8193c;
+  --edge: #8a0a1e;
+}
+
+.level-node.is-boss {
+  width: 80px;
+  height: 80px;
+}
+
+.level-node.is-boss::after {
+  content: "♛";
+  position: absolute;
+  top: -30px;
+  font-size: 1.7rem;
+  color: #ffc21a;
+  -webkit-text-stroke: 3px #8a4a00;
+  paint-order: stroke fill;
+}
+
+.level-node.is-boss .level-stars { top: auto; bottom: -24px; }
+
 /* Suki, decoración y cartel del siguiente mundo */
 .suki-marker {
   position: absolute;
