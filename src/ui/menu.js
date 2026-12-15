@@ -7,13 +7,14 @@ import { drawBubbleSprite } from '../render/sprites.js';
 
 const W = 320;
 const H = 288;
+// Cada bola queda entera dentro del lienzo aun en lo más alto de su vaivén.
 const ORBIT = [
   { code: 'r', x: 52, y: 70, s: 0.95, phase: 0 },
   { code: 'y', x: 268, y: 58, s: 1.05, phase: 1.3 },
   { code: 'b', x: 34, y: 168, s: 0.8, phase: 2.4 },
   { code: 'g', x: 290, y: 160, s: 0.85, phase: 3.1 },
-  { code: 'p', x: 92, y: 22, s: 0.65, phase: 4.2 },
-  { code: 'o', x: 232, y: 12, s: 0.7, phase: 5 },
+  { code: 'p', x: 92, y: 32, s: 0.65, phase: 4.2 },
+  { code: 'o', x: 232, y: 32, s: 0.7, phase: 5 },
 ];
 
 export function createMenu({ onPlay }) {
@@ -40,7 +41,7 @@ export function createMenu({ onPlay }) {
       const bob = Math.sin(t * 1.1 + b.phase) * 7;
       drawBubbleSprite(ctx, b.code, b.x, b.y + bob, dpr * 1.2, b.s * 1.2);
     }
-    drawPedestal(ctx, W / 2, H - 22, 190);
+    drawPedestal(ctx, W / 2, H - 22, 190, { w: W, h: H });
     drawCat(ctx, {
       x: W / 2 - 8,
       y: H - 24,

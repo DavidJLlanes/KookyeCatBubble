@@ -1,4 +1,5 @@
 // Suki asomando sobre la tarjeta de resultado: feliz si ganas, «ups» si no.
+// El tamaño deja margen para las orejas y el saltito de alegría.
 import { CATS, DEFAULT_CAT } from '../config/cats.js';
 import { drawCat } from '../render/cat/drawCat.js';
 
@@ -15,7 +16,7 @@ export function drawResultCat(canvas, won) {
   drawCat(ctx, {
     x: W / 2 - 6,
     y: H - 4,
-    size: 128,
+    size: 116,
     palette: CATS[DEFAULT_CAT],
     mood: won ? 'happy' : 'oops',
     look: { x: 0, y: won ? -0.4 : 0.6 },

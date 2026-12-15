@@ -1,6 +1,6 @@
 // Nubes esponjosas de dibujos animados que cruzan el cielo.
 const CLOUDS = [
-  { y: 0.08, size: 1, speed: 6, offset: 0.1 },
+  { y: 0.1, size: 1, speed: 6, offset: 0.1 },
   { y: 0.2, size: 0.7, speed: 10, offset: 0.55 },
   { y: 0.32, size: 0.85, speed: 4, offset: 0.3 },
   { y: 0.14, size: 0.55, speed: 14, offset: 0.85 },
